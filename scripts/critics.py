@@ -28,7 +28,7 @@ def build(source,films):
   if not line or not current:continue
   # Nominees end in the film title followed by its distributor in brackets.
   raw=re.sub(r'\s*\([^()]*\)\s*$','',line).strip()
-  matches=[f for f in films if raw==f or raw.endswith(' – '+f) or raw.endswith(' - '+f)]
+  matches=[f for f in films if raw.casefold()==f.casefold() or raw.casefold().endswith(' – '+f.casefold()) or raw.casefold().endswith(' - '+f.casefold())]
   if not matches:continue
   film=max(matches,key=len);categories[current]+=1
   events.append({'film':film,'date':'2026-12-04','category':current.title().replace(' / ','/'),'title':'Critics Choice nomination','points':15 if current in HIGH else 5,'provisional':True,'source':'Critics Choice Association','url':URL})
