@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Derive movie totals from Vulture's public leaderboard; keep observed changes."""
+import json, gzip, re, urllib.request, datetime, pathlib
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.linalg import lsqr
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+HUB='https://www.vulture.com/movies-league/'
+def get(url):
+ req=urllib.request.Request(url,headers={'User-Agent':'MFLTracker/1.0 (+https://github.com/harrydbarnes/mfl-tracker)','Accept-Encoding':'gzip'})
+ with urllib.request.urlopen(req,timeout=60) as r:
+  data=r.read()
+  return gzip.decompress(data) if data[:2]==b'\x1f\x8b' else data
+page=get(HUB).decode('utf8')
+m=re.search(r'players-url="(https://www\.vulture\.com/static/leaderboard/[^" ]+\.json)"',page)
+if not m: raise SystemExit('Leaderboard URL not found; preserving last known data')
+rows=json.loads(get(m.group(1)))
+rows=[r for r in rows if isinstance(r.get('score'),(int,float)) and len(r.get('movies','').split(', '))==8 and len(set(r['movies'].split(', ')))==8]
+if len(rows)<1000: raise SystemExit('Too few usable teams; preserving last known data')
+films=sorted({f for r in rows for f in r['movies'].split(', ')})
+ids={f:i for i,f in enumerate(films)}; rr=[];cc=[]
+for i,r in enumerate(rows):
+ for f in r['movies'].split(', '):rr.append(i);cc.append(ids[f])
+a=csr_matrix((np.ones(len(rr)),(rr,cc)),shape=(len(rows),len(films)));y=np.array([r['score'] for r in rows]);sol=lsqr(a,y,atol=1e-11,btol=1e-11,iter_lim=5000)[0]
+rounded=np.rint(sol); error=np.max(np.abs(a@rounded-y))
+# Full column rank guarantees the per-film totals are individually identifiable.
+gram=(a.T@a).toarray()
+if np.linalg.matrix_rank(gram)!=len(films) or error>0.001 or np.max(np.abs(sol-rounded))>0.001:
+ raise SystemExit(f'Score reconstruction ambiguous or inconsistent: max error {error}; preserving last known data')
+scores={f:int(rounded[i]) for i,f in enumerate(films)}
+out=ROOT/'data'/'scores.json';old=json.loads(out.read_text()) if out.exists() else {}
+now=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+changes=old.get('changes',[])
+if old.get('scores'):
+ for film,score in scores.items():
+  before=old['scores'].get(film)
+  if before is not None and score!=before:changes.insert(0,{'film':film,'delta':score-before,'date':now,'before':before,'after':score})
+match=re.search(r'Updated ([A-Za-z]+ \d{1,2}, 20\d\d)',page)
+result={'season':'2026-27','checkedAt':now,'leaderboardUpdated':match.group(1) if match else None,'leaderboardUrl':m.group(1),'teamCount':len(rows),'scores':scores,'changes':changes[:2000]}
+out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+print(f'Derived {len(scores)} film scores from {len(rows)} teams. Max residual {error}.')
