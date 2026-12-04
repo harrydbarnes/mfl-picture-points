@@ -7,7 +7,7 @@ from scipy.sparse.linalg import lsqr
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 HUB='https://www.vulture.com/movies-league/'
 def get(url):
- req=urllib.request.Request(url,headers={'User-Agent':'MFLTracker/1.0 (+https://github.com/harrydbarnes/mfl-tracker)','Accept-Encoding':'gzip'})
+ req=urllib.request.Request(url,headers={'User-Agent':'MFLTracker/1.0 (+https://github.com/harrydbarnes/mfl-picture-points)','Accept-Encoding':'gzip'})
  with urllib.request.urlopen(req,timeout=60) as r:
   data=r.read()
   return gzip.decompress(data) if data[:2]==b'\x1f\x8b' else data
