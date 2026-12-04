@@ -14,8 +14,8 @@ def get(url):
 page=get(HUB).decode('utf8')
 m=re.search(r'players-url="(https://www\.vulture\.com/static/leaderboard/[^" ]+\.json)"',page)
 if not m: raise SystemExit('Leaderboard URL not found; preserving last known data')
-rows=json.loads(get(m.group(1)))
-rows=[r for r in rows if isinstance(r.get('score'),(int,float)) and len(r.get('movies','').split(', '))==8 and len(set(r['movies'].split(', ')))==8]
+all_rows=json.loads(get(m.group(1)))
+rows=[r for r in all_rows if isinstance(r.get('score'),(int,float)) and len(r.get('movies','').split(', '))==8 and len(set(r['movies'].split(', ')))==8]
 if len(rows)<1000: raise SystemExit('Too few usable teams; preserving last known data')
 films=sorted({f for r in rows for f in r['movies'].split(', ')})
 ids={f:i for i,f in enumerate(films)}; rr=[];cc=[]
@@ -38,4 +38,7 @@ if old.get('scores'):
 match=re.search(r'Updated ([A-Za-z]+ \d{1,2}, 20\d\d)',page)
 result={'season':'2026-27','checkedAt':now,'leaderboardUpdated':match.group(1) if match else None,'leaderboardUrl':m.group(1),'teamCount':len(rows),'scores':scores,'changes':changes[:2000]}
 out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+# Keep the public team list on the same origin and in the same snapshot as the scores.
+public=[{k:r.get(k) for k in ('displayName','leagueName','score','movies','ranking')} for r in all_rows if isinstance(r.get('score'),(int,float)) and r.get('movies')]
+(ROOT/'data'/'teams.json.gz').write_bytes(gzip.compress(json.dumps(public,ensure_ascii=False,separators=(',',':')).encode('utf8'),mtime=0))
 print(f'Derived {len(scores)} film scores from {len(rows)} teams. Max residual {error}.')

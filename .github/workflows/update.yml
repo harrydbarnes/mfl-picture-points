@@ -26,7 +26,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/scores.json
+          git add data/scores.json data/teams.json.gz
           git diff --cached --quiet || (git commit -m 'Update leaderboard scores' && git push)
       - uses: actions/upload-pages-artifact@v3
         with:
