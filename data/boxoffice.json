@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T08:27:01+00:00",
+  "checkedAt": "2026-12-05T08:30:26+00:00",
   "latestWeekend": "2026-11-29",
   "source": "Box Office Mojo domestic weekend charts",
   "films": {
@@ -89,6 +89,53 @@
           "url": "https://www.boxofficemojo.com/weekend/2026W46/"
         }
       ]
+    },
+    "Digger": {
+      "score": 18,
+      "gross": 18216500,
+      "releaseDate": "2026-10-02",
+      "asOf": "2026-11-08",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl790986753/",
+      "events": [
+        {
+          "date": "2026-10-04",
+          "label": "Domestic gross reached $8.0m",
+          "points": 8,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W40/"
+        },
+        {
+          "date": "2026-10-11",
+          "label": "Domestic gross reached $14.4m",
+          "points": 6,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W41/"
+        },
+        {
+          "date": "2026-10-18",
+          "label": "Domestic gross reached $17.2m",
+          "points": 3,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W42/"
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Domestic gross reached $18.1m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W44/"
+        }
+      ]
+    },
+    "Atonement": {
+      "score": 0,
+      "gross": 48373,
+      "releaseDate": "2026-10-02",
+      "asOf": "2026-11-22",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl4232675585/",
+      "events": []
     },
     "Other Mommy": {
       "score": 105,
@@ -198,6 +245,23 @@
           "points": 1,
           "kind": "gross",
           "url": "https://www.boxofficemojo.com/weekend/2026W43/"
+        }
+      ]
+    },
+    "Fjord": {
+      "score": 1,
+      "gross": 1887242,
+      "releaseDate": "2026-10-09",
+      "asOf": "2026-11-22",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl548831233/",
+      "events": [
+        {
+          "date": "2026-11-01",
+          "label": "Domestic gross reached $1.3m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W44/"
         }
       ]
     },
@@ -409,6 +473,53 @@
           "url": "https://www.boxofficemojo.com/weekend/2026W45/"
         }
       ]
+    },
+    "Sense and Sensibility": {
+      "score": 18,
+      "gross": 18741335,
+      "releaseDate": "2026-10-16",
+      "asOf": "2026-11-15",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl49971201/",
+      "events": [
+        {
+          "date": "2026-10-18",
+          "label": "Domestic gross reached $7.2m",
+          "points": 7,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W42/"
+        },
+        {
+          "date": "2026-10-25",
+          "label": "Domestic gross reached $13.6m",
+          "points": 6,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W43/"
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Domestic gross reached $16.8m",
+          "points": 3,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W44/"
+        },
+        {
+          "date": "2026-11-08",
+          "label": "Domestic gross reached $18.3m",
+          "points": 2,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W45/"
+        }
+      ]
+    },
+    "Crawlers": {
+      "score": 0,
+      "gross": 708204,
+      "releaseDate": "2026-10-16",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl480804865/",
+      "events": []
     },
     "La Bola Negra": {
       "score": 4,
@@ -638,6 +749,23 @@
           "points": 1,
           "kind": "gross",
           "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        }
+      ]
+    },
+    "A Talent for Murder": {
+      "score": 1,
+      "gross": 1121951,
+      "releaseDate": "2026-10-23",
+      "asOf": "2026-11-08",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl642416897/",
+      "events": [
+        {
+          "date": "2026-11-01",
+          "label": "Domestic gross reached $1.1m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W44/"
         }
       ]
     },
@@ -929,6 +1057,44 @@
         }
       ]
     },
+    "Wild Horse Nine": {
+      "score": 20,
+      "gross": 20803250,
+      "releaseDate": "2026-11-06",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl4237524993/",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "label": "Domestic gross reached $5.9m",
+          "points": 5,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W45/"
+        },
+        {
+          "date": "2026-11-15",
+          "label": "Domestic gross reached $13.2m",
+          "points": 8,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W46/"
+        },
+        {
+          "date": "2026-11-22",
+          "label": "Domestic gross reached $17.9m",
+          "points": 4,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        },
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $20.8m",
+          "points": 3,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        }
+      ]
+    },
     "Jimmy": {
       "score": 5,
       "gross": 5078070,
@@ -1164,6 +1330,15 @@
         }
       ]
     },
+    "Minotaur": {
+      "score": 0,
+      "gross": 226110,
+      "releaseDate": "2026-11-20",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl961511681/",
+      "events": []
+    },
     "Hexed": {
       "score": 42,
       "gross": 32010902,
@@ -1232,5 +1407,5 @@
       "events": []
     }
   },
-  "awaitingReleaseDate": 9
+  "awaitingReleaseDate": 11
 }
