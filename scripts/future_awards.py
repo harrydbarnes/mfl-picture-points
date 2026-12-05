@@ -24,8 +24,8 @@ def rule(kind,name):
  if kind in ('critics','spirit'):
   major=['best picture','best feature','director','actor','actress','lead performance','supporting performance','breakthrough performance','original screenplay','adapted screenplay','best screenplay']
   technical=['young actor','ensemble','cinematography','editing','costume','production design','score','song','sound','makeup','make-up','visual effects','animated','comedy','foreign','stunt','first feature','first screenplay','documentary','international feature','cassavetes','altman']
-  if any(x in s for x in major):return (15,25)
   if any(x in s for x in technical):return (5,10)
+  if any(x in s for x in major):return (15,25)
  if kind in ('oscars','bafta'):
   if s in ('best picture','best film'):return (50,100) if kind=='oscars' else (20,35)
   major=['director','actor','actress','screenplay'];mid=['animated','documentary','international feature','film not in the english language'];technical=['cinematography','costume','production design','makeup','make-up','sound','visual effects','film editing','original song','original score','casting']
@@ -75,6 +75,7 @@ def main():
     selected=[x for x in results if x['kind']==kind];ident=source['id']+'-'+kind
     if selected:saved[ident]={'id':ident,'title':source['title']+(' nominations' if kind=='nomination' else ' winners'),'date':source['nominations'] if kind=='nomination' else source['wins'],'source':source['url'],'results':selected}
    if not results:errors.append(source['id']+': no complete recognised film table')
+   elif today>=source['wins'] and not any(x['kind']=='win' for x in results):errors.append(source['id']+': winners not yet verified')
   except Exception as e:errors.append(source['id']+': '+str(e))
  path.write_text(json.dumps({'events':list(saved.values()),'errors':errors},ensure_ascii=False,indent=2)+'\n')
  print('Award events available:',len(saved),'; incomplete or unavailable:',len(errors))

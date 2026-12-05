@@ -8,6 +8,7 @@ assert rule('globes','Best Television Series – Drama') is None
 assert rule('oscars','Best Picture')==(50,100)
 assert rule('bafta','Best Cinematography')==(10,20)
 assert rule('critics','Best Actor')==(15,25)
+assert rule('critics','Best Young Actor / Actress')==(5,10)
 cat=['Best Motion Picture – Drama','Best Motion Picture – Musical or Comedy','Best Motion Picture – Animated','Best Director','Best Screenplay','Best Original Score']
 cells=''.join('<td><div>'+h+'</div><ul>'+''.join('<li>'+('<b><i>Film '+str(i)+'</i></b>' if i==0 else '<i>Film '+str(i)+'</i>')+'</li>' for i in range(3))+'</ul></td>' for h in cat)
 page=('<table class="wikitable"><tr>'+cells+'</tr></table>').encode();cfg={'kind':'globes','url':'https://example.org','nominations':'2026-12-07','wins':'2027-01-10'}
