@@ -40,8 +40,12 @@ def extract(page,config,film_names,today):
  possible=[]
  for table in doc.xpath('//table[contains(concat(" ",normalize-space(@class)," ")," wikitable ")]'):
   events=[];categories=set()
-  for cell in table.xpath('.//td[div and ul]'):
-   heading=' '.join(cell.xpath('./div[1]//text()')).strip();points=rule(config['kind'],heading)
+  for cell in table.xpath('.//td[ul]'):
+   heading=' '.join(cell.xpath('./div[1]//text()')).strip()
+   if not heading:
+    index=len(cell.xpath('./preceding-sibling::td'));heads=cell.xpath('../preceding-sibling::tr[1]/th')
+    if index<len(heads):heading=' '.join(heads[index].text_content().split())
+   points=rule(config['kind'],heading)
    if not points:continue
    categories.add(heading)
    for li in cell.xpath('./ul//li'):

@@ -18,3 +18,10 @@ r=extract(page,cfg,['Film 0','Film 1','Film 2'],'2027-01-11')
 assert len([x for x in r if x['kind']=='win'])==6
 assert extract(b'<html></html>',cfg,['Film 0'],'2027-01-11')==[]
 print('Award category mapping, future winners and incomplete sources passed.')
+# Independent Spirit pages put category headings in a separate preceding row.
+head='<tr>'+''.join('<th>'+h+'</th>' for h in ['Best Feature','Best Director','Best Lead Performance','Best Supporting Performance','Best Screenplay','Best Cinematography'])+'</tr>'
+cells='<tr>'+''.join('<td><ul>'+''.join('<li>'+('<b><i>Film '+str(i)+'</i></b>' if i==0 else '<i>Film '+str(i)+'</i>')+'</li>' for i in range(3))+'</ul></td>' for _ in range(6))+'</tr>'
+spirit=('<table class="wikitable">'+head+cells+'</table>').encode();cfg['kind']='spirit'
+r=extract(spirit,cfg,['Film 0','Film 1','Film 2'],'2027-01-11')
+assert len([x for x in r if x['kind']=='win'])==6
+assert any(x['category']=='Best Cinematography' and x['kind']=='win' and x['points']==10 for x in r)
