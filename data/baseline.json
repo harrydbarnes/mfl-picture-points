@@ -1,0 +1,1555 @@
+{
+  "source": "https://letterboxd.com/gojirasan/list/2026-vulture-fantasy-movie-league-films-by/detail/",
+  "sourceLabel": "Scott’s independent MFL tally on Letterboxd",
+  "note": "Captured 5 December; tally largely predates the 4 December Critics Choice nominations. May contain errors or omissions.",
+  "films": {
+    "The Hunger Games: Sunrise on the Reaping": {
+      "boxOffice": 401,
+      "awards": 0,
+      "total": 401,
+      "awardEvents": [],
+      "boxBonuses": [
+        {
+          "label": "No. 1 weekend bonus",
+          "points": 40
+        },
+        {
+          "label": "Passed $25m domestic",
+          "points": 10
+        },
+        {
+          "label": "Passed $50m domestic",
+          "points": 15
+        },
+        {
+          "label": "Passed $75m domestic",
+          "points": 15
+        },
+        {
+          "label": "Passed $100m domestic",
+          "points": 20
+        },
+        {
+          "label": "Passed $125m domestic",
+          "points": 15
+        },
+        {
+          "label": "Passed $150m domestic",
+          "points": 15
+        },
+        {
+          "label": "Passed $175m domestic",
+          "points": 15
+        },
+        {
+          "label": "Passed $200m domestic",
+          "points": 25
+        }
+      ]
+    },
+    "You Can See Everything": {
+      "boxOffice": 156,
+      "awards": 65,
+      "total": 221,
+      "awardEvents": [
+        {
+          "points": 20,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best Documentary Feature and Gotham Audience Award"
+        },
+        {
+          "points": 5,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Documentary"
+        },
+        {
+          "points": 20,
+          "label": "New York Film Critics Circle · awards",
+          "categories": "Best Film"
+        },
+        {
+          "points": 5,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Documentary"
+        },
+        {
+          "points": 15,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": [
+        {
+          "label": "No. 1 weekend bonus",
+          "points": 20
+        },
+        {
+          "label": "Passed $25m domestic",
+          "points": 10
+        },
+        {
+          "label": "Passed $50m domestic",
+          "points": 15
+        },
+        {
+          "label": "Passed $75m domestic",
+          "points": 15
+        }
+      ]
+    },
+    "The Invite": {
+      "boxOffice": 0,
+      "awards": 170,
+      "total": 170,
+      "awardEvents": [
+        {
+          "points": 50,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best Feature, Best Adapted Screenplay, Outstanding Supporting Performance, and Gotham Audience Award"
+        },
+        {
+          "points": 25,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Movie For Grownups, Best Supporting Actor, Best Supporting Actress, and Best Screenplay"
+        },
+        {
+          "points": 50,
+          "label": "Gotham Awards · awards",
+          "categories": "Best Feature and Outstanding Supporting Performance"
+        },
+        {
+          "points": 45,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Feature, Best Director, and Best Supporting Performance"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Your Mother Your Mother Your Mother": {
+      "boxOffice": 0,
+      "awards": 150,
+      "total": 150,
+      "awardEvents": [
+        {
+          "points": 40,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best Feature, Outstanding Lead Performance, and Breakthrough Performer"
+        },
+        {
+          "points": 15,
+          "label": "Gotham Awards · awards",
+          "categories": "Breakthrough Performer"
+        },
+        {
+          "points": 85,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Feature, Best Director, Best Lead Performance, Best Supporting Performance, Best Breakthrough Performance, Best Cinematography, and Best Editing"
+        },
+        {
+          "points": 10,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Wild Horse Nine": {
+      "boxOffice": 20,
+      "awards": 125,
+      "total": 145,
+      "awardEvents": [
+        {
+          "points": 25,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best Original Screenplay and Outstanding Lead Performance"
+        },
+        {
+          "points": 30,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Movie For Grownups, Best Director, Best Actor, Best Supporting Actress, and Best Screenwriter"
+        },
+        {
+          "points": 25,
+          "label": "Gotham Awards · awards",
+          "categories": "Outstanding Lead Performance"
+        },
+        {
+          "points": 45,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": "Best Actor, Best Supporting Actor, and Best Original Screenplay"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Verity": {
+      "boxOffice": 136,
+      "awards": 0,
+      "total": 136,
+      "awardEvents": [],
+      "boxBonuses": [
+        {
+          "label": "No. 1 weekend bonus",
+          "points": 20
+        },
+        {
+          "label": "Passed $25m domestic",
+          "points": 10
+        },
+        {
+          "label": "Passed $50m domestic",
+          "points": 15
+        },
+        {
+          "label": "Passed $75m domestic",
+          "points": 15
+        }
+      ]
+    },
+    "Queen at Sea": {
+      "boxOffice": 0,
+      "awards": 130,
+      "total": 130,
+      "awardEvents": [
+        {
+          "points": 15,
+          "label": "Gotham Awards · nominations",
+          "categories": "Outstanding Supporting Performance"
+        },
+        {
+          "points": 25,
+          "label": "Gotham Awards · awards",
+          "categories": "Outstanding Supporting Performance"
+        },
+        {
+          "points": 90,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Feature, Best Director, Best Screenplay, Best Lead Performance, and two nominations in Best Supporting Performance"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Josephine": {
+      "boxOffice": 0,
+      "awards": 115,
+      "total": 115,
+      "awardEvents": [
+        {
+          "points": 40,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best Feature, Outstanding Supporting Performer, and Breakthrough Performer"
+        },
+        {
+          "points": 75,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Feature, Best Director, Best Screenplay, Best Supporting Performance, and Best Breakthrough Performance"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Clayface": {
+      "boxOffice": 112,
+      "awards": 0,
+      "total": 112,
+      "awardEvents": [],
+      "boxBonuses": [
+        {
+          "label": "No. 1 weekend bonus",
+          "points": 20
+        },
+        {
+          "label": "Passed $25m domestic",
+          "points": 10
+        },
+        {
+          "label": "Passed $50m domestic",
+          "points": 15
+        }
+      ]
+    },
+    "Other Mommy": {
+      "boxOffice": 105,
+      "awards": 0,
+      "total": 105,
+      "awardEvents": [],
+      "boxBonuses": [
+        {
+          "label": "No. 1 weekend bonus",
+          "points": 20
+        },
+        {
+          "label": "Passed $25m domestic",
+          "points": 10
+        },
+        {
+          "label": "Passed $50m domestic",
+          "points": 15
+        }
+      ]
+    },
+    "Tender Loving Care": {
+      "boxOffice": 0,
+      "awards": 105,
+      "total": 105,
+      "awardEvents": [
+        {
+          "points": 50,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best International Feature, Best Director, Best Original Screenplay, and Outstanding Supporting Performance"
+        },
+        {
+          "points": 25,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Movie For Grownups, Best Director, Best Actress, and Best Screenwriter"
+        },
+        {
+          "points": 10,
+          "label": "New York Film Critics Circle · awards",
+          "categories": "Special Award for Mike Leigh and Ensemble"
+        },
+        {
+          "points": 5,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best International Feature"
+        },
+        {
+          "points": 15,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Street Fighter": {
+      "boxOffice": 104,
+      "awards": 0,
+      "total": 104,
+      "awardEvents": [],
+      "boxBonuses": [
+        {
+          "label": "No. 1 weekend bonus",
+          "points": 20
+        },
+        {
+          "label": "Passed $25m domestic",
+          "points": 10
+        },
+        {
+          "label": "Passed $50m domestic",
+          "points": 15
+        }
+      ]
+    },
+    "Godzilla Minus Zero": {
+      "boxOffice": 102,
+      "awards": 0,
+      "total": 102,
+      "awardEvents": [],
+      "boxBonuses": [
+        {
+          "label": "No. 1 weekend bonus",
+          "points": 20
+        },
+        {
+          "label": "Passed $25m domestic",
+          "points": 10
+        },
+        {
+          "label": "Passed $50m domestic",
+          "points": 15
+        }
+      ]
+    },
+    "The Debut": {
+      "boxOffice": 0,
+      "awards": 100,
+      "total": 100,
+      "awardEvents": [
+        {
+          "points": 30,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best Feature and Outstanding Lead Performance"
+        },
+        {
+          "points": 15,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Actress, Best Supporting Actor, and Best Ensemble"
+        },
+        {
+          "points": 25,
+          "label": "Gotham Awards · awards",
+          "categories": "Outstanding Lead Performance"
+        },
+        {
+          "points": 30,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Screenplay and Best Lead Performance"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Possible Love": {
+      "boxOffice": 0,
+      "awards": 100,
+      "total": 100,
+      "awardEvents": [
+        {
+          "points": 35,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best International Feature, Best Original Screenplay, and Outstanding Lead Performance"
+        },
+        {
+          "points": 5,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Foreign Language Film"
+        },
+        {
+          "points": 30,
+          "label": "Gotham Awards · awards",
+          "categories": "Best International Feature and Best Original Screenplay"
+        },
+        {
+          "points": 20,
+          "label": "New York Film Critics Circle · awards",
+          "categories": "Best Actress and Best Screenplay"
+        },
+        {
+          "points": 10,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Teenage Sex and Death at Camp Miasma": {
+      "boxOffice": 0,
+      "awards": 100,
+      "total": 100,
+      "awardEvents": [
+        {
+          "points": 45,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best Feature, Best Director, and Outstanding Lead Performance"
+        },
+        {
+          "points": 25,
+          "label": "Gotham Awards · awards",
+          "categories": "Best Director"
+        },
+        {
+          "points": 20,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Director and Best Cinematography"
+        },
+        {
+          "points": 10,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Club Kid": {
+      "boxOffice": 6,
+      "awards": 85,
+      "total": 91,
+      "awardEvents": [
+        {
+          "points": 25,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best Feature and Breakthrough Director"
+        },
+        {
+          "points": 35,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Feature, Best Breakthrough Performance, and Best Cinematography"
+        },
+        {
+          "points": 25,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": "Best Directorial Debut"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Wildwood": {
+      "boxOffice": 80,
+      "awards": 10,
+      "total": 90,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "National Board of Review · awards",
+          "categories": "Best Animated Feature"
+        }
+      ],
+      "boxBonuses": [
+        {
+          "label": "Passed $25m domestic",
+          "points": 10
+        },
+        {
+          "label": "Passed $50m domestic",
+          "points": 15
+        }
+      ]
+    },
+    "The Cat in the Hat": {
+      "boxOffice": 80,
+      "awards": 0,
+      "total": 80,
+      "awardEvents": [],
+      "boxBonuses": [
+        {
+          "label": "Passed $25m domestic",
+          "points": 10
+        },
+        {
+          "label": "Passed $50m domestic",
+          "points": 15
+        }
+      ]
+    },
+    "Paper Tiger": {
+      "boxOffice": 3,
+      "awards": 75,
+      "total": 78,
+      "awardEvents": [
+        {
+          "points": 30,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best Feature and Outstanding Supporting Performance"
+        },
+        {
+          "points": 10,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Director and Best Screenwriter"
+        },
+        {
+          "points": 10,
+          "label": "New York Film Critics Circle · awards",
+          "categories": "Best Director"
+        },
+        {
+          "points": 25,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": "Best Supporting Actress"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Clarissa": {
+      "boxOffice": 0,
+      "awards": 75,
+      "total": 75,
+      "awardEvents": [
+        {
+          "points": 50,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best Feature, Best Adapted Screenplay, Outstanding Lead Performance, and Breakthrough Performer"
+        },
+        {
+          "points": 5,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Actress"
+        },
+        {
+          "points": 15,
+          "label": "Gotham Awards · awards",
+          "categories": "Best Adapted Screenplay"
+        },
+        {
+          "points": 5,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best International Feature"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Minotaur": {
+      "boxOffice": 0,
+      "awards": 75,
+      "total": 75,
+      "awardEvents": [
+        {
+          "points": 35,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best International Feature, Best Director, and Best Adapted Screenplay"
+        },
+        {
+          "points": 5,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Foreign Language Film"
+        },
+        {
+          "points": 25,
+          "label": "Gotham Awards · awards",
+          "categories": "Best Director"
+        },
+        {
+          "points": 10,
+          "label": "National Board of Review · awards",
+          "categories": "Best International Film"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "All of a Sudden": {
+      "boxOffice": 0,
+      "awards": 70,
+      "total": 70,
+      "awardEvents": [
+        {
+          "points": 50,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best International Feature, Best Director, Best Adapted Screenplay, and Outstanding Supporting Performance"
+        },
+        {
+          "points": 5,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Foreign Language Film"
+        },
+        {
+          "points": 10,
+          "label": "New York Film Critics Circle · awards",
+          "categories": "Best International Film"
+        },
+        {
+          "points": 5,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best International Feature"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "La Gradiva": {
+      "boxOffice": 0,
+      "awards": 70,
+      "total": 70,
+      "awardEvents": [
+        {
+          "points": 40,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best International Feature, Breakthrough Director, Best Original Screenplay, and Breakthrough Performer"
+        },
+        {
+          "points": 15,
+          "label": "Gotham Awards · awards",
+          "categories": "Breakthrough Director"
+        },
+        {
+          "points": 5,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best International First Feature"
+        },
+        {
+          "points": 10,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "The Only Living Pickpocket in New York": {
+      "boxOffice": 5,
+      "awards": 65,
+      "total": 70,
+      "awardEvents": [
+        {
+          "points": 15,
+          "label": "Gotham Awards · nominations",
+          "categories": "Outstanding Lead Performance"
+        },
+        {
+          "points": 15,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Actor, Best Ensemble, and Best Intergenerational Film"
+        },
+        {
+          "points": 10,
+          "label": "New York Film Critics Circle · awards",
+          "categories": "Best Actor"
+        },
+        {
+          "points": 15,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Lead Performance"
+        },
+        {
+          "points": 10,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "I Play Rocky": {
+      "boxOffice": 22,
+      "awards": 40,
+      "total": 62,
+      "awardEvents": [
+        {
+          "points": 15,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Screenwriter, Best Intergenerational Film, and Best Period Film"
+        },
+        {
+          "points": 25,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": "Breakthrough Performance"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "The Odyssey": {
+      "boxOffice": 0,
+      "awards": 55,
+      "total": 55,
+      "awardEvents": [
+        {
+          "points": 30,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Movie For Grownups, Best Director, Best Actor, Best Supporting Actor, and Best Ensemble"
+        },
+        {
+          "points": 25,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": "Outstanding Achievement in Cinematography"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Primetime": {
+      "boxOffice": 0,
+      "awards": 55,
+      "total": 55,
+      "awardEvents": [
+        {
+          "points": 40,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best Feature, Best Adapted Screenplay, and Outstanding Supporting Performance"
+        },
+        {
+          "points": 15,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Supporting Performance"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Project Hail Mary": {
+      "boxOffice": 0,
+      "awards": 50,
+      "total": 50,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "Gotham Awards · nominations",
+          "categories": "Gotham Audience Award"
+        },
+        {
+          "points": 40,
+          "label": "National Board of Review · awards",
+          "categories": "Best Film, Best Director, and Best Adapted Screenplay"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Focker In-Law": {
+      "boxOffice": 49,
+      "awards": 0,
+      "total": 49,
+      "awardEvents": [],
+      "boxBonuses": [
+        {
+          "label": "Passed $25m domestic",
+          "points": 10
+        }
+      ]
+    },
+    "Elsinore": {
+      "boxOffice": 1,
+      "awards": 45,
+      "total": 46,
+      "awardEvents": [
+        {
+          "points": 15,
+          "label": "Gotham Awards · nominations",
+          "categories": "Outstanding Lead Performance"
+        },
+        {
+          "points": 15,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Actor, Best Supporting Actress, and Best Period Film"
+        },
+        {
+          "points": 15,
+          "label": "Gotham Awards · awards",
+          "categories": "Legacy Tribute"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Blue Heron": {
+      "boxOffice": 0,
+      "awards": 45,
+      "total": 45,
+      "awardEvents": [
+        {
+          "points": 20,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best International Feature and Breakthrough Director"
+        },
+        {
+          "points": 10,
+          "label": "New York Film Critics Circle · awards",
+          "categories": "Best First Film"
+        },
+        {
+          "points": 5,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best International First Feature"
+        },
+        {
+          "points": 10,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Obsession": {
+      "boxOffice": 0,
+      "awards": 45,
+      "total": 45,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "Gotham Awards · nominations",
+          "categories": "Gotham Audience Award"
+        },
+        {
+          "points": 15,
+          "label": "Gotham Awards · awards",
+          "categories": "Spotlight Tribute"
+        },
+        {
+          "points": 20,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best First Screenplay and Best Lead Performance"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Hexed": {
+      "boxOffice": 42,
+      "awards": 0,
+      "total": 42,
+      "awardEvents": [],
+      "boxBonuses": [
+        {
+          "label": "Passed $25m domestic",
+          "points": 10
+        }
+      ]
+    },
+    "Ramayana: Rise of a Legend": {
+      "boxOffice": 41,
+      "awards": 0,
+      "total": 41,
+      "awardEvents": [],
+      "boxBonuses": [
+        {
+          "label": "Passed $25m domestic",
+          "points": 10
+        }
+      ]
+    },
+    "Wicker": {
+      "boxOffice": 24,
+      "awards": 15,
+      "total": 39,
+      "awardEvents": [
+        {
+          "points": 15,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Screenplay"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Is God Is": {
+      "boxOffice": 0,
+      "awards": 35,
+      "total": 35,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "Gotham Awards · nominations",
+          "categories": "Breakthrough Director"
+        },
+        {
+          "points": 25,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best First Feature, Best First Screenplay, and Best Breakthrough Performance"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Michael": {
+      "boxOffice": 0,
+      "awards": 35,
+      "total": 35,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "Gotham Awards · nominations",
+          "categories": "Gotham Audience Award"
+        },
+        {
+          "points": 10,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Supporting Actor and Best Supporting Actress"
+        },
+        {
+          "points": 15,
+          "label": "Gotham Awards · awards",
+          "categories": "Gotham Musical Tribute"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Once Upon a Time in Harlem": {
+      "boxOffice": 0,
+      "awards": 35,
+      "total": 35,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best Documentary Feature"
+        },
+        {
+          "points": 10,
+          "label": "New York Film Critics Circle · awards",
+          "categories": "Best Nonfiction Film"
+        },
+        {
+          "points": 5,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Documentary"
+        },
+        {
+          "points": 10,
+          "label": "National Board of Review · awards",
+          "categories": "Best Documentary"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Sense and Sensibility": {
+      "boxOffice": 18,
+      "awards": 15,
+      "total": 33,
+      "awardEvents": [
+        {
+          "points": 15,
+          "label": "Gotham Awards · nominations",
+          "categories": "Outstanding Supporting Performance"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Atonement": {
+      "boxOffice": 0,
+      "awards": 30,
+      "total": 30,
+      "awardEvents": [
+        {
+          "points": 30,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best First Feature, Best First Screenplay, Best Supporting Performance, and Best Editing"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Being Heumann": {
+      "boxOffice": 0,
+      "awards": 30,
+      "total": 30,
+      "awardEvents": [
+        {
+          "points": 15,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Movie For Grownups and Best Period Film"
+        },
+        {
+          "points": 15,
+          "label": "Gotham Awards · awards",
+          "categories": "Gotham Ensemble Tribute"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Fatherland": {
+      "boxOffice": 0,
+      "awards": 30,
+      "total": 30,
+      "awardEvents": [
+        {
+          "points": 25,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best International Feature and Outstanding Supporting Performance"
+        },
+        {
+          "points": 5,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Foreign Language Film"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "NAZA": {
+      "boxOffice": 1,
+      "awards": 25,
+      "total": 26,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best Documentary Feature"
+        },
+        {
+          "points": 5,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Documentary"
+        },
+        {
+          "points": 10,
+          "label": "National Board of Review · awards",
+          "categories": "NBR Freedom of Expression Award"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "A Fox Under a Pink Moon": {
+      "boxOffice": 0,
+      "awards": 25,
+      "total": 25,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best Documentary Feature"
+        },
+        {
+          "points": 15,
+          "label": "Gotham Awards · awards",
+          "categories": "Best Documentary Feature"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "The Christophers": {
+      "boxOffice": 0,
+      "awards": 25,
+      "total": 25,
+      "awardEvents": [
+        {
+          "points": 15,
+          "label": "Gotham Awards · nominations",
+          "categories": "Outstanding Lead Performance"
+        },
+        {
+          "points": 10,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Bedford Park": {
+      "boxOffice": 0,
+      "awards": 25,
+      "total": 25,
+      "awardEvents": [
+        {
+          "points": 25,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best First Feature, Best First Screenplay, and Best Lead Performance"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Late Fame": {
+      "boxOffice": 0,
+      "awards": 25,
+      "total": 25,
+      "awardEvents": [
+        {
+          "points": 15,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Lead Performance"
+        },
+        {
+          "points": 10,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Tony": {
+      "boxOffice": 0,
+      "awards": 25,
+      "total": 25,
+      "awardEvents": [
+        {
+          "points": 15,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Supporting Actor, Best Intergenerational Film, and Best Period Film"
+        },
+        {
+          "points": 10,
+          "label": "New York Film Critics Circle · awards",
+          "categories": "Best Supporting Performance"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Union County": {
+      "boxOffice": 0,
+      "awards": 25,
+      "total": 25,
+      "awardEvents": [
+        {
+          "points": 15,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Lead Performance"
+        },
+        {
+          "points": 10,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Digger": {
+      "boxOffice": 18,
+      "awards": 5,
+      "total": 23,
+      "awardEvents": [
+        {
+          "points": 5,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Actor"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Drummer Boy": {
+      "boxOffice": 20,
+      "awards": 0,
+      "total": 20,
+      "awardEvents": [],
+      "boxBonuses": []
+    },
+    "Misty Green": {
+      "boxOffice": 0,
+      "awards": 20,
+      "total": 20,
+      "awardEvents": [
+        {
+          "points": 5,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Director"
+        },
+        {
+          "points": 15,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Lead Performance"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Rose": {
+      "boxOffice": 0,
+      "awards": 20,
+      "total": 20,
+      "awardEvents": [
+        {
+          "points": 20,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": "Best Actress"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "The Further Mis-Adventures of Cliff Booth": {
+      "boxOffice": 4,
+      "awards": 15,
+      "total": 19,
+      "awardEvents": [
+        {
+          "points": 15,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Whalefall": {
+      "boxOffice": 17,
+      "awards": 0,
+      "total": 17,
+      "awardEvents": [],
+      "boxBonuses": []
+    },
+    "Artificial": {
+      "boxOffice": 0,
+      "awards": 15,
+      "total": 15,
+      "awardEvents": [
+        {
+          "points": 15,
+          "label": "Gotham Awards · nominations",
+          "categories": "Outstanding Supporting Performance"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Backrooms": {
+      "boxOffice": 0,
+      "awards": 15,
+      "total": 15,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "Gotham Awards · nominations",
+          "categories": "Gotham Audience Award"
+        },
+        {
+          "points": 5,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Cinematography"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Heart of the Beast": {
+      "boxOffice": 0,
+      "awards": 15,
+      "total": 15,
+      "awardEvents": [
+        {
+          "points": 15,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Ink": {
+      "boxOffice": 0,
+      "awards": 15,
+      "total": 15,
+      "awardEvents": [
+        {
+          "points": 15,
+          "label": "Gotham Awards · awards",
+          "categories": "Director Tribute"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Tuner": {
+      "boxOffice": 0,
+      "awards": 15,
+      "total": 15,
+      "awardEvents": [
+        {
+          "points": 5,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Intergenerational Film"
+        },
+        {
+          "points": 10,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Ghost Soldier": {
+      "boxOffice": 14,
+      "awards": 0,
+      "total": 14,
+      "awardEvents": [],
+      "boxBonuses": []
+    },
+    "American Doctor": {
+      "boxOffice": 0,
+      "awards": 10,
+      "total": 10,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Closure": {
+      "boxOffice": 0,
+      "awards": 10,
+      "total": 10,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "Gotham Awards · nominations",
+          "categories": "Best Documentary Feature"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Coyote vs. Acme": {
+      "boxOffice": 0,
+      "awards": 10,
+      "total": 10,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "New York Film Critics Circle · awards",
+          "categories": "Best Animated Film"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "The Drama": {
+      "boxOffice": 0,
+      "awards": 10,
+      "total": 10,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "Gotham Awards · nominations",
+          "categories": "Gotham Audience Award"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "The History of Concrete": {
+      "boxOffice": 0,
+      "awards": 10,
+      "total": 10,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "In Waves": {
+      "boxOffice": 0,
+      "awards": 10,
+      "total": 10,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best First Feature and Best Editing"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Mile End Kicks": {
+      "boxOffice": 0,
+      "awards": 10,
+      "total": 10,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "One in a Million": {
+      "boxOffice": 0,
+      "awards": 10,
+      "total": 10,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Rehearsals for a Revolution": {
+      "boxOffice": 0,
+      "awards": 10,
+      "total": 10,
+      "awardEvents": [
+        {
+          "points": 10,
+          "label": "National Board of Review · awards and/or lists",
+          "categories": ""
+        }
+      ],
+      "boxBonuses": []
+    },
+    "How to Rob a Bank": {
+      "boxOffice": 9,
+      "awards": 0,
+      "total": 9,
+      "awardEvents": [],
+      "boxBonuses": []
+    },
+    "The Social Reckoning": {
+      "boxOffice": 9,
+      "awards": 0,
+      "total": 9,
+      "awardEvents": [],
+      "boxBonuses": []
+    },
+    "Hershey": {
+      "boxOffice": 7,
+      "awards": 0,
+      "total": 7,
+      "awardEvents": [],
+      "boxBonuses": []
+    },
+    "A Talent for Murder": {
+      "boxOffice": 1,
+      "awards": 5,
+      "total": 6,
+      "awardEvents": [
+        {
+          "points": 5,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Actress"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Fjord": {
+      "boxOffice": 1,
+      "awards": 5,
+      "total": 6,
+      "awardEvents": [
+        {
+          "points": 5,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best International Feature"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "A Statement": {
+      "boxOffice": 0,
+      "awards": 5,
+      "total": 5,
+      "awardEvents": [
+        {
+          "points": 5,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Editing"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Behemoth!": {
+      "boxOffice": 0,
+      "awards": 5,
+      "total": 5,
+      "awardEvents": [
+        {
+          "points": 5,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Ensemble"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "The Devil Wears Prada 2": {
+      "boxOffice": 0,
+      "awards": 5,
+      "total": 5,
+      "awardEvents": [
+        {
+          "points": 5,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Actress"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Jimmy": {
+      "boxOffice": 5,
+      "awards": 0,
+      "total": 5,
+      "awardEvents": [],
+      "boxBonuses": []
+    },
+    "The Mosquito Bowl": {
+      "boxOffice": 0,
+      "awards": 5,
+      "total": 5,
+      "awardEvents": [
+        {
+          "points": 5,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Best Period Film"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "To Hold a Mountain": {
+      "boxOffice": 0,
+      "awards": 5,
+      "total": 5,
+      "awardEvents": [
+        {
+          "points": 5,
+          "label": "Independent Spirit Awards · nominations",
+          "categories": "Best Documentary"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Everest: The Other Side": {
+      "boxOffice": 2,
+      "awards": 0,
+      "total": 2,
+      "awardEvents": [],
+      "boxBonuses": []
+    },
+    "Christmas at the Kringles": {
+      "boxOffice": 1,
+      "awards": 0,
+      "total": 1,
+      "awardEvents": [],
+      "boxBonuses": []
+    },
+    "Klara and the Sun": {
+      "boxOffice": 1,
+      "awards": 0,
+      "total": 1,
+      "awardEvents": [],
+      "boxBonuses": []
+    },
+    "Victorian Psycho": {
+      "boxOffice": 1,
+      "awards": 0,
+      "total": 1,
+      "awardEvents": [],
+      "boxBonuses": []
+    }
+  }
+}

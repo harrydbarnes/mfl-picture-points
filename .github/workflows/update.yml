@@ -20,15 +20,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install numpy==2.2.6 scipy==1.15.3
+      - run: pip install numpy==2.2.6 scipy==1.15.3 lxml==5.4.0
+      - run: node tests/test_breakdown.cjs
+      - run: python tests/test_boxoffice.py
       - run: python scripts/update.py
       - name: Refresh Critics Choice nominations
         run: python scripts/critics.py || echo "Keeping the previous verified nominations"
+      - name: Refresh domestic box office
+        run: python scripts/boxoffice.py || echo "Keeping the previous box-office data"
       - name: Save updated data
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/scores.json data/teams.json.gz data/critics.json
+          git add data/scores.json data/teams.json.gz data/critics.json data/boxoffice.json data/release_cache.json
           git diff --cached --quiet || (git commit -m 'Update leaderboard scores' && git push)
       - uses: actions/upload-pages-artifact@v3
         with:
