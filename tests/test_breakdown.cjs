@@ -19,3 +19,9 @@ const mismatched = reconcileScore('Example',99,{films:{Example:{boxOffice:2,awar
 assert.equal(mismatched.reconciled,null);
 assert.equal(reconcileScore('Example',5,null,null,[{film:'Example',points:5}],'January 5, 2027').reconciled,null);
 console.log('Reconciled scores, stale observations, ambiguous splits and scoring dates passed.');
+const future=[{id:'globes-nomination',results:[{film:'Example',points:20}]}];
+let combined=reconcileScore('Example',296,baseline,boxoffice,critics,'December 8, 2026',future);
+assert.equal(combined.reconciled.awards,140);
+assert.ok(combined.reconciled.included.includes('globes-nomination'));
+let ambiguousEvents=reconcileScore('Example',276,baseline,boxoffice,critics,'December 8, 2026',[{id:'other',results:[{film:'Example',points:55}]}]);
+assert.equal(ambiguousEvents.reconciled,null);

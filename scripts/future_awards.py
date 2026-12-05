@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Poll structured awards tables. Publish only recognised, complete results.
+
+Third-party results are estimates until Vulture includes them. On source or shape
+failure keep the prior snapshot. Upcoming tables are never interpreted as results.
+"""
+import copy, datetime as dt, json, re, sys, urllib.request
+from pathlib import Path
+from lxml import html
+ROOT=Path(__file__).resolve().parents[1]
+SOURCES=[
+ {'id':'critics-choice','title':'Critics Choice Awards','url':'https://en.wikipedia.org/wiki/32nd_Critics%27_Choice_Awards','nominations':'2027-01-03','wins':'2027-01-03','kind':'critics','include_nominations':False},
+ {'id':'independent-spirit','title':'Independent Spirit Awards','url':'https://en.wikipedia.org/wiki/42nd_Independent_Spirit_Awards','nominations':'2027-03-06','wins':'2027-03-06','kind':'spirit','include_nominations':False},
+ {'id':'golden-globes','title':'Golden Globes','url':'https://en.wikipedia.org/wiki/84th_Golden_Globe_Awards','nominations':'2026-12-07','wins':'2027-01-10','kind':'globes'},
+ {'id':'bafta','title':'BAFTA Film Awards','url':'https://en.wikipedia.org/wiki/80th_British_Academy_Film_Awards','nominations':'2027-01-19','wins':'2027-02-21','kind':'bafta'},
+ {'id':'oscars','title':'Academy Awards','url':'https://en.wikipedia.org/wiki/99th_Academy_Awards','nominations':'2027-01-21','wins':'2027-03-14','kind':'oscars'},
+]
+def norm(s):return re.sub(r'[^a-z0-9]','',s.casefold())
+def rule(kind,name):
+ s=' '.join(name.lower().replace('–','-').split())
+ if kind=='globes':
+  if 'motion picture' in s and ('musical or comedy' in s or 'drama' in s) and not any(x in s for x in ['actor','actress']):return (20,35)
+  if (('actor' in s or 'actress' in s) and 'motion picture' in s) or s in ['best director','best screenplay','best original score','best original song','cinematic and box office achievement'] or ('motion picture' in s and ('animated' in s or 'non-english' in s)):return (15,25)
+ if kind in ('critics','spirit'):
+  major=['best picture','best feature','director','actor','actress','lead performance','supporting performance','breakthrough performance','original screenplay','adapted screenplay','best screenplay']
+  technical=['young actor','ensemble','cinematography','editing','costume','production design','score','song','sound','makeup','make-up','visual effects','animated','comedy','foreign','stunt','first feature','first screenplay','documentary','international feature','cassavetes','altman']
+  if any(x in s for x in major):return (15,25)
+  if any(x in s for x in technical):return (5,10)
+ if kind in ('oscars','bafta'):
+  if s in ('best picture','best film'):return (50,100) if kind=='oscars' else (20,35)
+  major=['director','actor','actress','screenplay'];mid=['animated','documentary','international feature','film not in the english language'];technical=['cinematography','costume','production design','makeup','make-up','sound','visual effects','film editing','original song','original score','casting']
+  if any(x in s for x in major):return (25,75) if kind=='oscars' else (20,35)
+  if any(x in s for x in mid):return (25,75) if kind=='oscars' else (10,20)
+  if any(x in s for x in technical) or (kind=='bafta' and any(x in s for x in ['british film','british debut','children','editing'])):return (15,50) if kind=='oscars' else (10,20)
+ return None
+
+def extract(page,config,film_names,today):
+ doc=html.fromstring(page);normalised={}
+ for name in film_names:normalised.setdefault(norm(name),[]).append(name)
+ possible=[]
+ for table in doc.xpath('//table[contains(concat(" ",normalize-space(@class)," ")," wikitable ")]'):
+  events=[];categories=set()
+  for cell in table.xpath('.//td[div and ul]'):
+   heading=' '.join(cell.xpath('./div[1]//text()')).strip();points=rule(config['kind'],heading)
+   if not points:continue
+   categories.add(heading)
+   for li in cell.xpath('./ul//li'):
+    item=copy.deepcopy(li)
+    for sub in item.xpath('./ul|./ol'):sub.getparent().remove(sub)
+    names=[]
+    for italic in item.xpath('.//i|.//em'):
+     title=' '.join(italic.text_content().split());match=normalised.get(norm(title),[])
+     if len(match)==1 and match[0] not in names:names.append(match[0])
+    if len(names)!=1:continue
+    film=names[0];events.append({'film':film,'category':heading,'date':config['nominations'],'points':points[0],'kind':'nomination','url':config['url']})
+    if today>=config['wins'] and item.xpath('./b|./strong|./i/b|./i/strong'):
+     events.append({'film':film,'category':heading,'date':config['wins'],'points':points[1],'kind':'win','url':config['url']})
+  if len(categories)>=6 and sum(e['kind']=='nomination' for e in events)>=15:possible.append((len(categories),events))
+ if not possible:return []
+ events=max(possible,key=lambda x:x[0])[1]
+ # Refuse partial winner parsing; nominations can safely survive independently.
+ if today>=config['wins'] and sum(x['kind']=='win' for x in events)<3:events=[e for e in events if e['kind']=='nomination']
+ return events
+
+def main():
+ path=ROOT/'data/future_awards.json';old=json.loads(path.read_text()) if path.exists() else {'events':[]};saved={e['id']:e for e in old.get('events',[])};today=dt.datetime.now(dt.timezone.utc).date().isoformat();films=json.loads((ROOT/'data/scores.json').read_text())['scores'];errors=[]
+ for source in SOURCES:
+  if today<source['nominations']:continue
+  try:
+   req=urllib.request.Request(source['url'],headers={'User-Agent':'PicturePoints/1.0 (https://github.com/harrydbarnes/mfl-picture-points)'})
+   with urllib.request.urlopen(req,timeout=35) as resp:page=resp.read()
+   results=extract(page,source,films,today)
+   for kind in ('nomination','win'):
+    if kind=='nomination' and not source.get('include_nominations',True):continue
+    selected=[x for x in results if x['kind']==kind];ident=source['id']+'-'+kind
+    if selected:saved[ident]={'id':ident,'title':source['title']+(' nominations' if kind=='nomination' else ' winners'),'date':source['nominations'] if kind=='nomination' else source['wins'],'source':source['url'],'results':selected}
+   if not results:errors.append(source['id']+': no complete recognised film table')
+  except Exception as e:errors.append(source['id']+': '+str(e))
+ path.write_text(json.dumps({'events':list(saved.values()),'errors':errors},ensure_ascii=False,indent=2)+'\n')
+ print('Award events available:',len(saved),'; incomplete or unavailable:',len(errors))
+if __name__=='__main__':main()
