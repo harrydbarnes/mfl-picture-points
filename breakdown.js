@@ -1,9 +1,10 @@
 /* Reconciliation deliberately keeps separately observed and official totals apart. */
 function reconcileScore(film, total, baseline, boxoffice, critics, leaderboardDate) {
   if (!Number.isFinite(total)) return null;
-  const find = (obj) => Object.entries(obj || {}).find(([name]) => name.toLocaleLowerCase() === film.toLocaleLowerCase())?.[1];
+  const norm = x => x.normalize('NFKD').toLocaleLowerCase().replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]/gu,'');
+  const find = (obj) => { const matches=Object.entries(obj||{}).filter(([name])=>norm(name)===norm(film)); return matches.length===1?matches[0][1]:null; };
   const base = find(baseline?.films), box = find(boxoffice?.films);
-  const events = (critics || []).filter(e => e.film.toLocaleLowerCase() === film.toLocaleLowerCase());
+  const events = (critics || []).filter(e => norm(e.film) === norm(film));
   const cc = events.reduce((n, event) => n + event.points, 0);
   const candidates = [];
   if (base) {

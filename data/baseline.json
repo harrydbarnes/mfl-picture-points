@@ -1550,6 +1550,60 @@
       "total": 1,
       "awardEvents": [],
       "boxBonuses": []
+    },
+    "La Bola Negra": {
+      "boxOffice": 4,
+      "awards": 70,
+      "total": 74,
+      "sourceReportedTotal": 79,
+      "caveat": "The independent source lists 74 category points but reports a 79-point total, a difference of 5. The category figures plus Critics Choice match Vulture’s current 169; the discrepancy is unresolved.",
+      "awardEvents": [
+        {
+          "points": 20,
+          "label": "Gotham Awards · nominations",
+          "categories": "Breakthrough Performer and Gotham Audience Award"
+        },
+        {
+          "points": 20,
+          "label": "AARP Movies for Grownups · nominations",
+          "categories": "Supporting Actress, Ensemble, Intergenerational Film and Foreign Language Film"
+        },
+        {
+          "points": 30,
+          "label": "Gotham Awards · awards",
+          "categories": "Vanguard Tribute and Audience Award"
+        }
+      ],
+      "boxBonuses": []
+    },
+    "Ebenezer: A Christmas Carol": {
+      "boxOffice": 77,
+      "awards": 0,
+      "total": 77,
+      "awardEvents": [],
+      "boxBonuses": [
+        {
+          "label": "No. 1 weekend bonus",
+          "points": 20
+        },
+        {
+          "label": "Passed $25m domestic",
+          "points": 10
+        }
+      ],
+      "caveat": "The independent tally lists this title as Ebenezer."
+    },
+    "Ramayana": {
+      "boxOffice": 41,
+      "awards": 0,
+      "total": 41,
+      "awardEvents": [],
+      "boxBonuses": [
+        {
+          "label": "Passed $25m domestic",
+          "points": 10
+        }
+      ]
     }
   }
 }

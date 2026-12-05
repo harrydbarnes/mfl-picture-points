@@ -18,6 +18,7 @@ class Parser(HTMLParser):
    self.lines.append(' '.join(''.join(self.parts).split()));self.in_p=False
  def handle_data(self,data):
   if self.in_p:self.parts.append(data)
+def normalize(text):return re.sub(r'[^a-z0-9]','',text.casefold())
 def build(source,films):
  p=Parser();p.feed(source);lines=p.lines
  try: start=lines.index('BEST PICTURE'); end=next(i for i in range(start,len(lines)) if 'FILM NOMINATIONS BY FILM' in lines[i])
@@ -28,7 +29,8 @@ def build(source,films):
   if not line or not current:continue
   # Nominees end in the film title followed by its distributor in brackets.
   raw=re.sub(r'\s*\([^()]*\)\s*$','',line).strip()
-  matches=[f for f in films if raw.casefold()==f.casefold() or raw.casefold().endswith(' – '+f.casefold()) or raw.casefold().endswith(' - '+f.casefold())]
+  final=re.split(r'\s+[–-]\s+',raw)[-1]
+  matches=[f for f in films if normalize(raw)==normalize(f) or normalize(final)==normalize(f)]
   if not matches:continue
   film=max(matches,key=len);categories[current]+=1
   events.append({'film':film,'date':'2026-12-04','category':current.title().replace(' / ','/'),'title':'Critics Choice nomination','points':15 if current in HIGH else 5,'provisional':True,'source':'Critics Choice Association','url':URL})

@@ -10,6 +10,8 @@ assert.deepEqual([x.reconciled.box,x.reconciled.awards],[401,0]);
 x = reconcileScore('Unreleased',85,null,null,[{film:'Unreleased',points:85}],'December 4, 2026');
 assert.equal(x.reconciled.critics,85);
 assert.equal(reconcileScore('Zero',0,null,null,[],'December 4, 2026').reconciled.box,0);
+assert.equal(reconcileScore('Focker-in-Law',49,{films:{'Focker In-Law':{boxOffice:49,awards:0}}},null,[],'December 4, 2026').reconciled.box,49);
+assert.equal(reconcileScore('Michael ',10,null,null,[{film:'Michael',points:10}],'December 4, 2026').reconciled.awards,10);
 const ambiguous = reconcileScore('Example',25,{films:{Example:{boxOffice:0,awards:5}}},{films:{Example:{score:20}}},[{film:'Example',points:20}],'December 4, 2026');
 assert.equal(ambiguous.reconciled,null);
 assert.equal(ambiguous.ambiguous,true);
