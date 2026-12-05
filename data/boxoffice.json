@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T08:22:46+00:00",
+  "checkedAt": "2026-12-05T08:27:01+00:00",
   "latestWeekend": "2026-11-29",
   "source": "Box Office Mojo domestic weekend charts",
   "films": {
@@ -201,6 +201,15 @@
         }
       ]
     },
+    "Misty Green": {
+      "score": 0,
+      "gross": 141126,
+      "releaseDate": "2026-10-09",
+      "asOf": "2026-10-18",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl3477111041/",
+      "events": []
+    },
     "Musk": {
       "score": 0,
       "gross": 758868,
@@ -276,6 +285,93 @@
         }
       ]
     },
+    "You Can See Everything": {
+      "score": 156,
+      "gross": 96371501,
+      "releaseDate": "2026-10-16",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 1,
+      "url": "https://www.boxofficemojo.com/release/rl3025109249/",
+      "events": [
+        {
+          "date": "2026-10-18",
+          "label": "Domestic gross reached $15.6m",
+          "points": 15,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W42/"
+        },
+        {
+          "date": "2026-10-25",
+          "label": "Domestic gross reached $44.4m",
+          "points": 29,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W43/"
+        },
+        {
+          "date": "2026-10-25",
+          "label": "Passed $25m domestic",
+          "points": 10,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W43/"
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Domestic gross reached $64.7m",
+          "points": 20,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W44/"
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Passed $50m domestic",
+          "points": 15,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W44/"
+        },
+        {
+          "date": "2026-11-01",
+          "label": "No. 1 domestic weekend",
+          "points": 20,
+          "kind": "number-one",
+          "url": "https://www.boxofficemojo.com/weekend/2026W44/"
+        },
+        {
+          "date": "2026-11-08",
+          "label": "Domestic gross reached $79.4m",
+          "points": 15,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W45/"
+        },
+        {
+          "date": "2026-11-08",
+          "label": "Passed $75m domestic",
+          "points": 15,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W45/"
+        },
+        {
+          "date": "2026-11-15",
+          "label": "Domestic gross reached $88.9m",
+          "points": 9,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W46/"
+        },
+        {
+          "date": "2026-11-22",
+          "label": "Domestic gross reached $93.5m",
+          "points": 5,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        },
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $96.4m",
+          "points": 3,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        }
+      ]
+    },
     "Whalefall": {
       "score": 17,
       "gross": 17669031,
@@ -314,6 +410,44 @@
         }
       ]
     },
+    "La Bola Negra": {
+      "score": 4,
+      "gross": 4288163,
+      "releaseDate": "2026-10-16",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl2672460033/",
+      "events": [
+        {
+          "date": "2026-11-01",
+          "label": "Domestic gross reached $1.2m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W44/"
+        },
+        {
+          "date": "2026-11-08",
+          "label": "Domestic gross reached $2.5m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W45/"
+        },
+        {
+          "date": "2026-11-15",
+          "label": "Domestic gross reached $3.5m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W46/"
+        },
+        {
+          "date": "2026-11-22",
+          "label": "Domestic gross reached $4.0m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        }
+      ]
+    },
     "Once Upon a Time in Harlem": {
       "score": 0,
       "gross": 764659,
@@ -322,6 +456,145 @@
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl1152548865/",
       "events": []
+    },
+    "Clayface": {
+      "score": 112,
+      "gross": 67330706,
+      "releaseDate": "2026-10-23",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 1,
+      "url": "https://www.boxofficemojo.com/release/rl3542188033/",
+      "events": [
+        {
+          "date": "2026-10-25",
+          "label": "Domestic gross reached $24.0m",
+          "points": 24,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W43/"
+        },
+        {
+          "date": "2026-10-25",
+          "label": "No. 1 domestic weekend",
+          "points": 20,
+          "kind": "number-one",
+          "url": "https://www.boxofficemojo.com/weekend/2026W43/"
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Domestic gross reached $44.7m",
+          "points": 20,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W44/"
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Passed $25m domestic",
+          "points": 10,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W44/"
+        },
+        {
+          "date": "2026-11-08",
+          "label": "Domestic gross reached $56.7m",
+          "points": 12,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W45/"
+        },
+        {
+          "date": "2026-11-08",
+          "label": "Passed $50m domestic",
+          "points": 15,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W45/"
+        },
+        {
+          "date": "2026-11-15",
+          "label": "Domestic gross reached $63.6m",
+          "points": 7,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W46/"
+        },
+        {
+          "date": "2026-11-22",
+          "label": "Domestic gross reached $66.2m",
+          "points": 3,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        },
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $67.3m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        }
+      ]
+    },
+    "Wildwood": {
+      "score": 80,
+      "gross": 55030633,
+      "releaseDate": "2026-10-23",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl3065282561/",
+      "events": [
+        {
+          "date": "2026-10-25",
+          "label": "Domestic gross reached $12.3m",
+          "points": 12,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W43/"
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Domestic gross reached $27.4m",
+          "points": 15,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W44/"
+        },
+        {
+          "date": "2026-11-01",
+          "label": "Passed $25m domestic",
+          "points": 10,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W44/"
+        },
+        {
+          "date": "2026-11-08",
+          "label": "Domestic gross reached $40.1m",
+          "points": 13,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W45/"
+        },
+        {
+          "date": "2026-11-15",
+          "label": "Domestic gross reached $48.4m",
+          "points": 8,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W46/"
+        },
+        {
+          "date": "2026-11-22",
+          "label": "Domestic gross reached $52.2m",
+          "points": 4,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        },
+        {
+          "date": "2026-11-22",
+          "label": "Passed $50m domestic",
+          "points": 15,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        },
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $55.0m",
+          "points": 3,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        }
+      ]
     },
     "Wicker": {
       "score": 24,
@@ -394,6 +667,47 @@
       "url": "https://www.boxofficemojo.com/release/rl1834975489/",
       "events": []
     },
+    "Everest: The Other Side": {
+      "score": 2,
+      "gross": 2384060,
+      "releaseDate": "2026-10-30",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl3259007233/",
+      "events": [
+        {
+          "date": "2026-11-01",
+          "label": "Domestic gross reached $1.1m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W44/"
+        },
+        {
+          "date": "2026-11-15",
+          "label": "Domestic gross reached $2.3m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W46/"
+        }
+      ]
+    },
+    "Christmas at the Kringles": {
+      "score": 1,
+      "gross": 1005872,
+      "releaseDate": "2026-10-30",
+      "asOf": "2026-11-08",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl3954212865/",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "label": "Domestic gross reached $1.0m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W45/"
+        }
+      ]
+    },
     "The Mosquito Bowl": {
       "score": 0,
       "gross": 754396,
@@ -411,6 +725,164 @@
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl1145536769/",
       "events": []
+    },
+    "Closure": {
+      "score": 0,
+      "gross": 7806,
+      "releaseDate": "2026-10-28",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl290423041/",
+      "events": []
+    },
+    "Godzilla Minus Zero": {
+      "score": 102,
+      "gross": 57884145,
+      "releaseDate": "2026-11-06",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 1,
+      "url": "https://www.boxofficemojo.com/release/rl3834216449/",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "label": "Domestic gross reached $30.6m",
+          "points": 30,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W45/"
+        },
+        {
+          "date": "2026-11-08",
+          "label": "Passed $25m domestic",
+          "points": 10,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W45/"
+        },
+        {
+          "date": "2026-11-08",
+          "label": "No. 1 domestic weekend",
+          "points": 20,
+          "kind": "number-one",
+          "url": "https://www.boxofficemojo.com/weekend/2026W45/"
+        },
+        {
+          "date": "2026-11-15",
+          "label": "Domestic gross reached $49.1m",
+          "points": 19,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W46/"
+        },
+        {
+          "date": "2026-11-22",
+          "label": "Domestic gross reached $54.7m",
+          "points": 5,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        },
+        {
+          "date": "2026-11-22",
+          "label": "Passed $50m domestic",
+          "points": 15,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        },
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $57.9m",
+          "points": 3,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        }
+      ]
+    },
+    "The Cat in the Hat": {
+      "score": 80,
+      "gross": 55830018,
+      "releaseDate": "2026-11-06",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl3529146369/",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "label": "Domestic gross reached $20.0m",
+          "points": 20,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W45/"
+        },
+        {
+          "date": "2026-11-15",
+          "label": "Domestic gross reached $38.1m",
+          "points": 18,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W46/"
+        },
+        {
+          "date": "2026-11-15",
+          "label": "Passed $25m domestic",
+          "points": 10,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W46/"
+        },
+        {
+          "date": "2026-11-22",
+          "label": "Domestic gross reached $47.0m",
+          "points": 8,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        },
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $55.8m",
+          "points": 9,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        },
+        {
+          "date": "2026-11-29",
+          "label": "Passed $50m domestic",
+          "points": 15,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        }
+      ]
+    },
+    "Drummer Boy": {
+      "score": 20,
+      "gross": 20416332,
+      "releaseDate": "2026-11-06",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl3544285441/",
+      "events": [
+        {
+          "date": "2026-11-08",
+          "label": "Domestic gross reached $9.4m",
+          "points": 9,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W45/"
+        },
+        {
+          "date": "2026-11-15",
+          "label": "Domestic gross reached $16.1m",
+          "points": 7,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W46/"
+        },
+        {
+          "date": "2026-11-22",
+          "label": "Domestic gross reached $18.9m",
+          "points": 2,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        },
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $20.4m",
+          "points": 2,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        }
+      ]
     },
     "Ramayana": {
       "score": 41,
@@ -485,6 +957,37 @@
           "points": 1,
           "kind": "gross",
           "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        }
+      ]
+    },
+    "Club Kid": {
+      "score": 6,
+      "gross": 6214943,
+      "releaseDate": "2026-11-06",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl3183378433/",
+      "events": [
+        {
+          "date": "2026-11-15",
+          "label": "Domestic gross reached $1.5m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W46/"
+        },
+        {
+          "date": "2026-11-22",
+          "label": "Domestic gross reached $3.4m",
+          "points": 2,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        },
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $6.2m",
+          "points": 3,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
         }
       ]
     },
@@ -661,6 +1164,30 @@
         }
       ]
     },
+    "Hexed": {
+      "score": 42,
+      "gross": 32010902,
+      "releaseDate": "2026-11-25",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl3186130945/",
+      "events": [
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $32.0m",
+          "points": 32,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        },
+        {
+          "date": "2026-11-29",
+          "label": "Passed $25m domestic",
+          "points": 10,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        }
+      ]
+    },
     "Hershey": {
       "score": 7,
       "gross": 7008203,
@@ -677,7 +1204,33 @@
           "url": "https://www.boxofficemojo.com/weekend/2026W48/"
         }
       ]
+    },
+    "The Further Misadventures of Cliff Booth": {
+      "score": 4,
+      "gross": 4102205,
+      "releaseDate": "2026-11-25",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl391086337/",
+      "events": [
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $4.1m",
+          "points": 4,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        }
+      ]
+    },
+    "All of a Sudden": {
+      "score": 0,
+      "gross": 45864,
+      "releaseDate": "2026-11-25",
+      "asOf": "2026-11-29",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl4050223361/",
+      "events": []
     }
   },
-  "awaitingReleaseDate": 4
+  "awaitingReleaseDate": 9
 }
