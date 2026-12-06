@@ -1,4 +1,6 @@
 {
   "events": [],
-  "errors": []
+  "errors": [
+    "lafca: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.lafca.net'. (_ssl.c:1011)>"
+  ]
 }
