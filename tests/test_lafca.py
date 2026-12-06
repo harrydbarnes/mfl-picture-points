@@ -33,3 +33,7 @@ saved={'old':{'id':'old'}}; errors=[]
 update(saved,['Film A'],'2026-12-05',errors)
 assert saved=={'old':{'id':'old'}} and not errors
 print('LAFCA winners, runners-up, scoring and incomplete sources passed.')
+
+nested='<h1>2026 Los Angeles Film Critics Association Awards</h1><ul><li>BEST LEAD PERFORMANCE:<ul><li><i>Film A</i><ul><li>Runner-up: <i>Film C</i></li></ul></li></ul></li><li>BEST SCREENPLAY:<ul><li>Film B<ul><li>Runner-up: <i>Film D</i></li></ul></li></ul></li></ul>'
+nested_results=extract_secondary(nested.encode(),['Film A','Film B','Film C','Film D'])
+assert {x['film'] for x in nested_results}=={'Film A','Film B'}

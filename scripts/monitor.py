@@ -16,7 +16,7 @@ def check(ledger,now):
   try:due=dt.date.fromisoformat(item['date'])
   except (KeyError,ValueError):continue
   status=item.get('status','')
-  if today>due+dt.timedelta(days=2) and (status in ('not yet supported','source unavailable','awaiting source or complete results') or status.startswith('missing')):
+  if today>due+dt.timedelta(days=2) and (status in ('not yet supported','source unavailable','awaiting source or complete results','partial results available') or status.startswith('missing')):
    problems.append(item['name']+': '+status)
  return problems
 if __name__=='__main__':

@@ -34,7 +34,7 @@ def build(scores,base,box,critics,future,ratings,health,today):
   if adapter=='historical': status='historical snapshot; may be incomplete'
   elif adapter=='critics-choice':status='available' if critics else 'source unavailable'
   elif adapter=='missing':status='not yet supported'
-  elif adapter in ids:status='available'
+  elif adapter in ids:status='partial results available' if any(e['id']==adapter and 'so far' in e.get('title','').lower() for e in future.get('events',[])) else 'available'
   elif today<date:status='scheduled'
   else:status='awaiting source or complete results'
   coverage.append({'name':label,'date':date,'status':status,'rules':RULES})

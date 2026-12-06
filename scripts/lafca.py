@@ -73,10 +73,17 @@ def extract_secondary(page, film_names, url=FALLBACK):
         if heading not in CATEGORIES: continue
         categories.setdefault(heading,[])
         for item in li.xpath('./ul/li'):
-            if re.search(r'\brunners?[- ]?up\b',item.text_content(),re.I): continue
-            for italic in item.xpath('.//i|.//em'):
-                title=' '.join(italic.text_content().split());match=names.get(norm(title),[])
-                if len(match)==1: categories[heading].append(match[0])
+            # Wikipedia sometimes nests the runners-up under the final winner.
+            # Remove those lists before deciding whether the item is a winner.
+            winner=copy.deepcopy(item)
+            for child in winner.xpath('./ul|./ol'): child.getparent().remove(child)
+            line=' '.join(winner.text_content().split())
+            if re.search(r'\brunners?[- ]?up\b',line,re.I): continue
+            titles=[' '.join(x.text_content().split()) for x in winner.xpath('.//i|.//em')]
+            # Some newly announced winners have not yet been linked or italicised.
+            if not titles: titles=[x.strip() for x in re.split(r'\s+[–—]\s+',line)]
+            matches={m for title in titles for m in names.get(norm(title),[])}
+            if len(matches)==1:categories[heading].append(matches.pop())
     if sum(bool(v) for v in categories.values())<2 or sum(map(len,categories.values()))<2:
         raise ValueError('Secondary LAFCA winners not yet sufficiently recognisable')
     return [{'film':film,'category':category.title(),'date':DATE,'points':CATEGORIES[category],
