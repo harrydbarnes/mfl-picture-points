@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from lafca import extract, update
+from lafca import extract, extract_secondary, update
 
 categories=['BEST PICTURE','BEST DIRECTOR','BEST LEAD PERFORMANCE','BEST SUPPORTING PERFORMANCE','BEST SCREENPLAY','BEST ANIMATION','BEST CINEMATOGRAPHY']
 page='<h1>Los Angeles Film Critics Association Awards 2026</h1>'
@@ -13,6 +13,12 @@ assert len(r)==8
 assert all(x['film'] not in ['Film B','Film D'] for x in r)
 assert next(x['points'] for x in r if x['category']=='Best Picture')==20
 assert any(x['film']=='Film C' and x['points']==10 for x in r)
+secondary='<h1>2026 Los Angeles Film Critics Association Awards</h1><ul>'
+for c in categories:
+    secondary += '<li><b>'+c+':</b><ul><li><i>Film A</i></li><li>Runner-up: <i>Film B</i></li></ul></li>'
+secondary += '</ul>'
+result=extract_secondary(secondary.encode(),['Film A','Film B'])
+assert len(result)==7 and all(x['film']=='Film A' for x in result)
 try:
     extract(page.replace('2026','2025').encode(),['Film A'])
     raise AssertionError('accepted wrong year')

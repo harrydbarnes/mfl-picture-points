@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Read film winners from LAFCA's own annual results page, never runners-up."""
+import copy
 import re
 import urllib.request
 from urllib.parse import urlparse
@@ -7,6 +8,7 @@ from lxml import html
 from future_awards import norm
 
 URL = 'https://www.lafca.net/Years/2026.php'
+FALLBACK = 'https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards'
 DATE = '2026-12-06'
 CATEGORIES = {
  'BEST PICTURE':20, 'BEST DIRECTOR':10, 'BEST LEAD PERFORMANCE':10,
@@ -53,6 +55,33 @@ def extract(page, film_names, url=URL, year='2026', date=DATE):
                 'points':CATEGORIES[category], 'kind':'win', 'url':url})
     return results
 
+def extract_secondary(page, film_names, url=FALLBACK):
+    doc=html.fromstring(page, parser=html.HTMLParser(encoding='utf-8'))
+    if '2026 Los Angeles Film Critics Association Awards'.lower() not in doc.text_content().lower():
+        raise ValueError('Not the expected LAFCA results page')
+    aliases={'BEST FILM':'BEST PICTURE','BEST ANIMATED FILM':'BEST ANIMATION',
+             'BEST FOREIGN-LANGUAGE FILM':'BEST FOREIGN LANGUAGE FILM',
+             'BEST DOCUMENTARY FILM':'BEST DOCUMENTARY'}
+    names={}
+    for film in film_names: names.setdefault(norm(film),[]).append(film)
+    categories={}
+    for li in doc.xpath('//li[ul]'):
+        lead=copy.deepcopy(li)
+        for child in lead.xpath('./ul|./ol'): child.getparent().remove(child)
+        heading=' '.join(lead.text_content().strip(' :\n').upper().split())
+        heading=aliases.get(heading,heading)
+        if heading not in CATEGORIES: continue
+        categories.setdefault(heading,[])
+        for item in li.xpath('./ul/li'):
+            if re.search(r'\brunners?[- ]?up\b',item.text_content(),re.I): continue
+            for italic in item.xpath('.//i|.//em'):
+                title=' '.join(italic.text_content().split());match=names.get(norm(title),[])
+                if len(match)==1: categories[heading].append(match[0])
+    if len(categories)<7 or sum(map(len,categories.values()))<3:
+        raise ValueError('Secondary LAFCA winners not yet complete or recognisable')
+    return [{'film':film,'category':category.title(),'date':DATE,'points':CATEGORIES[category],
+             'kind':'win','url':url} for category,films in categories.items() for film in films]
+
 def update(saved, films, today, errors):
     if today < DATE: return
     try:
@@ -64,4 +93,15 @@ def update(saved, films, today, errors):
         saved['lafca-win']={'id':'lafca-win','title':'Los Angeles Film Critics winners',
             'date':DATE,'source':URL,'results':results}
     except Exception as exc:
-        errors.append('lafca: '+str(exc))
+        # LAFCA's own HTTPS certificate currently fails verification. Do not
+        # bypass TLS; fall back to clearly identified secondary coverage.
+        try:
+            request=urllib.request.Request(FALLBACK,headers={'User-Agent':'PicturePoints/1.0 (https://github.com/harrydbarnes/mfl-picture-points)'})
+            with urllib.request.urlopen(request,timeout=35) as response:
+                if urlparse(response.geturl()).hostname != 'en.wikipedia.org':
+                    raise ValueError('Unexpected results redirect')
+                results=extract_secondary(response.read(),films)
+            saved['lafca-win']={'id':'lafca-win','title':'Los Angeles Film Critics winners',
+                'date':DATE,'source':FALLBACK,'results':results}
+        except Exception as fallback_exc:
+            errors.append('lafca: official source unavailable; secondary results incomplete: '+str(fallback_exc))
