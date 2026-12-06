@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T22:16:19+00:00",
+  "generatedAt": "2026-12-06T22:33:36+00:00",
   "leaderboardDate": "December 4, 2026",
   "events": [
     {
@@ -4858,7 +4858,7 @@
     {
       "name": "National Society of Film Critics",
       "date": "2027-01-02",
-      "status": "not yet supported",
+      "status": "scheduled",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
@@ -4870,19 +4870,19 @@
     {
       "name": "Actor Awards nominations",
       "date": "2027-01-06",
-      "status": "not yet supported",
+      "status": "scheduled",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
       "name": "Directors Guild nominations",
       "date": "2027-01-07",
-      "status": "not yet supported",
+      "status": "scheduled",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
       "name": "Producers Guild nominations",
       "date": "2027-01-08",
-      "status": "not yet supported",
+      "status": "scheduled",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
@@ -4894,7 +4894,7 @@
     {
       "name": "AARP winners",
       "date": "2027-01-09",
-      "status": "not yet supported",
+      "status": "scheduled",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
@@ -4918,7 +4918,7 @@
     {
       "name": "Directors Guild winners",
       "date": "2027-01-30",
-      "status": "not yet supported",
+      "status": "scheduled",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
@@ -4936,13 +4936,13 @@
     {
       "name": "Producers Guild winners",
       "date": "2027-02-27",
-      "status": "not yet supported",
+      "status": "scheduled",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
       "name": "Actor Awards winners",
       "date": "2027-02-28",
-      "status": "not yet supported",
+      "status": "scheduled",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
@@ -4975,42 +4975,52 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:16:08+00:00",
-      "lastSuccess": "2026-12-06T22:16:08+00:00",
+      "lastAttempt": "2026-12-06T22:33:32+00:00",
+      "lastSuccess": "2026-12-06T22:33:32+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:16:08+00:00",
-      "lastSuccess": "2026-12-06T22:16:08+00:00",
+      "lastAttempt": "2026-12-06T22:33:32+00:00",
+      "lastSuccess": "2026-12-06T22:33:32+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:16:08+00:00",
-      "lastSuccess": "2026-12-06T22:16:08+00:00",
+      "lastAttempt": "2026-12-06T22:33:32+00:00",
+      "lastSuccess": "2026-12-06T22:33:32+00:00",
       "problems": []
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:16:08+00:00",
-      "lastSuccess": "2026-12-06T22:16:08+00:00",
+      "lastAttempt": "2026-12-06T22:33:32+00:00",
+      "lastSuccess": "2026-12-06T22:33:32+00:00",
       "problems": []
+    },
+    {
+      "id": "ratings-provider",
+      "label": "MDBList rating capture",
+      "status": "attention",
+      "lastAttempt": "2026-12-06T22:33:32+00:00",
+      "lastSuccess": null,
+      "problems": [
+        "MDBList API key is not configured."
+      ]
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "attention",
-      "lastAttempt": "2026-12-06T22:16:08+00:00",
+      "lastAttempt": "2026-12-06T22:33:32+00:00",
       "lastSuccess": "2026-12-06T22:08:20+00:00",
       "problems": [
-        "No authorised rating data provider or observations are connected."
+        "No scoring-day observations have been captured yet."
       ]
     }
   ],
