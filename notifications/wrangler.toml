@@ -1,0 +1,9 @@
+name = "mfl-picture-points-notifications"
+main = "worker.mjs"
+compatibility_date = "2026-10-01"
+# Replace the database_id after creating the database. Keep private values in
+# Cloudflare Worker secrets and GitHub Actions secrets, never in this file.
+[[d1_databases]]
+binding = "DB"
+database_name = "mfl-picture-points-notifications"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

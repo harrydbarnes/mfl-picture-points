@@ -35,12 +35,19 @@ jobs:
       - run: python tests/test_ledger.py
       - run: python tests/test_source_health.py
       - run: python tests/test_monitor.py
+      - run: python tests/test_notifications.py
+      - run: node tests/test_notification_worker.mjs
       - name: Refresh sources and record health
         env:
           MDBLIST_API_KEY: ${{ secrets.MDBLIST_API_KEY }}
         run: python scripts/refresh_sources.py
       - name: Build sourced scoring ledger
         run: python scripts/build_ledger.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notification-ledger
+          path: data/ledger.json
+          retention-days: 1
       - name: Summarise source health
         run: |
           python -c 'import json; d=json.load(open("data/source_health.json")); print("\n".join("{}: {}".format(x["label"], x["status"]) for x in d["sources"]))' >> "$GITHUB_STEP_SUMMARY"
@@ -63,3 +70,24 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  notifications:
+    needs: [update, deploy]
+    runs-on: ubuntu-latest
+    env:
+      PUSH_SERVICE_URL: ${{ secrets.PUSH_SERVICE_URL }}
+      PUSH_ADMIN_SECRET: ${{ secrets.PUSH_ADMIN_SECRET }}
+      PUSH_VAPID_PRIVATE_KEY: ${{ secrets.PUSH_VAPID_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: notification-ledger
+          path: data
+      - name: Install web push sender
+        if: env.PUSH_SERVICE_URL != '' && env.PUSH_ADMIN_SECRET != '' && env.PUSH_VAPID_PRIVATE_KEY != ''
+        run: pip install pywebpush==2.5.0
+      - name: Send opted-in film updates
+        run: python scripts/send_notifications.py

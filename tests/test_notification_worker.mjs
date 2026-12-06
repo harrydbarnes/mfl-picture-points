@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import worker,{validEndpoint,validateSubscription} from '../notifications/worker.mjs';
+const valid=['https://fcm.googleapis.com/fcm/send/abc','https://updates.push.services.mozilla.com/wpush/v2/a','https://web.push.apple.com/QWE','https://foo.push.apple.com/x','https://foo.notify.windows.com/x'];
+for(const endpoint of valid)assert.equal(validEndpoint(endpoint),true,endpoint);
+for(const endpoint of ['http://fcm.googleapis.com/a','https://fcm.googleapis.com.evil.test/a','https://evil.test/a','https://user@fcm.googleapis.com/a','https://127.0.0.1/a','https://push.apple.com/a'])assert.equal(validEndpoint(endpoint),false,endpoint);
+const base={subscription:{endpoint:valid[0],keys:{p256dh:'A'.repeat(87),auth:'a'.repeat(22)}},films:['Film A','Film B'],cadence:'instant'};
+assert.equal(validateSubscription(base),true);assert.equal(validateSubscription({...base,films:[]}),false);assert.equal(validateSubscription({...base,films:['a','a']}),false);assert.equal(validateSubscription({...base,cadence:'spam'}),false);assert.equal(validateSubscription({...base,subscription:{...base.subscription,endpoint:'https://example.com/private'}}),false);
+const forbidden=await worker.fetch(new Request('https://x.workers.dev/admin/subscriptions'),{ADMIN_SECRET:'secret'.repeat(8)});assert.equal(forbidden.status,404);
+const cors=await worker.fetch(new Request('https://x.workers.dev/subscription',{method:'POST',headers:{Origin:'https://evil.test'}}),{});assert.equal(cors.status,403);
+console.log('Push endpoint allow-list, selection validation and admin access passed.');
