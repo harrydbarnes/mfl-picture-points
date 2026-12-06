@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T22:14:17+00:00",
+  "generatedAt": "2026-12-06T22:16:19+00:00",
   "leaderboardDate": "December 4, 2026",
   "events": [
     {
@@ -3171,9 +3171,53 @@
       "group": "Los Angeles Film Critics results so far"
     },
     {
+      "id": "d92912fc993041c83c57",
+      "film": "Elsinore",
+      "category": "Best Lead Performance",
+      "date": "2026-12-06",
+      "points": 10,
+      "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Los Angeles Film Critics results so far"
+    },
+    {
       "id": "667b29ae63066184de75",
       "film": "All of a Sudden",
       "category": "Best Supporting Performance",
+      "date": "2026-12-06",
+      "points": 10,
+      "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Los Angeles Film Critics results so far"
+    },
+    {
+      "id": "ca8df5cc600b6f39070f",
+      "film": "Possible Love",
+      "category": "Best Screenplay",
+      "date": "2026-12-06",
+      "points": 10,
+      "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Los Angeles Film Critics results so far"
+    },
+    {
+      "id": "6cd4bb3d6f0ae2fa567b",
+      "film": "Fatherland",
+      "category": "Best Cinematography",
+      "date": "2026-12-06",
+      "points": 10,
+      "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Los Angeles Film Critics results so far"
+    },
+    {
+      "id": "c72b3be22ad4c186c37b",
+      "film": "Iron Boy",
+      "category": "Best Animation",
       "date": "2026-12-06",
       "points": 10,
       "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
@@ -4790,7 +4834,7 @@
     {
       "name": "Los Angeles Film Critics",
       "date": "2026-12-06",
-      "status": "available",
+      "status": "partial results available",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
@@ -4931,39 +4975,39 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:14:06+00:00",
-      "lastSuccess": "2026-12-06T22:14:06+00:00",
+      "lastAttempt": "2026-12-06T22:16:08+00:00",
+      "lastSuccess": "2026-12-06T22:16:08+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:14:06+00:00",
-      "lastSuccess": "2026-12-06T22:14:06+00:00",
+      "lastAttempt": "2026-12-06T22:16:08+00:00",
+      "lastSuccess": "2026-12-06T22:16:08+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:14:06+00:00",
-      "lastSuccess": "2026-12-06T22:14:06+00:00",
+      "lastAttempt": "2026-12-06T22:16:08+00:00",
+      "lastSuccess": "2026-12-06T22:16:08+00:00",
       "problems": []
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:14:06+00:00",
-      "lastSuccess": "2026-12-06T22:14:06+00:00",
+      "lastAttempt": "2026-12-06T22:16:08+00:00",
+      "lastSuccess": "2026-12-06T22:16:08+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "attention",
-      "lastAttempt": "2026-12-06T22:14:06+00:00",
+      "lastAttempt": "2026-12-06T22:16:08+00:00",
       "lastSuccess": "2026-12-06T22:08:20+00:00",
       "problems": [
         "No authorised rating data provider or observations are connected."

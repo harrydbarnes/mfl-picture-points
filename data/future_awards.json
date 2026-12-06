@@ -15,8 +15,40 @@
           "url": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards"
         },
         {
+          "film": "Elsinore",
+          "category": "Best Lead Performance",
+          "date": "2026-12-06",
+          "points": 10,
+          "kind": "win",
+          "url": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards"
+        },
+        {
           "film": "All of a Sudden",
           "category": "Best Supporting Performance",
+          "date": "2026-12-06",
+          "points": 10,
+          "kind": "win",
+          "url": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards"
+        },
+        {
+          "film": "Possible Love",
+          "category": "Best Screenplay",
+          "date": "2026-12-06",
+          "points": 10,
+          "kind": "win",
+          "url": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards"
+        },
+        {
+          "film": "Fatherland",
+          "category": "Best Cinematography",
+          "date": "2026-12-06",
+          "points": 10,
+          "kind": "win",
+          "url": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards"
+        },
+        {
+          "film": "Iron Boy",
+          "category": "Best Animation",
           "date": "2026-12-06",
           "points": 10,
           "kind": "win",
