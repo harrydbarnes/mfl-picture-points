@@ -89,6 +89,10 @@ def main():
  update_pga(saved,films,today,errors)
  from writers_guild import update as update_wga
  update_wga(saved,films,today,errors)
+ from guild_awards import update as update_guilds
+ update_guilds(saved,films,today,errors)
+ from critics_and_aarp import update as update_critics
+ update_critics(saved,films,today,errors)
  path.write_text(json.dumps({'events':list(saved.values()),'errors':errors},ensure_ascii=False,indent=2)+'\n')
  print('Award events available:',len(saved),'; incomplete or unavailable:',len(errors))
 if __name__=='__main__':main()

@@ -36,7 +36,7 @@ def build(inputs,film_names,now=None):
    source=item.get('source','').strip()
    if not source: raise ValueError('An evidence source is required')
    score=points(kind,item['rating'])
-   rows.append({'film':name,'category':('Metacritic Metascore' if kind=='critical' else 'Letterboxd rating')+': '+str(item['rating']),'date':DATES[kind],'points':score,'kind':'rating','url':url,'source':source,'observedAt':item['observedAt']})
+   rows.append({'film':name,'category':('Metacritic Metascore' if kind=='critical' else 'Letterboxd rating')+': '+str(item['rating']),'date':DATES[kind],'points':score,'kind':'rating','url':url,'source':source,'observedAt':item['observedAt'],'providerUpdatedAt':item.get('providerUpdatedAt')})
   if rows:events.append({'id':kind+'-rating','type':kind,'title':'Metacritic scores' if kind=='critical' else 'Letterboxd ratings','date':DATES[kind],'source':'https://www.vulture.com/movies-league/','results':rows})
  return events
 if __name__=='__main__':

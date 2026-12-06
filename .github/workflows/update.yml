@@ -28,11 +28,16 @@ jobs:
       - run: python tests/test_lafca.py
       - run: python tests/test_pga_documentary.py
       - run: python tests/test_writers_guild.py
+      - run: python tests/test_guild_awards.py
+      - run: python tests/test_critics_and_aarp.py
       - run: python tests/test_ratings.py
+      - run: python tests/test_mdblist_snapshot.py
       - run: python tests/test_ledger.py
       - run: python tests/test_source_health.py
       - run: python tests/test_monitor.py
       - name: Refresh sources and record health
+        env:
+          MDBLIST_API_KEY: ${{ secrets.MDBLIST_API_KEY }}
         run: python scripts/refresh_sources.py
       - name: Build sourced scoring ledger
         run: python scripts/build_ledger.py
@@ -43,7 +48,8 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/scores.json data/teams.json.gz data/critics.json data/boxoffice.json data/release_cache.json data/future_awards.json data/source_health.json data/ledger.json data/rating_snapshots.json
+          test -f data/rating_inputs.json || printf '{}\n' > data/rating_inputs.json
+          git add data/scores.json data/teams.json.gz data/critics.json data/boxoffice.json data/release_cache.json data/future_awards.json data/source_health.json data/ledger.json data/rating_snapshots.json data/rating_inputs.json
           git diff --cached --quiet || (git commit -m 'Update leaderboard scores' && git push)
       - uses: actions/upload-pages-artifact@v3
         with:

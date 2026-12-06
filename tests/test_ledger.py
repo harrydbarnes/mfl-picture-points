@@ -11,6 +11,6 @@ r=build(scores,base,box,critics,future,{}, {'sources':[{'id':'awards','status':'
 assert len(r['events'])==4 and len({e['id'] for e in r['events']})==4
 assert next(e for e in r['events'] if e['group']=='LA winners')['confidence']=='sourced result; scoring unconfirmed'
 assert next(e for e in r['coverage'] if e['name']=='Los Angeles Film Critics')['status']=='available'
-assert next(e for e in r['coverage'] if e['name']=='Actor Awards nominations')['status']=='not yet supported'
+assert next(e for e in r['coverage'] if e['name']=='Actor Awards nominations')['status']=='scheduled'
 assert next(e for e in r['coverage'] if e['name']=='Metacritic scoring')['status']=='scheduled; no data provider connected'
 print('Ledger provenance, event identifiers and honest coverage statuses passed.')
