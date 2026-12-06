@@ -81,6 +81,8 @@ def main():
    if not results:errors.append(source['id']+': no complete recognised film table')
    elif today>=source['wins'] and not any(x['kind']=='win' for x in results):errors.append(source['id']+': winners not yet verified')
   except Exception as e:errors.append(source['id']+': '+str(e))
+ from oscar_shortlists import update as update_shortlists
+ update_shortlists(saved,films,today,errors)
  path.write_text(json.dumps({'events':list(saved.values()),'errors':errors},ensure_ascii=False,indent=2)+'\n')
  print('Award events available:',len(saved),'; incomplete or unavailable:',len(errors))
 if __name__=='__main__':main()

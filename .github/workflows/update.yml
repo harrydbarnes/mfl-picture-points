@@ -24,6 +24,7 @@ jobs:
       - run: node tests/test_breakdown.cjs
       - run: python tests/test_boxoffice.py
       - run: python tests/test_future_awards.py
+      - run: python tests/test_oscar_shortlists.py
       - run: python scripts/update.py
       - name: Refresh Critics Choice nominations
         run: python scripts/critics.py || echo "Keeping the previous verified nominations"
