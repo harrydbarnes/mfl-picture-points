@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T22:08:27+00:00",
+  "generatedAt": "2026-12-06T22:11:16+00:00",
   "leaderboardDate": "December 4, 2026",
   "events": [
     {
@@ -4779,8 +4779,8 @@
     },
     {
       "name": "Producers Guild documentary nominations",
-      "date": "2026-12-11",
-      "status": "not yet supported",
+      "date": "2026-12-08",
+      "status": "scheduled",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
@@ -4909,23 +4909,23 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:08:20+00:00",
-      "lastSuccess": "2026-12-06T22:08:20+00:00",
+      "lastAttempt": "2026-12-06T22:11:10+00:00",
+      "lastSuccess": "2026-12-06T22:11:10+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:08:20+00:00",
-      "lastSuccess": "2026-12-06T22:08:20+00:00",
+      "lastAttempt": "2026-12-06T22:11:10+00:00",
+      "lastSuccess": "2026-12-06T22:11:10+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
       "status": "attention",
-      "lastAttempt": "2026-12-06T22:08:20+00:00",
+      "lastAttempt": "2026-12-06T22:11:10+00:00",
       "lastSuccess": null,
       "problems": [
         "lafca: official source unavailable; secondary results incomplete: Secondary LAFCA winners not yet complete or recognisable"
@@ -4935,17 +4935,19 @@
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:08:20+00:00",
-      "lastSuccess": "2026-12-06T22:08:20+00:00",
+      "lastAttempt": "2026-12-06T22:11:10+00:00",
+      "lastSuccess": "2026-12-06T22:11:10+00:00",
       "problems": []
     },
     {
       "id": "ratings",
-      "label": "Scoring-day ratings",
-      "status": "ok",
-      "lastAttempt": "2026-12-06T22:08:20+00:00",
+      "label": "Rating import",
+      "status": "attention",
+      "lastAttempt": "2026-12-06T22:11:10+00:00",
       "lastSuccess": "2026-12-06T22:08:20+00:00",
-      "problems": []
+      "problems": [
+        "No authorised rating data provider or observations are connected."
+      ]
     }
   ],
   "awardsErrors": [
