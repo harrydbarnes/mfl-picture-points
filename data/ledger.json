@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T22:33:36+00:00",
+  "generatedAt": "2026-12-06T22:37:14+00:00",
   "leaderboardDate": "December 4, 2026",
   "events": [
     {
@@ -4975,39 +4975,39 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:33:32+00:00",
-      "lastSuccess": "2026-12-06T22:33:32+00:00",
+      "lastAttempt": "2026-12-06T22:37:07+00:00",
+      "lastSuccess": "2026-12-06T22:37:07+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:33:32+00:00",
-      "lastSuccess": "2026-12-06T22:33:32+00:00",
+      "lastAttempt": "2026-12-06T22:37:07+00:00",
+      "lastSuccess": "2026-12-06T22:37:07+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:33:32+00:00",
-      "lastSuccess": "2026-12-06T22:33:32+00:00",
+      "lastAttempt": "2026-12-06T22:37:07+00:00",
+      "lastSuccess": "2026-12-06T22:37:07+00:00",
       "problems": []
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:33:32+00:00",
-      "lastSuccess": "2026-12-06T22:33:32+00:00",
+      "lastAttempt": "2026-12-06T22:37:07+00:00",
+      "lastSuccess": "2026-12-06T22:37:07+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "attention",
-      "lastAttempt": "2026-12-06T22:33:32+00:00",
+      "lastAttempt": "2026-12-06T22:37:07+00:00",
       "lastSuccess": null,
       "problems": [
         "MDBList API key is not configured."
@@ -5017,7 +5017,7 @@
       "id": "ratings",
       "label": "Rating import",
       "status": "attention",
-      "lastAttempt": "2026-12-06T22:33:32+00:00",
+      "lastAttempt": "2026-12-06T22:37:07+00:00",
       "lastSuccess": "2026-12-06T22:08:20+00:00",
       "problems": [
         "No scoring-day observations have been captured yet."
