@@ -26,7 +26,7 @@ def nsfc(page,films,date='2027-01-02'):
   if not lists:continue
   prev=lists[0].xpath('preceding::h3[1]|preceding::h4[1]')
   if not prev or head not in prev:continue
-  for li in lists[0].xpath('./li[b or strong]'):
+  for li in lists[0].xpath('./li[b or strong or i/b or i/strong or em/b or em/strong]'):
    announced.add(key)
    film=match(li,names)
    if film:events.append({'film':film,'category':title,'date':date,'points':NSFC_CATS[key],'kind':'win','url':NSFC})
@@ -46,7 +46,7 @@ def aarp(page,films,date='2027-01-09'):
   for li in cell.xpath('./ul//li'):
    item=copy.deepcopy(li)
    for child in item.xpath('./ul|./ol'):child.getparent().remove(child)
-   if not item.xpath('./b|./strong'):continue
+   if not item.xpath('./b|./strong|./i/b|./i/strong|./em/b|./em/strong'):continue
    announced.add(key);film=match(item,names)
    if film:categories.add(key);events.append({'film':film,'category':title,'date':date,'points':20 if key in {'best picture','best film','best movie for grownups','best movie for grown-ups'} else 10,'kind':'win','url':AARP})
  if len(announced)<6 or len(categories)<3:raise ValueError('AARP winners incomplete or unmatched')

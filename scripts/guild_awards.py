@@ -42,7 +42,7 @@ def extract(page,conf,films,today):
    matches={n for it in item.xpath('.//i|.//em') for n in names.get(norm(' '.join(it.text_content().split())),[])}
    if len(matches)!=1:continue
    f=matches.pop();cats[h]+=1
-   is_winner=bool(item.xpath('./b|./strong|./p/b|./p/strong'))
+   is_winner=bool(item.xpath('./b|./strong|./i/b|./i/strong|./em/b|./em/strong|./p/b|./p/strong|./p/i/b'))
    if conf['id']!='pga' or 'documentary' not in h.lower():
     out.append({'film':f,'category':h,'date':conf['nom'],'points':pts[0],'kind':'nomination','url':conf['url']})
    if today>=conf['win'] and is_winner:out.append({'film':f,'category':h,'date':conf['win'],'points':pts[1],'kind':'win','url':conf['url']})

@@ -17,7 +17,7 @@ r=extract(page.encode(),conf,films,'2027-01-07');assert len(r)==8 and all(x['kin
 r=extract(page.encode(),conf,films,'2027-01-30');assert len([x for x in r if x['kind']=='win'])==2
 conf.update(id='actor',edition='33rd');page='<h1>33rd Actor Awards</h1><table class="wikitable"><tr>'
 for heading in ['Outstanding Performance by a Cast in a Motion Picture','Outstanding Performance by a Male Actor in a Leading Role']:
- page+='<td><div>'+heading+'</div><ul><li><b><i>Film A</i></b><ul><li><i>Film B</i></li><li><i>Film C</i></li></ul></li></ul></td>'
+ page+='<td><div>'+heading+'</div><ul><li><i><b>Film A</b></i><ul><li><i>Film B</i></li><li><i>Film C</i></li></ul></li></ul></td>'
 page+='</tr></table>'
 r=extract(page.encode(),conf,films,'2027-01-30');assert len([x for x in r if x['kind']=='nomination'])==6 and len([x for x in r if x['kind']=='win'])==2
 assert any(x['points']==50 for x in r) and any(x['points']==35 for x in r)
