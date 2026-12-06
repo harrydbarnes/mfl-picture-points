@@ -26,18 +26,22 @@ jobs:
       - run: python tests/test_future_awards.py
       - run: python tests/test_oscar_shortlists.py
       - run: python tests/test_lafca.py
-      - run: python scripts/update.py
-      - name: Refresh Critics Choice nominations
-        run: python scripts/critics.py || echo "Keeping the previous verified nominations"
-      - name: Refresh upcoming awards results
-        run: python scripts/future_awards.py
-      - name: Refresh domestic box office
-        run: python scripts/boxoffice.py || echo "Keeping the previous box-office data"
+      - run: python tests/test_ratings.py
+      - run: python tests/test_ledger.py
+      - run: python tests/test_source_health.py
+      - run: python tests/test_monitor.py
+      - name: Refresh sources and record health
+        run: python scripts/refresh_sources.py
+      - name: Build sourced scoring ledger
+        run: python scripts/build_ledger.py
+      - name: Summarise source health
+        run: |
+          python -c 'import json; d=json.load(open("data/source_health.json")); print("\n".join("{}: {}".format(x["label"], x["status"]) for x in d["sources"]))' >> "$GITHUB_STEP_SUMMARY"
       - name: Save updated data
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/scores.json data/teams.json.gz data/critics.json data/boxoffice.json data/release_cache.json data/future_awards.json
+          git add data/scores.json data/teams.json.gz data/critics.json data/boxoffice.json data/release_cache.json data/future_awards.json data/source_health.json data/ledger.json data/rating_snapshots.json
           git diff --cached --quiet || (git commit -m 'Update leaderboard scores' && git push)
       - uses: actions/upload-pages-artifact@v3
         with:
