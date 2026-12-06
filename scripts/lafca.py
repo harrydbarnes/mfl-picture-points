@@ -77,8 +77,8 @@ def extract_secondary(page, film_names, url=FALLBACK):
             for italic in item.xpath('.//i|.//em'):
                 title=' '.join(italic.text_content().split());match=names.get(norm(title),[])
                 if len(match)==1: categories[heading].append(match[0])
-    if len(categories)<7 or sum(map(len,categories.values()))<3:
-        raise ValueError('Secondary LAFCA winners not yet complete or recognisable')
+    if sum(bool(v) for v in categories.values())<2 or sum(map(len,categories.values()))<2:
+        raise ValueError('Secondary LAFCA winners not yet sufficiently recognisable')
     return [{'film':film,'category':category.title(),'date':DATE,'points':CATEGORIES[category],
              'kind':'win','url':url} for category,films in categories.items() for film in films]
 
@@ -101,7 +101,7 @@ def update(saved, films, today, errors):
                 if urlparse(response.geturl()).hostname != 'en.wikipedia.org':
                     raise ValueError('Unexpected results redirect')
                 results=extract_secondary(response.read(),films)
-            saved['lafca-win']={'id':'lafca-win','title':'Los Angeles Film Critics winners',
+            saved['lafca-win']={'id':'lafca-win','title':'Los Angeles Film Critics results so far',
                 'date':DATE,'source':FALLBACK,'results':results}
         except Exception as fallback_exc:
             errors.append('lafca: official source unavailable; secondary results incomplete: '+str(fallback_exc))

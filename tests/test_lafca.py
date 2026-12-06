@@ -19,6 +19,8 @@ for c in categories:
 secondary += '</ul>'
 result=extract_secondary(secondary.encode(),['Film A','Film B'])
 assert len(result)==7 and all(x['film']=='Film A' for x in result)
+partial='<h1>2026 Los Angeles Film Critics Association Awards</h1><ul><li>BEST LEAD PERFORMANCE:<ul><li><i>Film A</i></li></ul></li><li>BEST CINEMATOGRAPHY:<ul><li><i>Film B</i></li><li>Runner-up: <i>Film C</i></li></ul></li></ul>'
+early=extract_secondary(partial.encode(),['Film A','Film B','Film C']);assert len(early)==2 and all(x['film']!='Film C' for x in early)
 try:
     extract(page.replace('2026','2025').encode(),['Film A'])
     raise AssertionError('accepted wrong year')
