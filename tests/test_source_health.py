@@ -16,4 +16,5 @@ with tempfile.TemporaryDirectory() as d:
  assert s['leaderboard']['status']=='attention' and s['leaderboard']['lastSuccess']=='old-success'
  assert s['awards']['status']=='attention' and s['awards']['problems']==['lafca: unavailable']
  assert s['boxoffice']['status']=='ok' and s['boxoffice']['lastSuccess']
+ assert s['ratings']['status']=='attention' and 'No authorised' in s['ratings']['problems'][0]
 print('Source failures, partial awards and last successful check passed.')
