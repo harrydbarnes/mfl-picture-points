@@ -27,6 +27,7 @@ jobs:
       - run: python tests/test_oscar_shortlists.py
       - run: python tests/test_lafca.py
       - run: python tests/test_pga_documentary.py
+      - run: python tests/test_writers_guild.py
       - run: python tests/test_ratings.py
       - run: python tests/test_ledger.py
       - run: python tests/test_source_health.py

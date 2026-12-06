@@ -87,6 +87,8 @@ def main():
  update_lafca(saved,films,today,errors)
  from pga_documentary import update as update_pga
  update_pga(saved,films,today,errors)
+ from writers_guild import update as update_wga
+ update_wga(saved,films,today,errors)
  path.write_text(json.dumps({'events':list(saved.values()),'errors':errors},ensure_ascii=False,indent=2)+'\n')
  print('Award events available:',len(saved),'; incomplete or unavailable:',len(errors))
 if __name__=='__main__':main()
