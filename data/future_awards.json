@@ -1,6 +1,29 @@
 {
-  "events": [],
-  "errors": [
-    "lafca: official source unavailable; secondary results incomplete: Secondary LAFCA winners not yet complete or recognisable"
-  ]
+  "events": [
+    {
+      "id": "lafca-win",
+      "title": "Los Angeles Film Critics results so far",
+      "date": "2026-12-06",
+      "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
+      "results": [
+        {
+          "film": "Possible Love",
+          "category": "Best Lead Performance",
+          "date": "2026-12-06",
+          "points": 10,
+          "kind": "win",
+          "url": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards"
+        },
+        {
+          "film": "All of a Sudden",
+          "category": "Best Supporting Performance",
+          "date": "2026-12-06",
+          "points": 10,
+          "kind": "win",
+          "url": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards"
+        }
+      ]
+    }
+  ],
+  "errors": []
 }
