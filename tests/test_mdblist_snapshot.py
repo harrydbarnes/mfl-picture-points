@@ -1,7 +1,7 @@
 import datetime as dt,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from mdblist_snapshot import find_match,observation,collect
+from mdblist_snapshot import find_match,observation,collect,check_connection
 now=dt.datetime(2027,3,1,18,tzinfo=dt.timezone.utc)
 search={'search':[{'title':'Example','year':2026,'type':'movie','ids':{'tmdbid':42}}]}
 assert find_match('Example',search)==42
@@ -15,4 +15,8 @@ calls=[]
 def fake(path,params,key):
  calls.append(path);return search if path=='search/movie' else doc
 rows,missing=collect('audience',['Example'],'test-key',now,fake);assert len(rows)==1 and not missing and len(calls)==2
+check_connection('test-key',lambda path,params,key:{'user_id':1})
+try:check_connection('test-key',lambda path,params,key:{'error':'invalid key'})
+except RuntimeError:pass
+else:raise AssertionError('Invalid keys must not be marked as connected')
 print('MDBList matching, scale conversion, eligibility and capture passed.')

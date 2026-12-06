@@ -67,11 +67,20 @@ def collect(kind,films,key,now,get=request,clock=None):
    else:unmatched.append(name)
  return rows,unmatched
 
+def check_connection(key,get=request):
+ # Check the key ahead of scoring day without logging the account response.
+ user=get('user',{},key)
+ if not isinstance(user,dict) or not isinstance(user.get('user_id'),int) or isinstance(user.get('user_id'),bool):
+  raise RuntimeError('MDBList did not confirm the API key')
+
 def main(now=None):
  key=os.environ.get('MDBLIST_API_KEY','');now=now or dt.datetime.now(dt.timezone.utc)
+ if not key:print('MDBList capture waiting for API key.');return
+ check_connection(key)
+ print('MDBList API connection verified.')
  local=now.astimezone(ZoneInfo('America/New_York'));day=local.date().isoformat()
  kinds=[kind for kind,date in DAYS.items() if date==day and local.hour>=12]
- if not kinds or not key:print('MDBList capture waiting for scoring day and API key.');return
+ if not kinds:print('MDBList capture waiting for scoring day.');return
  path=ROOT/'data/rating_inputs.json';data=json.loads(path.read_text()) if path.exists() else {}
  films=json.loads((ROOT/'data/scores.json').read_text())['scores']
  for kind in kinds:
