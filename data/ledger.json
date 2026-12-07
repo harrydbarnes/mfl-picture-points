@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T22:51:29+00:00",
+  "generatedAt": "2026-12-07T03:33:07+00:00",
   "leaderboardDate": "December 4, 2026",
   "events": [
     {
@@ -3160,6 +3160,17 @@
       "group": "Critics Choice nominations"
     },
     {
+      "id": "64c2567a96faf9d247e0",
+      "film": "Possible Love",
+      "category": "Best Picture",
+      "date": "2026-12-06",
+      "points": 20,
+      "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Los Angeles Film Critics results so far"
+    },
+    {
       "id": "5222716f5dacf10426fa",
       "film": "All of a Sudden",
       "category": "Best Director",
@@ -3218,6 +3229,28 @@
       "id": "6cd4bb3d6f0ae2fa567b",
       "film": "Fatherland",
       "category": "Best Cinematography",
+      "date": "2026-12-06",
+      "points": 10,
+      "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Los Angeles Film Critics results so far"
+    },
+    {
+      "id": "9f902b8928de6baf099d",
+      "film": "La Gradiva",
+      "category": "Best Foreign Language Film",
+      "date": "2026-12-06",
+      "points": 10,
+      "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Los Angeles Film Critics results so far"
+    },
+    {
+      "id": "5fcc2803bf776b2c4511",
+      "film": "You Can See Everything",
+      "category": "Best Documentary/Non-Fiction Film",
       "date": "2026-12-06",
       "points": 10,
       "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
@@ -3765,6 +3798,17 @@
       "group": "Domestic box office"
     },
     {
+      "id": "40bc7b80369afd3b4701",
+      "film": "You Can See Everything",
+      "category": "Domestic gross reached $97.5m",
+      "date": "2026-12-06",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "563cc6fe72a1a24c6573",
       "film": "Whalefall",
       "category": "Domestic gross reached $7.8m",
@@ -4271,6 +4315,17 @@
       "group": "Domestic box office"
     },
     {
+      "id": "76f193d4638ddf00323c",
+      "film": "Godzilla Minus Zero",
+      "category": "Domestic gross reached $58.8m",
+      "date": "2026-12-06",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "747aebc264c14b871a22",
       "film": "The Cat in the Hat",
       "category": "Domestic gross reached $20.0m",
@@ -4332,6 +4387,17 @@
       "date": "2026-11-29",
       "points": 15,
       "source": "https://www.boxofficemojo.com/weekend/2026W48/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "bdc657ccdd01667fbfbe",
+      "film": "The Cat in the Hat",
+      "category": "Domestic gross reached $58.1m",
+      "date": "2026-12-06",
+      "points": 3,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
       "group": "Domestic box office"
@@ -4480,6 +4546,17 @@
       "group": "Domestic box office"
     },
     {
+      "id": "762c715baa84f1211152",
+      "film": "Wild Horse Nine",
+      "category": "Domestic gross reached $22.0m",
+      "date": "2026-12-06",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "323a1fd4d74bb4eef767",
       "film": "Jimmy",
       "category": "Domestic gross reached $2.1m",
@@ -4541,6 +4618,17 @@
       "date": "2026-11-29",
       "points": 3,
       "source": "https://www.boxofficemojo.com/weekend/2026W48/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "a73f2dd83a67837062fd",
+      "film": "Club Kid",
+      "category": "Domestic gross reached $8.3m",
+      "date": "2026-12-06",
+      "points": 2,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
       "group": "Domestic box office"
@@ -4755,6 +4843,28 @@
       "group": "Domestic box office"
     },
     {
+      "id": "1aab24489fa5922f4243",
+      "film": "The Hunger Games: Sunrise on the Reaping",
+      "category": "Domestic gross reached $267.8m",
+      "date": "2026-12-06",
+      "points": 36,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "41231d98768be186a54a",
+      "film": "The Hunger Games: Sunrise on the Reaping",
+      "category": "No. 1 domestic weekend",
+      "date": "2026-12-06",
+      "points": 20,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "e65eb80d9b191c21cdc8",
       "film": "Hexed",
       "category": "Domestic gross reached $32.0m",
@@ -4777,6 +4887,17 @@
       "group": "Domestic box office"
     },
     {
+      "id": "78b500612d50a76fbafd",
+      "film": "Hexed",
+      "category": "Domestic gross reached $41.9m",
+      "date": "2026-12-06",
+      "points": 9,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "03a42a2311f8ad287755",
       "film": "Hershey",
       "category": "Domestic gross reached $7.0m",
@@ -4788,12 +4909,56 @@
       "group": "Domestic box office"
     },
     {
+      "id": "cac617f95e25afeb20b8",
+      "film": "Hershey",
+      "category": "Domestic gross reached $10.1m",
+      "date": "2026-12-06",
+      "points": 3,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "227177fba9739016559d",
       "film": "The Further Misadventures of Cliff Booth",
       "category": "Domestic gross reached $4.1m",
       "date": "2026-11-29",
       "points": 4,
       "source": "https://www.boxofficemojo.com/weekend/2026W48/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "65e2d6823a19bdd4b4ca",
+      "film": "The Further Misadventures of Cliff Booth",
+      "category": "Domestic gross reached $6.3m",
+      "date": "2026-12-06",
+      "points": 2,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "0c638c8c3405391daa4d",
+      "film": "Violent Night 2",
+      "category": "Domestic gross reached $7.5m",
+      "date": "2026-12-06",
+      "points": 7,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "29605a48e6947e015744",
+      "film": "Behemoth!",
+      "category": "Domestic gross reached $2.7m",
+      "date": "2026-12-06",
+      "points": 2,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
       "group": "Domestic box office"
@@ -4851,7 +5016,7 @@
     {
       "name": "Golden Globes nominations",
       "date": "2026-12-07",
-      "status": "scheduled",
+      "status": "awaiting source or complete results",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
@@ -4986,39 +5151,41 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:51:20+00:00",
-      "lastSuccess": "2026-12-06T22:51:20+00:00",
+      "lastAttempt": "2026-12-07T03:32:59+00:00",
+      "lastSuccess": "2026-12-07T03:32:59+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:51:20+00:00",
-      "lastSuccess": "2026-12-06T22:51:20+00:00",
+      "lastAttempt": "2026-12-07T03:32:59+00:00",
+      "lastSuccess": "2026-12-07T03:32:59+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
-      "status": "ok",
-      "lastAttempt": "2026-12-06T22:51:20+00:00",
+      "status": "attention",
+      "lastAttempt": "2026-12-07T03:32:59+00:00",
       "lastSuccess": "2026-12-06T22:51:20+00:00",
-      "problems": []
+      "problems": [
+        "golden-globes: no complete recognised film table"
+      ]
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:51:20+00:00",
-      "lastSuccess": "2026-12-06T22:51:20+00:00",
+      "lastAttempt": "2026-12-07T03:32:59+00:00",
+      "lastSuccess": "2026-12-07T03:32:59+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "attention",
-      "lastAttempt": "2026-12-06T22:51:20+00:00",
+      "lastAttempt": "2026-12-07T03:32:59+00:00",
       "lastSuccess": null,
       "problems": [
         "MDBList API key is not configured."
@@ -5028,13 +5195,15 @@
       "id": "ratings",
       "label": "Rating import",
       "status": "attention",
-      "lastAttempt": "2026-12-06T22:51:20+00:00",
+      "lastAttempt": "2026-12-07T03:32:59+00:00",
       "lastSuccess": "2026-12-06T22:08:20+00:00",
       "problems": [
         "No scoring-day observations have been captured yet."
       ]
     }
   ],
-  "awardsErrors": [],
+  "awardsErrors": [
+    "golden-globes: no complete recognised film table"
+  ],
   "note": "Events are sourced calculations or historical estimates. A matching total does not prove Vulture awarded a particular event."
 }

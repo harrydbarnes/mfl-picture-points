@@ -1,43 +1,45 @@
 {
-  "checkedAt": "2026-12-06T22:51:20+00:00",
+  "checkedAt": "2026-12-07T03:32:59+00:00",
   "sources": [
     {
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:51:20+00:00",
-      "lastSuccess": "2026-12-06T22:51:20+00:00",
+      "lastAttempt": "2026-12-07T03:32:59+00:00",
+      "lastSuccess": "2026-12-07T03:32:59+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:51:20+00:00",
-      "lastSuccess": "2026-12-06T22:51:20+00:00",
+      "lastAttempt": "2026-12-07T03:32:59+00:00",
+      "lastSuccess": "2026-12-07T03:32:59+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
-      "status": "ok",
-      "lastAttempt": "2026-12-06T22:51:20+00:00",
+      "status": "attention",
+      "lastAttempt": "2026-12-07T03:32:59+00:00",
       "lastSuccess": "2026-12-06T22:51:20+00:00",
-      "problems": []
+      "problems": [
+        "golden-globes: no complete recognised film table"
+      ]
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-06T22:51:20+00:00",
-      "lastSuccess": "2026-12-06T22:51:20+00:00",
+      "lastAttempt": "2026-12-07T03:32:59+00:00",
+      "lastSuccess": "2026-12-07T03:32:59+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "attention",
-      "lastAttempt": "2026-12-06T22:51:20+00:00",
+      "lastAttempt": "2026-12-07T03:32:59+00:00",
       "lastSuccess": null,
       "problems": [
         "MDBList API key is not configured."
@@ -47,7 +49,7 @@
       "id": "ratings",
       "label": "Rating import",
       "status": "attention",
-      "lastAttempt": "2026-12-06T22:51:20+00:00",
+      "lastAttempt": "2026-12-07T03:32:59+00:00",
       "lastSuccess": "2026-12-06T22:08:20+00:00",
       "problems": [
         "No scoring-day observations have been captured yet."
