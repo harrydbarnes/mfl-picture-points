@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-07T08:04:44+00:00",
+  "checkedAt": "2026-12-07T14:16:33+00:00",
   "latestWeekend": "2026-12-06",
   "source": "Box Office Mojo domestic weekend charts",
   "films": {
@@ -650,9 +650,9 @@
     },
     "Wildwood": {
       "score": 80,
-      "gross": 55043701,
+      "gross": 55720487,
       "releaseDate": "2026-10-23",
-      "asOf": "2026-11-29",
+      "asOf": "2026-12-06",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl3065282561/",
       "events": [
@@ -872,7 +872,7 @@
     },
     "Godzilla Minus Zero": {
       "score": 103,
-      "gross": 58797464,
+      "gross": 58663341,
       "releaseDate": "2026-11-06",
       "asOf": "2026-12-06",
       "weeksAtNumberOne": 1,
@@ -929,7 +929,7 @@
         },
         {
           "date": "2026-12-06",
-          "label": "Domestic gross reached $58.8m",
+          "label": "Domestic gross reached $58.7m",
           "points": 1,
           "kind": "gross",
           "url": "https://www.boxofficemojo.com/weekend/2026W49/"
@@ -1035,9 +1035,9 @@
     },
     "Ramayana": {
       "score": 41,
-      "gross": 31385294,
+      "gross": 31740813,
       "releaseDate": "2026-11-06",
-      "asOf": "2026-11-29",
+      "asOf": "2026-12-06",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl2471264513/",
       "events": [
@@ -1225,9 +1225,9 @@
     },
     "Ghost Soldier": {
       "score": 14,
-      "gross": 14390324,
+      "gross": 14725139,
       "releaseDate": "2026-11-11",
-      "asOf": "2026-11-29",
+      "asOf": "2026-12-06",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl2521596161/",
       "events": [
