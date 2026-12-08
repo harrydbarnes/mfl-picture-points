@@ -45,6 +45,16 @@
           "label": "Passed $200m domestic",
           "points": 25
         }
+      ],
+      "boxOfficeAlternatives": [
+        {
+          "score": 457,
+          "gross": 267845566,
+          "asOf": "2026-12-06",
+          "source": "Box Office Mojo weekend estimate, before actuals",
+          "url": "https://www.boxofficemojo.com/date/2026-12-06/weekly/",
+          "note": "The weekend estimate was $267,845,566; the later actual was $268,236,432. This candidate matches the leaderboard but Vulture’s exact source and cut-off are not confirmed."
+        }
       ]
     },
     "You Can See Everything": {

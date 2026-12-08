@@ -41,12 +41,14 @@ def chart(item):
   if gross and href.startswith('/release/'):result.append({'title':name,'rank':rank,'gross':gross,'url':BASE+href,'week':sunday.isoformat(),'chart':url})
  if len(result)<5:raise ValueError('Insufficient rows: '+url)
  return result
-def release_date(url):
- doc=html.fromstring(get(url));els=doc.xpath('//div[span[normalize-space(.)="Release Date"]]/span[2]')
+def parse_release_date(content):
+ doc=html.fromstring(content);els=doc.xpath('//div[span[starts-with(normalize-space(.),"Release Date")]]')
  if len(els)!=1:return None
  text=' '.join(els[0].text_content().split());m=re.search(r'([A-Z][a-z]{2} \d{1,2}, \d{4})',text)
  if not m:return None
  return dt.datetime.strptime(m.group(1),'%b %d, %Y').date().isoformat()
+def release_date(url):
+ return parse_release_date(get(url))
 def main():
  scores=json.loads((ROOT/'data/scores.json').read_text())['scores'];names={}
  for name in scores:names.setdefault(norm(name),[]).append(name)

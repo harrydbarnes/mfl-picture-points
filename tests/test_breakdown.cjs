@@ -36,3 +36,9 @@ assert.equal(rated.reconciled.criticPerformance,70);
 assert.equal(rated.reconciled.audience,100);
 const negative=[{id:'metacritic',date:'2027-01-04',type:'critical',results:[{film:'Cinema',points:-10}]}];
 assert.equal(reconcileScore('Cinema',391,baseline,boxoffice,[],'January 5, 2027',negative).reconciled.criticPerformance,-10);
+
+const withEstimate={films:{'Cinema':{boxOffice:401,awards:0,boxOfficeAlternatives:[{score:457,asOf:'2026-12-06',note:'weekend estimate'}]}}};
+const actuals={films:{Cinema:{score:458}}};
+const estimate=reconcileScore('Cinema',457,withEstimate,actuals,[],'December 7, 2026');
+assert.equal(estimate.reconciled.box,457);assert.equal(estimate.reconciled.boxSource,'estimate');assert.equal(estimate.reconciled.boxEvidence.note,'weekend estimate');
+assert.equal(reconcileScore('Cinema',457,withEstimate,actuals,[],'December 5, 2026').reconciled,null);
