@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T03:39:34+00:00",
+  "generatedAt": "2026-12-08T14:56:54+00:00",
   "leaderboardDate": "December 7, 2026",
   "events": [
     {
@@ -3611,6 +3611,17 @@
       "group": "Golden Globes nominations"
     },
     {
+      "id": "3e1d8a4605237834d730",
+      "film": "Possible Love",
+      "category": "Best Female Actor in a Motion Picture – Drama",
+      "date": "2026-12-07",
+      "points": 15,
+      "source": "https://en.wikipedia.org/wiki/84th_Golden_Globe_Awards",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Golden Globes nominations"
+    },
+    {
       "id": "88d3dbe7d045548bcbb5",
       "film": "All of a Sudden",
       "category": "Best Female Actor in a Motion Picture – Drama",
@@ -3624,17 +3635,6 @@
     {
       "id": "ff63e5c439273ee704e0",
       "film": "Rose",
-      "category": "Best Female Actor in a Motion Picture – Drama",
-      "date": "2026-12-07",
-      "points": 15,
-      "source": "https://en.wikipedia.org/wiki/84th_Golden_Globe_Awards",
-      "kind": "awards",
-      "confidence": "sourced result; scoring unconfirmed",
-      "group": "Golden Globes nominations"
-    },
-    {
-      "id": "3e1d8a4605237834d730",
-      "film": "Possible Love",
       "category": "Best Female Actor in a Motion Picture – Drama",
       "date": "2026-12-07",
       "points": 15,
@@ -6801,23 +6801,23 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-08T03:39:25+00:00",
-      "lastSuccess": "2026-12-08T03:39:25+00:00",
+      "lastAttempt": "2026-12-08T14:56:42+00:00",
+      "lastSuccess": "2026-12-08T14:56:42+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-08T03:39:25+00:00",
-      "lastSuccess": "2026-12-08T03:39:25+00:00",
+      "lastAttempt": "2026-12-08T14:56:42+00:00",
+      "lastSuccess": "2026-12-08T14:56:42+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
       "status": "attention",
-      "lastAttempt": "2026-12-08T03:39:25+00:00",
+      "lastAttempt": "2026-12-08T14:56:42+00:00",
       "lastSuccess": "2026-12-07T14:16:27+00:00",
       "problems": [
         "pga-documentary: PGA documentary announcement not found unambiguously"
@@ -6827,23 +6827,23 @@
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-08T03:39:25+00:00",
-      "lastSuccess": "2026-12-08T03:39:25+00:00",
+      "lastAttempt": "2026-12-08T14:56:42+00:00",
+      "lastSuccess": "2026-12-08T14:56:42+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2026-12-08T03:39:25+00:00",
-      "lastSuccess": "2026-12-08T03:39:25+00:00",
+      "lastAttempt": "2026-12-08T14:56:42+00:00",
+      "lastSuccess": "2026-12-08T14:56:42+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "attention",
-      "lastAttempt": "2026-12-08T03:39:25+00:00",
+      "lastAttempt": "2026-12-08T14:56:42+00:00",
       "lastSuccess": "2026-12-06T22:08:20+00:00",
       "problems": [
         "No scoring-day observations have been captured yet."
