@@ -44,12 +44,10 @@
     {
       "id": "ratings",
       "label": "Rating import",
-      "status": "attention",
+      "status": "ok",
       "lastAttempt": "2026-12-08T21:43:48+00:00",
-      "lastSuccess": "2026-12-06T22:08:20+00:00",
-      "problems": [
-        "No scoring-day observations have been captured yet."
-      ]
+      "lastSuccess": "2026-12-08T21:43:48+00:00",
+      "problems": []
     }
   ]
 }

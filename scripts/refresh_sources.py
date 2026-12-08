@@ -2,9 +2,18 @@
 """Refresh independently, retain snapshots on errors, publish source health."""
 import datetime as dt, json, os, subprocess, sys
 from pathlib import Path
+from zoneinfo import ZoneInfo
+from ratings import DATES
 ROOT=Path(__file__).resolve().parents[1]
 PATH=ROOT/'data/source_health.json'
 SOURCES=[('leaderboard','Vulture leaderboard','update.py'),('critics-choice','Critics Choice nominations','critics.py'),('awards','Future awards','future_awards.py'),('boxoffice','Domestic box office','boxoffice.py'),('ratings-provider','MDBList rating capture','mdblist_snapshot.py'),('ratings','Rating import','ratings.py')]
+def rating_problems(captured, now):
+ """Report missed scoring-day captures only after their Eastern day ends."""
+ eastern=now.astimezone(ZoneInfo('America/New_York'))
+ present={event.get('type') for event in captured.get('events',[]) if event.get('results')}
+ labels={'critical':'Metacritic','audience':'Letterboxd'}
+ return [labels[kind]+' scoring-day observations were not captured on '+day+'.'
+         for kind,day in DATES.items() if eastern.date()>dt.date.fromisoformat(day) and kind not in present]
 def run():
  old=json.loads(PATH.read_text()) if PATH.exists() else {}; prior={x['id']:x for x in old.get('sources',[])}
  now=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds');result=[]
@@ -19,7 +28,7 @@ def run():
    if ident=='ratings-provider' and not os.environ.get('MDBLIST_API_KEY'):problems.append('MDBList API key is not configured.')
    if ident=='ratings' and not proc.returncode:
     captured=json.loads((ROOT/'data/rating_snapshots.json').read_text())
-    if not captured.get('events'):problems.append('No scoring-day observations have been captured yet.')
+    problems.extend(rating_problems(captured,dt.datetime.now(dt.timezone.utc)))
   except (subprocess.TimeoutExpired,OSError,ValueError) as exc:
    problems.append(str(exc)[:350])
   previous=prior.get(ident,{})
