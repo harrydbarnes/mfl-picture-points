@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const {selectFeedCards}=require('../feed.js');
+const cards=[{type:'awards',title:'Golden Globes nominations',date:'2026-12-07',results:[{film:'A',points:95}]},{type:'leaderboard',title:'Official leaderboard update',date:'2026-12-08',results:[{film:'A',points:95},{film:'B',points:5}]},{type:'box',title:'Domestic box office',date:'2026-12-06',results:[{film:'B',points:5}]},{type:'audience',title:'Letterboxd scores',date:'2027-03-01',results:[{film:'B',points:10}]}];
+const find=(filter,films=[])=>selectFeedCards(cards,filter,films,(a,b)=>a===b);
+assert.deepEqual(find('all').events.map(x=>x.title),['Letterboxd scores','Golden Globes nominations','Domestic box office']);
+assert.equal(find('all').changes.length,1);
+assert.deepEqual(find('awards').events.map(x=>x.title),['Golden Globes nominations']);assert.equal(find('awards').changes.length,0);
+assert.deepEqual(find('box').events.map(x=>x.title),['Domestic box office']);assert.equal(find('box').changes.length,0);
+assert.deepEqual(find('mine',['A']).events.map(x=>x.title),['Golden Globes nominations']);assert.equal(find('mine',['A']).changes.length,1);
+assert.equal(find('mine',[]).events.length,0);assert.equal(find('mine',[]).changes.length,0);
+console.log('Feed filters separate official changes from event updates and match selected films.');
