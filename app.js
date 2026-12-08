@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s),el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x};
-const state={data:null,rows:[],team:null,films:[],filter:'all',critics:[],openFilm:null,shown:10,compared:null,editing:false,statsShown:20,statsFilm:null,baseline:null,boxoffice:null,future:[],futureErrors:[],ledger:null,feedOpen:new Set()};const key='picturepoints-2026-27';
+const state={data:null,rows:[],team:null,films:[],filter:'all',critics:[],openFilm:null,shown:10,compared:null,editing:false,statsShown:20,statsFilm:null,baseline:null,boxoffice:null,future:[],futureErrors:[],ledger:null,feedOpen:new Set(),mystic:null,mysticIndex:null,leagueMode:'official',compareMode:'official',methodologyOpen:false};const key='picturepoints-2026-27';
 const recap='https://www.vulture.com/article/awards-race-update-gothams-independent-spirit.html';
 const news=[
  ...[['Queen at Sea',90],['Your Mother Your Mother Your Mother',85],['Atonement',30],['Union County',15],['In Waves',10],['Bedford Park',25],['Late Fame',15]].map(([film,points])=>({date:'2026-12-02',film,title:'Independent Spirit nominations',description:`Vulture reported ${points} points from the nominations.`,points,url:recap})),
@@ -16,16 +16,81 @@ function sameTeam(a,b){return !!a&&!!b&&a.displayName===b.displayName&&(a.league
 function addSource(container,url,label='Source'){const a=el('a','',label+' ↗');a.href=url;a.target='_blank';a.rel='noreferrer';container.append(a)}
 function teamSummary(r){return {displayName:r.displayName,leagueName:r.leagueName,ranking:r.ranking,score:r.score,movies:r.movies}}
 function openDetail(film){state.openFilm=state.openFilm===film?null:film;render()}
-function render(){const s=state.data?.scores||{};const have=state.films.length>0;$('#dashboard').hidden=!have;$('#setupBody').hidden=have&&!state.editing;$('#editSetup').hidden=!have||state.editing;$('.setup').classList.toggle('minimised',have&&!state.editing);$('#filmCount').textContent=state.films.length+'/8';$('#teamTitle').textContent=state.team?.displayName||'Your films';$('#teamMeta').textContent=state.team?[state.team.leagueName,`Official rank #${Number(state.team.ranking).toLocaleString()}`].filter(Boolean).join(' · '):($('#leagueInput').value?`Mini-league: ${$('#leagueInput').value}`:'Manual line-up');let unknown=state.films.filter(f=>s[f]===undefined);let sum=state.films.reduce((a,f)=>a+(s[f]??0),0);$('#total').replaceChildren(document.createTextNode(unknown.length?'—':sum.toLocaleString()+' '),el('small','',unknown.length?'':'pts'));let mismatch=state.team&&!unknown.length&&sum!==state.team.score;$('#scoreNote').textContent=unknown.length?'Some film scores are unavailable.':mismatch?`Latest official team total: ${state.team.score.toLocaleString()} pts. Data snapshots differ.`:'Film scores reconstructed from the official leaderboard.';let box=$('#films');box.replaceChildren();state.films.forEach((film,i)=>{const row=el('div','film');row.append(el('span','film-index',String(i+1).padStart(2,'0')));const toggle=el('button','film-toggle');toggle.setAttribute('aria-expanded',String(state.openFilm===film));toggle.setAttribute('aria-label',`${film}, ${s[film]===undefined?'score unavailable':s[film]+' points'}, show scoring details`);toggle.append(el('span','film-name',film),el('span','film-points',s[film]===undefined?'Unavailable':`${s[film]} pts ${state.openFilm===film?'−':'+'}`));toggle.onclick=()=>openDetail(film);row.append(toggle);const rm=el('button','remove','×');rm.setAttribute('aria-label',`Remove ${film}`);rm.onclick=()=>{state.films.splice(i,1);state.team=null;state.openFilm=null;save();render()};row.append(rm);if(state.openFilm===film)row.append(filmDetail(film));box.append(row)});renderTeamBreakdown();renderLeague();renderStats();renderFeed()}
+function fmtSigned(n){const v=Number(n)||0;return `${v>0?'+':''}${v.toLocaleString('en-GB')}`}
+function fmtPts(n){return `${Number(n||0).toLocaleString('en-GB')} pts`}
+function sourceTierLabel(tier){return tier==='researched'?'Researched':tier==='baseline'?'Baseline':'Low data'}
+function confidenceLabel(c){return c==='high'?'High confidence':c==='medium'?'Medium confidence':'Low confidence'}
+function filmPred(film){return state.mystic&&typeof MysticBall!=='undefined'?MysticBall.getFilmPrediction(film,state.mystic,state.mysticIndex):null}
+function mysticMethodologyNote(){
+ const details=el('details','mystic-methodology');
+ details.open=!!state.methodologyOpen;
+ details.addEventListener('toggle',()=>{state.methodologyOpen=details.open});
+ details.append(el('summary','','How the Mystic Ball works'));
+ const updated=state.mystic?.lastUpdated?timestamp(state.mystic.lastUpdated):'Unavailable';
+ details.append(el('p','help',`Last updated: ${updated}. Projections run through the 2027 Academy Awards (14 March 2027) and stay separate from official MFL totals.`));
+ const list=el('ul','mystic-method-list');
+ list.append(
+  el('li','','Box office: 1 pt per $1m domestic for films opening on or after 2 October 2026, plus remaining $25m–$200m milestone bonuses (+130 pts max) and projected No. 1 weekends (+20 pts each). Already-banked grosses, milestones and No. 1s from Box Office Mojo are subtracted so nothing is counted twice.'),
+  el('li','','Awards: Tier upside ceilings (Major contender +220 to +320, Blockbuster + Best Picture +250 to +350, Animated/International +80 to +110, Craft/Tech +25 to +55, Non-contender 0 to +10) weighted per film and decayed across actual ceremony dates (Dec 15%, Globes 15%, BAFTA & Guilds 30%, Oscars 40%), with momentum adjustments for standout precursors.'),
+  el('li','','Reception: Projected Metacritic (4 January 2027) and Letterboxd (1 March 2027) brackets (-10 to +100 pts each), automatically cleared once each scoring date is banked.'),
+  el('li','','Estimated ranges: Film uncertainty (±10% high, ±18% medium, ±28% low) applies only to remaining points, never already-banked points. Team ranges combine film spreads using root-sum-of-squares with shared awards/box-office correlation. These are estimated plausible ranges, not guarantees.')
+ );
+ details.append(list);
+ return details;
+}
+function renderMysticLineup(){
+ const box=$('#mysticLineup');box.replaceChildren();
+ if(!state.films.length||!state.mystic||typeof MysticBall==='undefined'){box.hidden=true;return}
+ const proj=MysticBall.projectTeam(state.films,state.data?.scores||{},state.mystic,state.mysticIndex);
+ box.hidden=false;
+ const card=el('div','mystic-card');
+ const top=el('div','mystic-card-head');
+ const left=el('div');
+ left.append(el('span','mystic-kicker','✦ MYSTIC BALL PROJECTION'),el('div','mystic-total',`${proj.projectedFinal.toLocaleString('en-GB')} `));
+ left.lastChild.append(el('small','','pts projected final'));
+ const right=el('div','mystic-range-box');
+ right.append(el('strong','',`${fmtSigned(proj.remainingTotal)} pts remaining`),el('span','',`Estimated plausible range: ${proj.floor.toLocaleString('en-GB')}–${proj.ceiling.toLocaleString('en-GB')} pts`));
+ top.append(left,right);
+ card.append(top);
+ const pillars=el('div','mystic-pillars');
+ for(const [label,val] of [['Box office',proj.remainingBoxOffice],['Awards',proj.remainingAwards],['Reception',proj.remainingReception]]){
+  const pill=el('div','mystic-pillar');
+  pill.append(el('span','',label),el('strong','',`${fmtSigned(val)} pts`));
+  pillars.append(pill);
+ }
+ card.append(pillars);
+ const foot=el('p','help mystic-foot',`Built on ${proj.officialTotal.toLocaleString('en-GB')} official pts · Remaining upside converges to zero after 14 Mar 2027 · Last updated ${timestamp(state.mystic.lastUpdated)}.`);
+ card.append(foot);
+ if(proj.unverifiedBoxCount>0){
+  card.append(el('p','breakdown-incomplete',`${proj.unverifiedBoxCount} film${proj.unverifiedBoxCount===1?' has':'s have'} unverified post-October box office data; already-banked box office is treated conservatively.`));
+ }
+ box.append(card);
+}
+function render(){const s=state.data?.scores||{};const have=state.films.length>0;$('#dashboard').hidden=!have;$('#setupBody').hidden=have&&!state.editing;$('#editSetup').hidden=!have||state.editing;$('.setup').classList.toggle('minimised',have&&!state.editing);$('#filmCount').textContent=state.films.length+'/8';$('#teamTitle').textContent=state.team?.displayName||'Your films';$('#teamMeta').textContent=state.team?[state.team.leagueName,`Official rank #${Number(state.team.ranking).toLocaleString()}`].filter(Boolean).join(' · '):($('#leagueInput').value?`Mini-league: ${$('#leagueInput').value}`:'Manual line-up');let unknown=state.films.filter(f=>s[f]===undefined);let sum=state.films.reduce((a,f)=>a+(s[f]??0),0);$('#total').replaceChildren(document.createTextNode(unknown.length?'—':sum.toLocaleString()+' '),el('small','',unknown.length?'':'pts'));let mismatch=state.team&&!unknown.length&&sum!==state.team.score;$('#scoreNote').textContent=unknown.length?'Some film scores are unavailable.':mismatch?`Latest official team total: ${state.team.score.toLocaleString()} pts. Data snapshots differ.`:'Film scores reconstructed from the official leaderboard.';let box=$('#films');box.replaceChildren();state.films.forEach((film,i)=>{const row=el('div','film');row.append(el('span','film-index',String(i+1).padStart(2,'0')));const toggle=el('button','film-toggle');toggle.setAttribute('aria-expanded',String(state.openFilm===film));toggle.setAttribute('aria-label',`${film}, ${s[film]===undefined?'score unavailable':s[film]+' points'}, show scoring details`);const titleWrap=el('span','film-title-wrap');titleWrap.append(el('span','film-name',film));const pred=filmPred(film);if(pred){titleWrap.append(el('span','film-proj',`✦ Proj. ${pred.projectedFinalPoints.toLocaleString('en-GB')} pts (${fmtSigned(pred.projectedRemainingPoints)} rem.)`))}toggle.append(titleWrap,el('span','film-points',s[film]===undefined?'Unavailable':`${s[film]} pts ${state.openFilm===film?'−':'+'}`));toggle.onclick=()=>openDetail(film);row.append(toggle);const rm=el('button','remove','×');rm.setAttribute('aria-label',`Remove ${film}`);rm.onclick=()=>{state.films.splice(i,1);state.team=null;state.openFilm=null;save();render()};row.append(rm);if(state.openFilm===film)row.append(filmDetail(film));box.append(row)});renderMysticLineup();renderTeamBreakdown();renderLeague();renderStats();renderFeed()}
 function awardDate(label){return label.startsWith('Gotham')?(label.includes('nominations')?'2026-10-27':'2026-11-30'):label.startsWith('AARP')?'2026-11-23':label.startsWith('Independent')?'2026-12-02':label.startsWith('New York')?'2026-12-01':label.startsWith('National')?'2026-12-02':null}
 function calculate(film){return reconcileScore(film,state.data?.scores?.[film],state.baseline,state.boxoffice,state.critics,state.data?.leaderboardUpdated,state.future)}
-function detailRow(container,label,points,sub){const row=el('div','detail-row');const left=el('span','',label);if(sub)left.append(el('div','detail-sub',sub));row.append(left,el('span','',`${points>0?'+':''}${points} pts`));container.append(row)}
+function detailRow(container,label,points,sub,signed=true){const row=el('div','detail-row');const left=el('span','',label);if(sub)left.append(el('div','detail-sub',sub));row.append(left,el('span','',`${signed&&points>0?'+':''}${Number(points).toLocaleString('en-GB')} pts`));container.append(row)}
 function renderTeamBreakdown(){const root=$('#teamBreakdown');root.replaceChildren();if(!state.films.length)return;const matched=state.films.map(calculate).filter(x=>x?.reconciled);const wrap=el('div','breakdown-summary');for(const [name,value] of [['Box office',matched.reduce((n,x)=>n+x.reconciled.box,0)],['Awards',matched.reduce((n,x)=>n+x.reconciled.awards,0)],['Critics',matched.reduce((n,x)=>n+(x.reconciled.criticPerformance||0),0)],['Audience',matched.reduce((n,x)=>n+(x.reconciled.audience||0),0)],['Unexplained',state.films.filter(f=>!calculate(f)?.reconciled).reduce((n,f)=>n+(state.data.scores[f]||0),0)]]){let card=el('div');card.append(el('strong','',`${value} pts`),el('span','',name));wrap.append(card)}root.append(wrap,el('p','breakdown-incomplete',`${matched.length} of ${state.films.length} films have a breakdown that matches the leaderboard. Unexplained points are from the remaining films. Matching totals can use provisional estimates and do not prove every event; open a film for sources and discrepancies.`))}
 function filmDetail(film){const d=el('div','film-detail'),info=calculate(film);d.append(el('h4','',`How ${film} has scored`));if(!info){d.append(el('p','','No leaderboard total is available for this film.'));return d}const b=info.baseline,rec=info.reconciled,live=info.boxObservation,cc=info.critics;d.append(el('p','',`Reconstructed leaderboard total: ${info.official} points.`));if(rec){detailRow(d,'Box office',rec.box);detailRow(d,'Awards',rec.awards);if(rec.criticPerformance)detailRow(d,'Metacritic',rec.criticPerformance);if(rec.audience)detailRow(d,'Letterboxd',rec.audience);d.append(el('p','verified-note','These components add up to the leaderboard total. The breakdown is independently reconstructed, not an official event-by-event ledger.'));if(rec.boxEvidence){d.append(el('p','breakdown-incomplete',rec.boxEvidence.note));let source=el('p','source-line');addSource(source,rec.boxEvidence.url,'Weekend estimate source');d.append(source)}}else d.append(el('p','breakdown-incomplete',info.ambiguous?'More than one category split fits the leaderboard total.':'The available category results do not yet add up to the leaderboard total, so no complete split is shown.'));
 if(b){d.append(el('h4','','Earlier box-office and awards snapshot'));detailRow(d,'Box office',b.boxOffice);if(b.boxOffice){const bonuses=(b.boxBonuses||[]).reduce((n,x)=>n+x.points,0);detailRow(d,'Domestic gross points',b.boxOffice-bonuses);for(const event of b.boxBonuses||[])detailRow(d,event.label,event.points)}detailRow(d,'Awards',b.awards);for(const event of b.awardEvents||[])detailRow(d,`${awardDate(event.label)?date(awardDate(event.label))+' · ':''}${event.label}`,event.points,event.categories);if(b.caveat)d.append(el('p','breakdown-incomplete',b.caveat));d.append(el('p','',state.baseline.note));let src=el('p','source-line');addSource(src,state.baseline.source,'Independent tally');d.append(src)}
 if(live){d.append(el('h4','','Box Office Mojo · latest complete weekend'));d.append(el('p','',`Through ${date(live.asOf)}: $${(live.gross/1000000).toFixed(1)}m domestic, ${live.score} calculated points and ${live.weeksAtNumberOne} No. 1 weekend${live.weeksAtNumberOne===1?'':'s'}. This can be newer than Vulture’s leaderboard.`));for(const event of live.events)detailRow(d,`${date(event.date)} · ${event.label}`,event.points);let src=el('p','source-line');addSource(src,live.url,'Box Office Mojo');d.append(src)}
 if(cc.length){d.append(el('h4','',`Critics Choice nominations · ${rec?.critics?'included in matching reconstruction':'not confirmed in total'}`));d.append(el('p','',`${cc.length} nominations · ${cc.reduce((a,n)=>a+n.points,0)} points under Vulture’s rules.`));for(const n of cc)detailRow(d,n.category,n.points);let src=el('p','source-line');addSource(src,cc[0].url,'Critics Choice Association');d.append(src)}
-for(const event of state.future){const results=event.results.filter(r=>sameFilm(r.film,film));if(!results.length)continue;d.append(el('h4','',event.title));d.append(el('p','',`Scoring status: ${rec?.included?.includes(event.id)?'part of a matching reconstruction':'not confirmed in the leaderboard'}.`));for(const result of results){detailRow(d,result.category,result.points);if(result.url&&result.url!==event.source){let evidence=el('p','source-line');addSource(evidence,result.url,result.source||'Result source');d.append(evidence)}}let src=el('p','source-line');addSource(src,event.source,'Event source');d.append(src)}if(!b&&!cc.length&&!live&&!state.future.some(e=>e.results.some(r=>sameFilm(r.film,film)))){const confirmed=news.filter(n=>n.film===film);if(confirmed.length){d.append(el('h4','','Reported scoring events'));for(const n of confirmed)detailRow(d,`${date(n.date)} · ${n.title}`,n.points);let src=el('p','source-line');addSource(src,confirmed[0].url,'Vulture recap');d.append(src)}else d.append(el('p','','No individual scoring events are available yet.'))}d.append(el('p','','Metacritic points are due 4 January; Letterboxd points are due 1 March.'));return d}
+for(const event of state.future){const results=event.results.filter(r=>sameFilm(r.film,film));if(!results.length)continue;d.append(el('h4','',event.title));d.append(el('p','',`Scoring status: ${rec?.included?.includes(event.id)?'part of a matching reconstruction':'not confirmed in the leaderboard'}.`));for(const result of results){detailRow(d,result.category,result.points);if(result.url&&result.url!==event.source){let evidence=el('p','source-line');addSource(evidence,result.url,result.source||'Result source');d.append(evidence)}}let src=el('p','source-line');addSource(src,event.source,'Event source');d.append(src)}if(!b&&!cc.length&&!live&&!state.future.some(e=>e.results.some(r=>sameFilm(r.film,film)))){const confirmed=news.filter(n=>n.film===film);if(confirmed.length){d.append(el('h4','','Reported scoring events'));for(const n of confirmed)detailRow(d,`${date(n.date)} · ${n.title}`,n.points);let src=el('p','source-line');addSource(src,confirmed[0].url,'Vulture recap');d.append(src)}else d.append(el('p','','No individual scoring events are available yet.'))}
+const pred=filmPred(film);
+if(pred){
+ d.append(el('h4','','✦ Mystic Ball end-of-season forecast'));
+ const metaLine=el('p','',`${confidenceLabel(pred.confidence)} · ${sourceTierLabel(pred.sourceTier)} · Estimated plausible range ${pred.floor}–${pred.ceiling} pts.`);
+ d.append(metaLine);
+ detailRow(d,'Current official total',pred.currentOfficialPoints,null,false);
+ detailRow(d,'Projected remaining box office',pred.projectedRemainingBoxOffice,pred.eligibleForBoxOffice?(pred.projectedFinalGrossMillions>0?`Est. final gross $${pred.projectedFinalGrossMillions.toFixed(1)}m (${pred.bankedBoxOffice} pts banked via ${pred.bankedBoxOfficeSource})`:'No additional theatrical box office projected'):'Ineligible for MFL box office (pre-Oct release or streaming)');
+ detailRow(d,'Projected remaining awards',pred.projectedRemainingAwards,`Tier: ${pred.awardsTier} · ${pred.momentumNote}`);
+ detailRow(d,'Projected remaining Metacritic (4 Jan)',pred.projectedRemainingMetacritic,pred.metacriticBanked?'Banked':'Unbanked');
+ detailRow(d,'Projected remaining Letterboxd (1 Mar)',pred.projectedRemainingLetterboxd,pred.letterboxdBanked?'Banked':'Unbanked');
+ detailRow(d,'Projected final total',pred.projectedFinalPoints,`Estimated range ${pred.floor}–${pred.ceiling} pts`,false);
+ if(pred.boxOfficeStatus==='unverified')d.append(el('p','breakdown-incomplete','Box office for this post-October release is unverified in Box Office Mojo; banked box office is not inferred from official points.'));
+ d.append(el('p','',pred.rationale));
+}
+d.append(el('p','','Metacritic points are due 4 January; Letterboxd points are due 1 March.'));return d}
 
 function renderSourceStatus(feed){
  const ledger=state.ledger;if(!ledger){if(state.futureErrors.length)feed.append(el('p','breakdown-incomplete','Some awards sources are unavailable or incomplete.'));return}
@@ -55,9 +120,173 @@ function renderFeed(){
 
 function findTeams(){const query=$('#teamSearch').value.trim().toLocaleLowerCase();const results=$('#results');results.replaceChildren();if(query.length<2){$('#searchStatus').textContent='Enter at least two characters.';return}if(!state.rows.length){$('#searchStatus').textContent='Leaderboard unavailable. You can still choose films manually.';return}const found=state.rows.filter(r=>(r.displayName||'').toLocaleLowerCase().includes(query)||(r.leagueName||'').toLocaleLowerCase().includes(query));$('#searchStatus').textContent=found.length?`${found.length.toLocaleString()} matching teams${found.length>30?' · showing the first 30':''}`:'No teams found. Check the spelling or try your mini-league.';for(const r of found.slice(0,30)){const button=el('button','result'),left=el('span');left.append(el('b','',r.displayName||'Unnamed team'),el('small','',[r.leagueName||'No mini-league',`Rank #${r.ranking}`].join(' · ')));button.append(left,el('strong','',`${r.score} pts ↗`));button.onclick=()=>{let films=teamFilms(r);if(films.length!==8||films.some(f=>state.data.scores[f]===undefined)){$('#searchStatus').textContent='This line-up contains a title we cannot reliably identify. Please choose the films manually.';return}state.team=teamSummary(r);state.films=films;state.editing=false;state.compared=null;state.shown=10;$('#leagueInput').value=r.leagueName||'';results.replaceChildren();$('#searchStatus').textContent='Team loaded. Your selection is saved on this device.';save();render();$('#dashboard').scrollIntoView({behavior:'smooth',block:'start'})};results.append(button)}}
 function leaguePeers(name){return state.rows.filter(r=>(r.leagueName||'').trim()===name).sort((a,b)=>b.score-a.score||a.ranking-b.ranking)}
-function renderLeague(){const name=($('#leagueInput').value||state.team?.leagueName||'').trim();const section=$('#leagueOverview');section.hidden=!state.films.length||!name;if(section.hidden)return;$('#leagueTitle').textContent=name;const list=$('#leagueList');list.replaceChildren();const peers=leaguePeers(name);$('#shareLeague').disabled=!peers.length;if(!state.rows.length){list.append(el('p','empty','Loading league standings…'));return}if(!peers.length){list.append(el('p','empty','No matching mini-league found in this snapshot. Check the exact name.'));return}let yourIndex=peers.findIndex(r=>sameTeam(r,state.team));const summary=el('p','help',`${peers.length.toLocaleString()} teams${yourIndex>=0?` · your position #${peers.findIndex(r=>r.score===peers[yourIndex].score)+1}`:''}`);list.append(summary);let display=peers.slice(0,state.shown);if(yourIndex>=state.shown)display=[...display,peers[yourIndex]];display.forEach(r=>{let line=el('div','league-row'+(sameTeam(r,state.team)?' mine':''));let idx=peers.findIndex(t=>t.score===r.score);line.append(el('span','league-rank',`#${idx+1}`),el('span','name',(r.displayName||'Unnamed team')+(sameTeam(r,state.team)?' · You':'')),el('strong','league-points',`${Number(r.score).toLocaleString('en-GB')} pts`));if(!sameTeam(r,state.team)){let b=el('button','league-action','Compare');b.setAttribute('aria-label',`Compare with ${r.displayName}`);b.onclick=()=>{state.compared=r;renderComparison()};line.append(b)}else{let spacer=el('span','league-action');spacer.setAttribute('aria-hidden','true');line.append(spacer)}list.append(line)});$('#moreLeague').hidden=state.shown>=peers.length;renderComparison()}
-function renderComparison(){const box=$('#comparison');box.replaceChildren();let r=state.compared;if(!r)return;const card=el('div','compare-card');card.append(el('h3','',`Your team vs ${r.displayName}`));let rival=teamFilms(r),own=state.films;const shared=own.filter(f=>rival.includes(f));card.append(el('p','help',`${r.score} official points · ${shared.length} shared films`));if(rival.length!==8)card.append(el('p','help','This line-up contains a comma in a title and may need checking.'));const cols=el('div','compare-films');for(const [title,arr] of [['Only your team',own.filter(f=>!rival.includes(f))],['Only their team',rival.filter(f=>!own.includes(f))],['Shared films',shared]]){const c=el('div');c.append(el('h4','',title));if(!arr.length)c.append(el('p','','None'));for(const f of arr){const row=el('p','compare-film-row');row.append(el('span','',f),el('strong','',state.data.scores[f]===undefined?'Unavailable':`${Number(state.data.scores[f]).toLocaleString('en-GB')} pts`));c.append(row)}cols.append(c)}card.append(cols);box.append(card);card.scrollIntoView({behavior:'smooth',block:'nearest'})}
-function renderStats(){if(!state.data)return;const list=$('#statsList');list.replaceChildren();const query=$('#statsSearch').value.trim().toLocaleLowerCase(),mine=$('#statsMine').checked,sort=$('#statsSort').value;const tally={};for(const e of state.critics)tally[e.film]=(tally[e.film]||0)+e.points;const films=Object.keys(state.data.scores).filter(f=>f.toLocaleLowerCase().includes(query)&&(!mine||state.films.includes(f)));const stat=f=>sort==='box'?calculate(f)?.reconciled?.box:sort==='awardTotal'?calculate(f)?.reconciled?.awards:sort==='awards'?(tally[f]||0):state.data.scores[f];films.sort((a,b)=>sort==='name'?a.localeCompare(b):(stat(b)??-Infinity)-(stat(a)??-Infinity)||a.localeCompare(b));if(!films.length)list.append(el('p','empty','No films match this filter.'));for(const f of films.slice(0,state.statsShown)){let row=el('div','stats-film'),b=el('button');b.setAttribute('aria-expanded',String(state.statsFilm===f));b.setAttribute('aria-label',`${f}: ${state.data.scores[f]} points. Show details`);let title=el('span','stat-title',f);if(state.films.includes(f))title.append(el('span','tag','YOUR FILM'));const value=stat(f);b.append(title,el('span','stat-number',value===undefined?'Unavailable':`${value} ${sort==='awards'?'expected ':''}pts`),el('span','',state.statsFilm===f?'−':'+'));b.onclick=()=>{state.statsFilm=state.statsFilm===f?null:f;renderStats()};row.append(b);if(state.statsFilm===f)row.append(filmDetail(f));list.append(row)}$('#moreStats').hidden=state.statsShown>=films.length}
-$('#statsSearch').addEventListener('input',()=>{state.statsShown=20;renderStats()});$('#statsSort').addEventListener('change',()=>{state.statsShown=20;renderStats()});$('#statsMine').addEventListener('change',()=>{state.statsShown=20;renderStats()});$('#moreStats').onclick=()=>{state.statsShown+=20;renderStats()};
+function syncLeagueModeButtons(){
+ const isMystic=state.leagueMode==='mystic'&&!!state.mystic;
+ $('#leagueModeOfficial').classList.toggle('active',!isMystic);
+ $('#leagueModeOfficial').setAttribute('aria-pressed',String(!isMystic));
+ $('#leagueModeMystic').classList.toggle('active',isMystic);
+ $('#leagueModeMystic').setAttribute('aria-pressed',String(isMystic));
+ $('#leagueModeMystic').disabled=!state.mystic;
+}
+function renderLeague(){
+ const name=($('#leagueInput').value||state.team?.leagueName||'').trim();
+ const section=$('#leagueOverview');section.hidden=!state.films.length||!name;if(section.hidden)return;
+ $('#leagueTitle').textContent=name;syncLeagueModeButtons();
+ const list=$('#leagueList');list.replaceChildren();
+ const meta=$('#mysticLeagueMeta');meta.replaceChildren();meta.hidden=true;
+ const peers=leaguePeers(name);$('#shareLeague').disabled=!peers.length;
+ if(!state.rows.length){list.append(el('p','empty','Loading league standings…'));return}
+ if(!peers.length){list.append(el('p','empty','No matching mini-league found in this snapshot. Check the exact name.'));return}
+ const isMystic=state.leagueMode==='mystic'&&state.mystic&&typeof MysticBall!=='undefined';
+ if(!isMystic){
+  let yourIndex=peers.findIndex(r=>sameTeam(r,state.team));
+  const summary=el('p','help',`${peers.length.toLocaleString()} teams${yourIndex>=0?` · your position #${peers.findIndex(r=>r.score===peers[yourIndex].score)+1}`:''}`);
+  list.append(summary);
+  let display=peers.slice(0,state.shown);if(yourIndex>=state.shown)display=[...display,peers[yourIndex]];
+  display.forEach(r=>{
+   let line=el('div','league-row'+(sameTeam(r,state.team)?' mine':''));
+   let idx=peers.findIndex(t=>t.score===r.score);
+   line.append(el('span','league-rank',`#${idx+1}`),el('span','name',(r.displayName||'Unnamed team')+(sameTeam(r,state.team)?' · You':'')),el('strong','league-points',`${Number(r.score).toLocaleString('en-GB')} pts`));
+   if(!sameTeam(r,state.team)){let b=el('button','league-action','Compare');b.setAttribute('aria-label',`Compare with ${r.displayName}`);b.onclick=()=>{state.compared=r;state.compareMode='official';renderComparison()};line.append(b)}else{let spacer=el('span','league-action');spacer.setAttribute('aria-hidden','true');line.append(spacer)}
+   list.append(line)
+  });
+  $('#moreLeague').hidden=state.shown>=peers.length;
+ }else{
+  const ranked=MysticBall.rankMiniLeague(peers,state.data?.scores||{},state.mystic,teamFilms);
+  const yourIndex=ranked.findIndex(x=>sameTeam(x.peer,state.team));
+  meta.hidden=false;
+  meta.append(el('p','help mystic-banner',`✦ Mystic Ball projected final standings through the 2027 Oscars · Last updated ${timestamp(state.mystic.lastUpdated)}. Ranges are estimated plausible spreads, not guarantees.`));
+  const summary=el('p','help',`${ranked.length.toLocaleString()} teams${yourIndex>=0?` · your projected position #${ranked[yourIndex].projectedRank} (official #${ranked[yourIndex].officialRank})`:''}`);
+  list.append(summary);
+  let display=ranked.slice(0,state.shown);if(yourIndex>=state.shown)display=[...display,ranked[yourIndex]];
+  display.forEach(entry=>{
+   const r=entry.peer,mine=sameTeam(r,state.team);
+   const line=el('div','league-row league-row-mystic'+(mine?' mine':''));
+   const rankCell=el('span','league-rank-wrap');
+   rankCell.append(el('span','league-rank',`#${entry.projectedRank}`));
+   const mv=entry.rankDelta;
+   const badge=el('span','rank-move '+(mv>0?'up':mv<0?'down':'flat'),mv>0?`▲ ${mv}`:mv<0?`▼ ${Math.abs(mv)}`:'–');
+   badge.title=`Official rank #${entry.officialRank}`;
+   rankCell.append(badge);
+   const nameCell=el('span','name-wrap');
+   nameCell.append(el('span','name',(r.displayName||'Unnamed team')+(mine?' · You':'')),el('span','league-sub',`Official ${entry.currentOfficial.toLocaleString('en-GB')} · ${fmtSigned(entry.remaining)} rem. · Est. ${entry.floor.toLocaleString('en-GB')}–${entry.ceiling.toLocaleString('en-GB')}`));
+   const ptsCell=el('strong','league-points',`${entry.projectedFinal.toLocaleString('en-GB')} pts`);
+   line.append(rankCell,nameCell,ptsCell);
+   if(!mine){let b=el('button','league-action','Compare');b.setAttribute('aria-label',`Compare Mystic Ball projection with ${r.displayName}`);b.onclick=()=>{state.compared=r;state.compareMode='mystic';renderComparison()};line.append(b)}else{let spacer=el('span','league-action');spacer.setAttribute('aria-hidden','true');line.append(spacer)}
+   list.append(line);
+  });
+  $('#moreLeague').hidden=state.shown>=ranked.length;
+ }
+ renderComparison();
+}
+function comparisonTags(pred){
+ if(!pred)return [];
+ const tags=[];
+ if(pred.projectedRemainingBoxOffice>0)tags.push('Box office');
+ if(pred.projectedRemainingAwards>0)tags.push('Awards');
+ if(pred.projectedRemainingReception!==0)tags.push('Reception');
+ if(!tags.length)tags.push('Banked');
+ return tags;
+}
+function renderComparison(){
+ const box=$('#comparison');box.replaceChildren();let r=state.compared;if(!r)return;
+ const card=el('div','compare-card');
+ const head=el('div','compare-head');
+ head.append(el('h3','',`Your team vs ${r.displayName}`));
+ if(state.mystic&&typeof MysticBall!=='undefined'){
+  const sw=el('div','mode-switch');
+  const bOff=el('button','mode-btn'+(state.compareMode==='official'?' active':''),'Official');bOff.type='button';
+  bOff.onclick=()=>{state.compareMode='official';renderComparison()};
+  const bMys=el('button','mode-btn'+(state.compareMode==='mystic'?' active':''),'✦ Mystic Ball');bMys.type='button';
+  bMys.onclick=()=>{state.compareMode='mystic';renderComparison()};
+  sw.append(bOff,bMys);head.append(sw);
+ }
+ card.append(head);
+ let rival=teamFilms(r),own=state.films;const shared=own.filter(f=>rival.includes(f));
+ const isMystic=state.compareMode==='mystic'&&state.mystic&&typeof MysticBall!=='undefined';
+ if(!isMystic){
+  card.append(el('p','help',`${r.score} official points · ${shared.length} shared films`));
+  if(rival.length!==8)card.append(el('p','help','This line-up contains a comma in a title and may need checking.'));
+  const cols=el('div','compare-films');
+  for(const [title,arr] of [['Only your team',own.filter(f=>!rival.includes(f))],['Only their team',rival.filter(f=>!own.includes(f))],['Shared films',shared]]){
+   const c=el('div');c.append(el('h4','',title));if(!arr.length)c.append(el('p','','None'));
+   for(const f of arr){const row=el('p','compare-film-row');row.append(el('span','',f),el('strong','',state.data.scores[f]===undefined?'Unavailable':`${Number(state.data.scores[f]).toLocaleString('en-GB')} pts`));c.append(row)}
+   cols.append(c)
+  }
+  card.append(cols);
+ }else{
+  const ownProj=MysticBall.projectTeam(own,state.data?.scores||{},state.mystic,state.mysticIndex);
+  const rivProj=MysticBall.projectTeam(rival,state.data?.scores||{},state.mystic,state.mysticIndex);
+  card.append(el('p','help',`Your team: ${ownProj.projectedFinal.toLocaleString('en-GB')} proj. pts (est. ${ownProj.floor.toLocaleString('en-GB')}–${ownProj.ceiling.toLocaleString('en-GB')}) vs ${r.displayName}: ${rivProj.projectedFinal.toLocaleString('en-GB')} proj. pts (est. ${rivProj.floor.toLocaleString('en-GB')}–${rivProj.ceiling.toLocaleString('en-GB')}) · ${shared.length} shared films.`));
+  if(rival.length!==8)card.append(el('p','help','This line-up contains a comma in a title and may need checking.'));
+  const cols=el('div','compare-films compare-films-mystic');
+  for(const [title,arr] of [['Only your team',own.filter(f=>!rival.includes(f))],['Only their team',rival.filter(f=>!own.includes(f))],['Shared films',shared]]){
+   const c=el('div');c.append(el('h4','',title));if(!arr.length)c.append(el('p','','None'));
+   for(const f of arr){
+    const pred=filmPred(f);
+    const off=state.data?.scores?.[f];
+    const item=el('div','compare-mystic-item');
+    const row=el('div','compare-film-row');
+    const titleSpan=el('span','compare-film-title',f);
+    if(pred){
+     const tagWrap=el('span','compare-tags');
+     for(const t of comparisonTags(pred))tagWrap.append(el('span','tag mystic-tag',t));
+     titleSpan.append(tagWrap);
+    }
+    const ptsText=pred?`${pred.currentOfficialPoints} → ${pred.projectedFinalPoints} pts`:(off===undefined?'Unavailable':`${Number(off).toLocaleString('en-GB')} pts`);
+    row.append(titleSpan,el('strong','',ptsText));
+    item.append(row);
+    if(pred)item.append(el('p','compare-rationale',pred.rationale));
+    c.append(item);
+   }
+   cols.append(c);
+  }
+  card.append(cols);
+ }
+ box.append(card);card.scrollIntoView({behavior:'smooth',block:'nearest'})
+}
+function renderStats(){
+ if(!state.data)return;
+ const noteBox=$('#mysticStatsNote');
+ if(noteBox){
+  noteBox.replaceChildren();
+  if(state.mystic)noteBox.append(mysticMethodologyNote());
+ }
+ const list=$('#statsList');list.replaceChildren();
+ const query=$('#statsSearch').value.trim().toLocaleLowerCase(),mine=$('#statsMine').checked,sort=$('#statsSort').value;
+ const showMystic=sort==='mysticFinal'||sort==='mysticRemaining'||Boolean($('#statsMystic')?.checked);
+ const tally={};for(const e of state.critics)tally[e.film]=(tally[e.film]||0)+e.points;
+ const films=Object.keys(state.data.scores).filter(f=>f.toLocaleLowerCase().includes(query)&&(!mine||state.films.includes(f)));
+ const stat=f=>sort==='mysticFinal'?filmPred(f)?.projectedFinalPoints:sort==='mysticRemaining'?filmPred(f)?.projectedRemainingPoints:sort==='box'?calculate(f)?.reconciled?.box:sort==='awardTotal'?calculate(f)?.reconciled?.awards:sort==='awards'?(tally[f]||0):state.data.scores[f];
+ films.sort((a,b)=>sort==='name'?a.localeCompare(b):(stat(b)??-Infinity)-(stat(a)??-Infinity)||a.localeCompare(b));
+ if(!films.length)list.append(el('p','empty','No films match this filter.'));
+ for(const f of films.slice(0,state.statsShown)){
+  let row=el('div','stats-film'),b=el('button');
+  b.setAttribute('aria-expanded',String(state.statsFilm===f));
+  b.setAttribute('aria-label',`${f}: ${state.data.scores[f]} points. Show details`);
+  let titleWrap=el('span','stat-title-wrap');
+  let title=el('span','stat-title',f);
+  if(state.films.includes(f))title.append(el('span','tag','YOUR FILM'));
+  titleWrap.append(title);
+  const pred=filmPred(f);
+  if(showMystic&&pred){
+   const sub=el('span','stat-mystic-sub',`Official ${pred.currentOfficialPoints} · BO ${fmtSigned(pred.projectedRemainingBoxOffice)} · Awards ${fmtSigned(pred.projectedRemainingAwards)} · Rec ${fmtSigned(pred.projectedRemainingReception)} · ${confidenceLabel(pred.confidence)} (${sourceTierLabel(pred.sourceTier)})`);
+   titleWrap.append(sub);
+  }
+  const value=stat(f);
+  let numText=value===undefined?'Unavailable':`${value} ${sort==='awards'?'expected ':''}pts`;
+  if(sort==='mysticRemaining'&&value!==undefined)numText=`${fmtSigned(value)} rem.`;
+  else if(showMystic&&pred&&sort!=='mysticFinal'&&sort!=='mysticRemaining')numText=`${state.data.scores[f]} → ${pred.projectedFinalPoints} pts`;
+  b.append(titleWrap,el('span','stat-number',numText),el('span','',state.statsFilm===f?'−':'+'));
+  b.onclick=()=>{state.statsFilm=state.statsFilm===f?null:f;renderStats()};
+  row.append(b);
+  if(state.statsFilm===f)row.append(filmDetail(f));
+  list.append(row);
+ }
+ $('#moreStats').hidden=state.statsShown>=films.length;
+}
+$('#statsSearch').addEventListener('input',()=>{state.statsShown=20;renderStats()});$('#statsSort').addEventListener('change',()=>{state.statsShown=20;renderStats()});$('#statsMine').addEventListener('change',()=>{state.statsShown=20;renderStats()});$('#statsMystic')?.addEventListener('change',()=>{state.statsShown=20;renderStats()});$('#moreStats').onclick=()=>{state.statsShown+=20;renderStats()};
+$('#leagueModeOfficial').onclick=()=>{state.leagueMode='official';if(state.compared)state.compareMode='official';renderLeague()};
+$('#leagueModeMystic').onclick=()=>{if(!state.mystic)return;state.leagueMode='mystic';if(state.compared)state.compareMode='mystic';renderLeague()};
 $('#editSetup').onclick=()=>{state.editing=true;$('#setupBody').hidden=false;$('.setup').classList.remove('minimised');$('#editSetup').hidden=true;$('#teamSearch').focus()};$('#searchButton').onclick=findTeams;$('#teamSearch').addEventListener('keydown',e=>{if(e.key==='Enter')findTeams()});$('#addFilm').onclick=()=>{const f=$('#filmSelect').value;if(!f)return;if(state.films.includes(f)){alert('That film is already in your line-up.');return}if(state.films.length>=8){alert('You can add up to eight films.');return}state.films.push(f);state.team=null;state.editing=state.films.length<8;save();render()};$('#leagueInput').addEventListener('input',()=>{save();render()});$('#clearTeam').onclick=()=>{state.films=[];state.team=null;state.editing=false;state.compared=null;$('#leagueInput').value='';save();render()};$('#moreLeague').onclick=()=>{state.shown+=20;renderLeague()};document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{state.filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});renderFeed()});
-async function init(){try{const res=await fetch('data/scores.json');if(!res.ok)throw Error('Scores unavailable');state.data=await res.json();$('#vultureDate').textContent=state.data.leaderboardUpdated||'Unknown';$('#checked').textContent=date(state.data.checkedAt);for(const f of Object.keys(state.data.scores).sort((a,b)=>a.localeCompare(b))){let o=el('option','',f);o.value=f;$('#filmSelect').append(o)}try{const saved=JSON.parse(localStorage.getItem(key)||'{}');state.films=Array.isArray(saved.films)?saved.films:[];state.team=saved.team||null;$('#leagueInput').value=saved.league||''}catch{}render();try{const [res,cc,base,box,future,ratings,ledger]=await Promise.all([fetch('data/teams.json.gz'),fetch('data/critics.json?v=2'),fetch('data/baseline.json?v=2'),fetch('data/boxoffice.json'),fetch('data/future_awards.json'),fetch('data/rating_snapshots.json'),fetch('data/ledger.json')]);if(future.ok){const awardData=await future.json();state.future=awardData.events||[];state.futureErrors=awardData.errors||[];}if(ratings.ok)state.future.push(...((await ratings.json()).events||[]));if(ledger.ok)state.ledger=await ledger.json();if(cc.ok)state.critics=await cc.json();if(base.ok)state.baseline=await base.json();if(box.ok)state.boxoffice=await box.json();if(!res.ok)throw Error();const stream=res.body.pipeThrough(new DecompressionStream('gzip'));state.rows=await new Response(stream).json();if(state.team){const match=state.rows.find(r=>sameTeam(r,state.team));if(match){state.team=teamSummary(match);save()}}$('#searchStatus').textContent='Search by team name or mini-league.';render()}catch{$('#searchStatus').textContent='Leaderboard unavailable. You can still choose films manually.';render()}}catch{$('#searchStatus').textContent='Scores could not be loaded. Please refresh the page later.';$('#vultureDate').textContent='Unavailable';$('#checked').textContent='Unavailable'}}init();
+async function init(){try{const res=await fetch('data/scores.json');if(!res.ok)throw Error('Scores unavailable');state.data=await res.json();$('#vultureDate').textContent=state.data.leaderboardUpdated||'Unknown';$('#checked').textContent=date(state.data.checkedAt);for(const f of Object.keys(state.data.scores).sort((a,b)=>a.localeCompare(b))){let o=el('option','',f);o.value=f;$('#filmSelect').append(o)}try{const saved=JSON.parse(localStorage.getItem(key)||'{}');state.films=Array.isArray(saved.films)?saved.films:[];state.team=saved.team||null;$('#leagueInput').value=saved.league||''}catch{}render();try{const [res,cc,base,box,future,ratings,ledger,mystic]=await Promise.all([fetch('data/teams.json.gz'),fetch('data/critics.json?v=2'),fetch('data/baseline.json?v=2'),fetch('data/boxoffice.json'),fetch('data/future_awards.json'),fetch('data/rating_snapshots.json'),fetch('data/ledger.json'),fetch('data/mystic-ball-predictions.json').catch(()=>({ok:false}))]);if(future.ok){const awardData=await future.json();state.future=awardData.events||[];state.futureErrors=awardData.errors||[];}if(ratings.ok)state.future.push(...((await ratings.json()).events||[]));if(ledger.ok)state.ledger=await ledger.json();if(cc.ok)state.critics=await cc.json();if(base.ok)state.baseline=await base.json();if(box.ok)state.boxoffice=await box.json();if(mystic&&mystic.ok){state.mystic=await mystic.json();if(typeof MysticBall!=='undefined')state.mysticIndex=MysticBall.indexPredictions(state.mystic);$('#mysticUpdated').textContent=date(state.mystic.lastUpdated)}else{$('#mysticUpdated').textContent='Unavailable'}if(!res.ok)throw Error();const stream=res.body.pipeThrough(new DecompressionStream('gzip'));state.rows=await new Response(stream).json();if(state.team){const match=state.rows.find(r=>sameTeam(r,state.team));if(match){state.team=teamSummary(match);save()}}$('#searchStatus').textContent='Search by team name or mini-league.';render()}catch{$('#searchStatus').textContent='Leaderboard unavailable. You can still choose films manually.';render()}}catch{$('#searchStatus').textContent='Scores could not be loaded. Please refresh the page later.';$('#vultureDate').textContent='Unavailable';$('#checked').textContent='Unavailable';$('#mysticUpdated').textContent='Unavailable'}}init();
