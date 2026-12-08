@@ -7,7 +7,7 @@ function leagueShareData(){
   teams:peers.map(r=>({rank:peers.findIndex(p=>p.score===r.score)+1,name:r.displayName||'Unnamed team',score:r.score,mine:sameTeam(r,state.team)}))};
 }
 function leagueShareText(data){
- return [`${data.name} | Picture Points`,`Leaderboard as of ${data.asOf}`,'',...data.teams.map(t=>`#${t.rank} ${t.name}${t.mine?' (you)':''}: ${Number(t.score).toLocaleString('en-GB')} pts`),'',data.url].join('\n');
+ return [`${data.name} | Picture Points`,`MFL leaderboard as of ${data.asOf}`,'',...data.teams.map(t=>`#${t.rank} ${t.name}${t.mine?' (you)':''}: ${Number(t.score).toLocaleString('en-GB')} pts`),'',data.url].join('\n');
 }
 function shareStatus(message,blob){
  const box=$('#shareStatus');box.hidden=false;box.replaceChildren(document.createTextNode(message));
@@ -24,7 +24,7 @@ function leagueImage(data){
    c.fillStyle='#284e3c';c.font='bold 29px sans-serif';c.fillText('✳  PICTURE POINTS',60,65);
    c.fillStyle='#728072';c.font='bold 24px sans-serif';c.fillText('YOUR MINI-LEAGUE',60,130);
    c.fillStyle='#1b2520';c.font='bold 59px Georgia, serif';c.fillText(data.name,60,204,960);
-   c.fillStyle='#667169';c.font='28px sans-serif';c.fillText(`Leaderboard as of ${data.asOf}`,60,254);
+   c.fillStyle='#667169';c.font='28px sans-serif';c.fillText(`MFL leaderboard as of ${data.asOf}`,60,254);
    teams.forEach((t,i)=>{const y=310+i*rowHeight;if(t.mine){c.fillStyle='#eaf2e2';c.fillRect(50,y-40,980,rowHeight)}
     c.fillStyle='#1b2520';c.font='30px sans-serif';c.textAlign='left';c.fillText(`#${t.rank}`,70,y+8,100);
     c.fillText(t.name+(t.mine?' · You':''),185,y+8,560);c.font='bold 30px sans-serif';c.textAlign='right';c.fillText(`${Number(t.score).toLocaleString('en-GB')} pts`,1008,y+8);c.textAlign='left';
@@ -54,7 +54,7 @@ $('#shareImage').onclick=async()=>{
  // Start the clipboard request before Web Share consumes the user gesture.
  let copying=Promise.resolve(false);
  try{if(navigator.clipboard?.write&&typeof ClipboardItem!=='undefined')copying=navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(()=>true,()=>false)}catch{}
- try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:`${data.name} | Picture Points`,text:`Leaderboard as of ${data.asOf}`,url:data.url,files:[file]});shared=true}}catch(e){if(e.name==='AbortError')cancelled=true}
+ try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:`${data.name} | Picture Points`,text:`MFL leaderboard as of ${data.asOf}`,url:data.url,files:[file]});shared=true}}catch(e){if(e.name==='AbortError')cancelled=true}
  const copied=await copying;
  let message=shared?(copied?'Image shared and copied to clipboard.':'Share opened.'):copied?'Image copied to clipboard.':cancelled?'Share cancelled.':'Your browser could not open image sharing or copy the image.';
  if(data.teams.length>100)message+=' The image shows the top 100 teams.';
