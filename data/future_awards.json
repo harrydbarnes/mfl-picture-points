@@ -343,14 +343,6 @@
           "url": "https://en.wikipedia.org/wiki/84th_Golden_Globe_Awards"
         },
         {
-          "film": "Possible Love",
-          "category": "Best Female Actor in a Motion Picture – Drama",
-          "date": "2026-12-07",
-          "points": 15,
-          "kind": "nomination",
-          "url": "https://en.wikipedia.org/wiki/84th_Golden_Globe_Awards"
-        },
-        {
           "film": "All of a Sudden",
           "category": "Best Female Actor in a Motion Picture – Drama",
           "date": "2026-12-07",
@@ -360,6 +352,14 @@
         },
         {
           "film": "Rose",
+          "category": "Best Female Actor in a Motion Picture – Drama",
+          "date": "2026-12-07",
+          "points": 15,
+          "kind": "nomination",
+          "url": "https://en.wikipedia.org/wiki/84th_Golden_Globe_Awards"
+        },
+        {
+          "film": "Possible Love",
           "category": "Best Female Actor in a Motion Picture – Drama",
           "date": "2026-12-07",
           "points": 15,
@@ -831,9 +831,71 @@
           "url": "https://en.wikipedia.org/wiki/84th_Golden_Globe_Awards"
         }
       ]
+    },
+    {
+      "id": "pga-documentary-nomination",
+      "title": "Producers Guild documentary nominations",
+      "date": "2026-12-08",
+      "source": "https://producersguild.org/2027-pga-awards-documentary-motion-pictures-nominees-pga-innovation-award-finalists/",
+      "results": [
+        {
+          "film": "The AI Doc: Or How I Became an Apocaloptimist",
+          "category": "Documentary feature nomination",
+          "date": "2026-12-08",
+          "points": 15,
+          "kind": "nomination",
+          "url": "https://producersguild.org/2027-pga-awards-documentary-motion-pictures-nominees-pga-innovation-award-finalists/"
+        },
+        {
+          "film": "American Doctor",
+          "category": "Documentary feature nomination",
+          "date": "2026-12-08",
+          "points": 15,
+          "kind": "nomination",
+          "url": "https://producersguild.org/2027-pga-awards-documentary-motion-pictures-nominees-pga-innovation-award-finalists/"
+        },
+        {
+          "film": "Closure",
+          "category": "Documentary feature nomination",
+          "date": "2026-12-08",
+          "points": 15,
+          "kind": "nomination",
+          "url": "https://producersguild.org/2027-pga-awards-documentary-motion-pictures-nominees-pga-innovation-award-finalists/"
+        },
+        {
+          "film": "Everest: The Other Side",
+          "category": "Documentary feature nomination",
+          "date": "2026-12-08",
+          "points": 15,
+          "kind": "nomination",
+          "url": "https://producersguild.org/2027-pga-awards-documentary-motion-pictures-nominees-pga-innovation-award-finalists/"
+        },
+        {
+          "film": "Musk",
+          "category": "Documentary feature nomination",
+          "date": "2026-12-08",
+          "points": 15,
+          "kind": "nomination",
+          "url": "https://producersguild.org/2027-pga-awards-documentary-motion-pictures-nominees-pga-innovation-award-finalists/"
+        },
+        {
+          "film": "Nuisance Bear",
+          "category": "Documentary feature nomination",
+          "date": "2026-12-08",
+          "points": 15,
+          "kind": "nomination",
+          "url": "https://producersguild.org/2027-pga-awards-documentary-motion-pictures-nominees-pga-innovation-award-finalists/"
+        },
+        {
+          "film": "You Can See Everything",
+          "category": "Documentary feature nomination",
+          "date": "2026-12-08",
+          "points": 15,
+          "kind": "nomination",
+          "url": "https://producersguild.org/2027-pga-awards-documentary-motion-pictures-nominees-pga-innovation-award-finalists/"
+        }
+      ]
     }
   ],
-  "errors": [
-    "pga-documentary: PGA documentary announcement not found unambiguously"
-  ]
+  "errors": []
 }

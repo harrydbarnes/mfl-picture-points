@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T14:56:54+00:00",
+  "generatedAt": "2026-12-08T20:20:21+00:00",
   "leaderboardDate": "December 7, 2026",
   "events": [
     {
@@ -3611,17 +3611,6 @@
       "group": "Golden Globes nominations"
     },
     {
-      "id": "3e1d8a4605237834d730",
-      "film": "Possible Love",
-      "category": "Best Female Actor in a Motion Picture – Drama",
-      "date": "2026-12-07",
-      "points": 15,
-      "source": "https://en.wikipedia.org/wiki/84th_Golden_Globe_Awards",
-      "kind": "awards",
-      "confidence": "sourced result; scoring unconfirmed",
-      "group": "Golden Globes nominations"
-    },
-    {
       "id": "88d3dbe7d045548bcbb5",
       "film": "All of a Sudden",
       "category": "Best Female Actor in a Motion Picture – Drama",
@@ -3635,6 +3624,17 @@
     {
       "id": "ff63e5c439273ee704e0",
       "film": "Rose",
+      "category": "Best Female Actor in a Motion Picture – Drama",
+      "date": "2026-12-07",
+      "points": 15,
+      "source": "https://en.wikipedia.org/wiki/84th_Golden_Globe_Awards",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Golden Globes nominations"
+    },
+    {
+      "id": "3e1d8a4605237834d730",
+      "film": "Possible Love",
       "category": "Best Female Actor in a Motion Picture – Drama",
       "date": "2026-12-07",
       "points": 15,
@@ -4280,6 +4280,83 @@
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
       "group": "Golden Globes nominations"
+    },
+    {
+      "id": "5b3a3b02abe3a115ad36",
+      "film": "The AI Doc: Or How I Became an Apocaloptimist",
+      "category": "Documentary feature nomination",
+      "date": "2026-12-08",
+      "points": 15,
+      "source": "https://producersguild.org/2027-pga-awards-documentary-motion-pictures-nominees-pga-innovation-award-finalists/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Producers Guild documentary nominations"
+    },
+    {
+      "id": "1361e91487c3c92f624c",
+      "film": "American Doctor",
+      "category": "Documentary feature nomination",
+      "date": "2026-12-08",
+      "points": 15,
+      "source": "https://producersguild.org/2027-pga-awards-documentary-motion-pictures-nominees-pga-innovation-award-finalists/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Producers Guild documentary nominations"
+    },
+    {
+      "id": "cb0074d7086cf57b0808",
+      "film": "Closure",
+      "category": "Documentary feature nomination",
+      "date": "2026-12-08",
+      "points": 15,
+      "source": "https://producersguild.org/2027-pga-awards-documentary-motion-pictures-nominees-pga-innovation-award-finalists/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Producers Guild documentary nominations"
+    },
+    {
+      "id": "124a52ad65623b7aef51",
+      "film": "Everest: The Other Side",
+      "category": "Documentary feature nomination",
+      "date": "2026-12-08",
+      "points": 15,
+      "source": "https://producersguild.org/2027-pga-awards-documentary-motion-pictures-nominees-pga-innovation-award-finalists/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Producers Guild documentary nominations"
+    },
+    {
+      "id": "3da50a92211c2ddb2162",
+      "film": "Musk",
+      "category": "Documentary feature nomination",
+      "date": "2026-12-08",
+      "points": 15,
+      "source": "https://producersguild.org/2027-pga-awards-documentary-motion-pictures-nominees-pga-innovation-award-finalists/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Producers Guild documentary nominations"
+    },
+    {
+      "id": "26d059a878158d097018",
+      "film": "Nuisance Bear",
+      "category": "Documentary feature nomination",
+      "date": "2026-12-08",
+      "points": 15,
+      "source": "https://producersguild.org/2027-pga-awards-documentary-motion-pictures-nominees-pga-innovation-award-finalists/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Producers Guild documentary nominations"
+    },
+    {
+      "id": "6a79bd058e7e473bc3a3",
+      "film": "You Can See Everything",
+      "category": "Documentary feature nomination",
+      "date": "2026-12-08",
+      "points": 15,
+      "source": "https://producersguild.org/2027-pga-awards-documentary-motion-pictures-nominees-pga-innovation-award-finalists/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Producers Guild documentary nominations"
     },
     {
       "id": "52210d309a75ce2235a4",
@@ -6672,7 +6749,7 @@
     {
       "name": "Producers Guild documentary nominations",
       "date": "2026-12-08",
-      "status": "awaiting source or complete results",
+      "status": "available",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
@@ -6801,57 +6878,53 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-08T14:56:42+00:00",
-      "lastSuccess": "2026-12-08T14:56:42+00:00",
+      "lastAttempt": "2026-12-08T20:20:12+00:00",
+      "lastSuccess": "2026-12-08T20:20:12+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-08T14:56:42+00:00",
-      "lastSuccess": "2026-12-08T14:56:42+00:00",
+      "lastAttempt": "2026-12-08T20:20:12+00:00",
+      "lastSuccess": "2026-12-08T20:20:12+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
-      "status": "attention",
-      "lastAttempt": "2026-12-08T14:56:42+00:00",
-      "lastSuccess": "2026-12-07T14:16:27+00:00",
-      "problems": [
-        "pga-documentary: PGA documentary announcement not found unambiguously"
-      ]
+      "status": "ok",
+      "lastAttempt": "2026-12-08T20:20:12+00:00",
+      "lastSuccess": "2026-12-08T20:20:12+00:00",
+      "problems": []
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-08T14:56:42+00:00",
-      "lastSuccess": "2026-12-08T14:56:42+00:00",
+      "lastAttempt": "2026-12-08T20:20:12+00:00",
+      "lastSuccess": "2026-12-08T20:20:12+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2026-12-08T14:56:42+00:00",
-      "lastSuccess": "2026-12-08T14:56:42+00:00",
+      "lastAttempt": "2026-12-08T20:20:12+00:00",
+      "lastSuccess": "2026-12-08T20:20:12+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "attention",
-      "lastAttempt": "2026-12-08T14:56:42+00:00",
+      "lastAttempt": "2026-12-08T20:20:12+00:00",
       "lastSuccess": "2026-12-06T22:08:20+00:00",
       "problems": [
         "No scoring-day observations have been captured yet."
       ]
     }
   ],
-  "awardsErrors": [
-    "pga-documentary: PGA documentary announcement not found unambiguously"
-  ],
+  "awardsErrors": [],
   "note": "Events are sourced calculations or historical estimates. A matching total does not prove Vulture awarded a particular event."
 }
