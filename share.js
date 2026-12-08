@@ -50,9 +50,12 @@ $('#shareImage').onclick=async()=>{
  closeShareMenu();shareStatus('Preparing your league image…');
  let blob;try{blob=await leagueImage(leagueShareData())}catch{shareStatus('The image could not be created. Please try again.');return}
  const data=leagueShareData(),file=new File([blob],'picture-points-league.png',{type:'image/png'});
- let shared=false,copied=false,cancelled=false;
+ let shared=false,cancelled=false;
+ // Start the clipboard request before Web Share consumes the user gesture.
+ let copying=Promise.resolve(false);
+ try{if(navigator.clipboard?.write&&typeof ClipboardItem!=='undefined')copying=navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(()=>true,()=>false)}catch{}
  try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:`${data.name} | Picture Points`,text:`Leaderboard as of ${data.asOf}`,url:data.url,files:[file]});shared=true}}catch(e){if(e.name==='AbortError')cancelled=true}
- try{if(navigator.clipboard?.write&&typeof ClipboardItem!=='undefined'){await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);copied=true}}catch{}
+ const copied=await copying;
  let message=shared?(copied?'Image shared and copied to clipboard.':'Share opened.'):copied?'Image copied to clipboard.':cancelled?'Share cancelled.':'Your browser could not open image sharing or copy the image.';
  if(data.teams.length>100)message+=' The image shows the top 100 teams.';
  shareStatus(message,blob);

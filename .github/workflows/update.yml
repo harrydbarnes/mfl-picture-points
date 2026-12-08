@@ -23,6 +23,7 @@ jobs:
       - run: pip install numpy==2.2.6 scipy==1.15.3 lxml==5.4.0
       - run: node tests/test_breakdown.cjs
       - run: node tests/test_feed.cjs
+      - run: node tests/test_share.cjs
       - run: python tests/test_boxoffice.py
       - run: python tests/test_future_awards.py
       - run: python tests/test_oscar_shortlists.py
