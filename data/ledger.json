@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T14:16:33+00:00",
-  "leaderboardDate": "December 4, 2026",
+  "generatedAt": "2026-12-08T03:39:34+00:00",
+  "leaderboardDate": "December 7, 2026",
   "events": [
     {
       "id": "f04911f16d4e62560e19",
@@ -3809,8 +3809,8 @@
       "group": "Golden Globes nominations"
     },
     {
-      "id": "5295c6252431f95c1e2c",
-      "film": "La Bola Negra",
+      "id": "18ee12393d841558c4bc",
+      "film": "The Debut",
       "category": "Best Supporting Male Actor in a Motion Picture",
       "date": "2026-12-07",
       "points": 15,
@@ -3820,8 +3820,8 @@
       "group": "Golden Globes nominations"
     },
     {
-      "id": "18ee12393d841558c4bc",
-      "film": "The Debut",
+      "id": "5295c6252431f95c1e2c",
+      "film": "La Bola Negra",
       "category": "Best Supporting Male Actor in a Motion Picture",
       "date": "2026-12-07",
       "points": 15,
@@ -4280,6 +4280,600 @@
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
       "group": "Golden Globes nominations"
+    },
+    {
+      "id": "52210d309a75ce2235a4",
+      "film": "You Can See Everything",
+      "category": "Leaderboard total 276 to 302",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 26,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "8eb98aa347e8c13748e4",
+      "film": "Wildwood",
+      "category": "Leaderboard total 110 to 140",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 30,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "871dba8ea26e128e23a3",
+      "film": "Wild Horse Nine",
+      "category": "Leaderboard total 230 to 311",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 81,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "46a838f0f0629fba240c",
+      "film": "Wicker",
+      "category": "Leaderboard total 49 to 64",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "195154ac89e3f44ec862",
+      "film": "Violent Night 2",
+      "category": "Leaderboard total 0 to 7",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 7,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "6719c38bd1a9cc8ea5aa",
+      "film": "Toy Story 5",
+      "category": "Leaderboard total 10 to 55",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 45,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "e7df3d9e00737cb6be11",
+      "film": "The Only Living Pickpocket in New York",
+      "category": "Leaderboard total 85 to 100",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "0a64997077448f31e54f",
+      "film": "The Odyssey",
+      "category": "Leaderboard total 230 to 370",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 140,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "8f0012d6ffc922a2e916",
+      "film": "The Invite",
+      "category": "Leaderboard total 250 to 360",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 110,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "3e8c7f5f9c3b52520fad",
+      "film": "The Hunger Games: Sunrise on the Reaping",
+      "category": "Leaderboard total 401 to 457",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 56,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "5006c17a7c94b3d5bced",
+      "film": "The Further Misadventures of Cliff Booth",
+      "category": "Leaderboard total 24 to 26",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 2,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "0a337acb33d98b3c1a2b",
+      "film": "The Drama",
+      "category": "Leaderboard total 10 to 25",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "00a533a832c34cdf16b3",
+      "film": "The Debut",
+      "category": "Leaderboard total 155 to 250",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 95,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "40f9e0885e36233bc7db",
+      "film": "The Cat in the Hat",
+      "category": "Leaderboard total 80 to 83",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 3,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "e51c48a4530232152e28",
+      "film": "Tender Loving Care",
+      "category": "Leaderboard total 105 to 120",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "04ed145a28e6038868d0",
+      "film": "Teenage Sex and Death at Camp Miasma",
+      "category": "Leaderboard total 100 to 115",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "fd4bd4f6fbaebf6c4726",
+      "film": "Tangles",
+      "category": "Leaderboard total 5 to 20",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "dbbc2441fdddd7c1e003",
+      "film": "Spider-Man: Brand New Day",
+      "category": "Leaderboard total 5 to 20",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "4da21d40d5a526f344cb",
+      "film": "Rose",
+      "category": "Leaderboard total 35 to 50",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "d3b52cc82e374bcbd81b",
+      "film": "Ray Gunn",
+      "category": "Leaderboard total 5 to 20",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "1789cd43dfe41a3728c2",
+      "film": "Project Hail Mary",
+      "category": "Leaderboard total 125 to 175",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 50,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "a46042f62c2a0308f106",
+      "film": "Primetime",
+      "category": "Leaderboard total 55 to 70",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "c8711968089fa1d34e98",
+      "film": "Possible Love",
+      "category": "Leaderboard total 135 to 240",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 105,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "27eda26ccaa98911c893",
+      "film": "Paper Tiger",
+      "category": "Leaderboard total 78 to 80",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 2,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "f7e7328578d9c8b01e14",
+      "film": "Once Upon a Time in Harlem",
+      "category": "Leaderboard total 35 to 45",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 10,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "801f20ed4ac791b8ce97",
+      "film": "Obsession",
+      "category": "Leaderboard total 80 to 130",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 50,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "27f035bbfa5518558d00",
+      "film": "Minotaur",
+      "category": "Leaderboard total 80 to 95",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "4a508a87e0b58168babb",
+      "film": "Michael ",
+      "category": "Leaderboard total 45 to 60",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "8349b9f2012908c67e13",
+      "film": "La Gradiva",
+      "category": "Leaderboard total 70 to 80",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 10,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "2505ce6995d64d04db44",
+      "film": "La Bola Negra",
+      "category": "Leaderboard total 169 to 279",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 110,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "fa5c99c33aa488e39f6a",
+      "film": "Josephine",
+      "category": "Leaderboard total 120 to 130",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 10,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "b908bb676d26cccd36ca",
+      "film": "Jimmy",
+      "category": "Leaderboard total 4 to 5",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 1,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "3266cf042eb2beab685a",
+      "film": "Iron Boy",
+      "category": "Leaderboard total 0 to 25",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 25,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "5bd34c837c123c6691a2",
+      "film": "I Play Rocky",
+      "category": "Leaderboard total 112 to 163",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 51,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "a75a01dfbbeba52c1f7e",
+      "film": "I Love Boosters",
+      "category": "Leaderboard total 5 to 15",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 10,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "c6b90bcec2db365e3719",
+      "film": "How to Rob a Bank",
+      "category": "Leaderboard total 9 to 10",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 1,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "9e7da86565ce7d216f58",
+      "film": "Hexed",
+      "category": "Leaderboard total 42 to 51",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 9,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "8fe75aef8610b6a89e34",
+      "film": "Hershey",
+      "category": "Leaderboard total 7 to 10",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 3,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "7c42a26aee5cd6e0c6da",
+      "film": "Godzilla Minus Zero",
+      "category": "Leaderboard total 122 to 138",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 16,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "71e46e96aa275508869a",
+      "film": "Gentle Monster",
+      "category": "Leaderboard total 0 to 15",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "3c7f879ad752fb1d3ecf",
+      "film": "Focker-in-Law",
+      "category": "Leaderboard total 49 to 79",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 30,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "942baa3e77fd7accbcfb",
+      "film": "Fjord",
+      "category": "Leaderboard total 16 to 81",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 65,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "ac8129ca945d2cc20e58",
+      "film": "Fatherland",
+      "category": "Leaderboard total 35 to 75",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 40,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "583fd73d56672e02e312",
+      "film": "Elsinore",
+      "category": "Leaderboard total 76 to 102",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 26,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "00d7c0c6b984879442d2",
+      "film": "Ebenezer: A Christmas Carol",
+      "category": "Leaderboard total 77 to 99",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 22,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "1c9ff303ec0888479e99",
+      "film": "Dune: Part Three",
+      "category": "Leaderboard total 85 to 100",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "e64ec95864ef6f379bd6",
+      "film": "Disclosure Day",
+      "category": "Leaderboard total 15 to 30",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "04b0fec4cb1eb382ffb9",
+      "film": "Digger",
+      "category": "Leaderboard total 38 to 68",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 30,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "ecfef9bd2bf86f8e78be",
+      "film": "Coyote vs. ACME",
+      "category": "Leaderboard total 25 to 40",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "8d10fdcce36f47802926",
+      "film": "Club Kid",
+      "category": "Leaderboard total 121 to 143",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 22,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "511ffe77d60350b88ec5",
+      "film": "Behemoth!",
+      "category": "Leaderboard total 25 to 82",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 57,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "83164bc130de0c30ce57",
+      "film": "Backrooms",
+      "category": "Leaderboard total 20 to 45",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 25,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "f6116da32adae2d7fb7a",
+      "film": "Artificial",
+      "category": "Leaderboard total 45 to 90",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 45,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "f6b4b9d01c147c721950",
+      "film": "All of a Sudden",
+      "category": "Leaderboard total 105 to 205",
+      "date": "2026-12-08T03:39:26+00:00",
+      "points": 100,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
     },
     {
       "id": "c89e36adfba3dc9a45fc",
@@ -5195,6 +5789,28 @@
       "group": "Domestic box office"
     },
     {
+      "id": "8fdaa3e1438d295689a2",
+      "film": "Wicker",
+      "category": "Domestic gross reached $25.0m",
+      "date": "2026-12-06",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "d9552e3ee4f6c851e2f7",
+      "film": "Wicker",
+      "category": "Passed $25m domestic",
+      "date": "2026-12-06",
+      "points": 10,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "7b3dde740932fd24092f",
       "film": "A Talent for Murder",
       "category": "Domestic gross reached $1.1m",
@@ -5327,9 +5943,9 @@
       "group": "Domestic box office"
     },
     {
-      "id": "83a9b17d9e25139a0dba",
+      "id": "76f193d4638ddf00323c",
       "film": "Godzilla Minus Zero",
-      "category": "Domestic gross reached $58.7m",
+      "category": "Domestic gross reached $58.8m",
       "date": "2026-12-06",
       "points": 1,
       "source": "https://www.boxofficemojo.com/weekend/2026W49/",
@@ -5514,6 +6130,17 @@
       "group": "Domestic box office"
     },
     {
+      "id": "4ec32949a518512bf5a9",
+      "film": "Ramayana",
+      "category": "Domestic gross reached $32.0m",
+      "date": "2026-12-06",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "ba2e88362da0c5bc3cfd",
       "film": "Wild Horse Nine",
       "category": "Domestic gross reached $5.9m",
@@ -5674,6 +6301,17 @@
       "date": "2026-11-29",
       "points": 1,
       "source": "https://www.boxofficemojo.com/weekend/2026W48/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "570b7a96ec4957f82f20",
+      "film": "How to Rob a Bank",
+      "category": "Domestic gross reached $10.0m",
+      "date": "2026-12-06",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
       "group": "Domestic box office"
@@ -5855,11 +6493,11 @@
       "group": "Domestic box office"
     },
     {
-      "id": "1aab24489fa5922f4243",
+      "id": "dec14fcf1359c938cd12",
       "film": "The Hunger Games: Sunrise on the Reaping",
-      "category": "Domestic gross reached $267.8m",
+      "category": "Domestic gross reached $268.2m",
       "date": "2026-12-06",
-      "points": 36,
+      "points": 37,
       "source": "https://www.boxofficemojo.com/weekend/2026W49/",
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
@@ -5899,9 +6537,9 @@
       "group": "Domestic box office"
     },
     {
-      "id": "78b500612d50a76fbafd",
+      "id": "76a86fed1ff62db8fcf6",
       "film": "Hexed",
-      "category": "Domestic gross reached $41.9m",
+      "category": "Domestic gross reached $41.7m",
       "date": "2026-12-06",
       "points": 9,
       "source": "https://www.boxofficemojo.com/weekend/2026W49/",
@@ -5954,9 +6592,9 @@
       "group": "Domestic box office"
     },
     {
-      "id": "0c638c8c3405391daa4d",
+      "id": "1a678881796da8599a07",
       "film": "Violent Night 2",
-      "category": "Domestic gross reached $7.5m",
+      "category": "Domestic gross reached $7.6m",
       "date": "2026-12-06",
       "points": 7,
       "source": "https://www.boxofficemojo.com/weekend/2026W49/",
@@ -6034,7 +6672,7 @@
     {
       "name": "Producers Guild documentary nominations",
       "date": "2026-12-08",
-      "status": "scheduled",
+      "status": "awaiting source or complete results",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
@@ -6163,53 +6801,57 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-07T14:16:27+00:00",
-      "lastSuccess": "2026-12-07T14:16:27+00:00",
+      "lastAttempt": "2026-12-08T03:39:25+00:00",
+      "lastSuccess": "2026-12-08T03:39:25+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-07T14:16:27+00:00",
-      "lastSuccess": "2026-12-07T14:16:27+00:00",
+      "lastAttempt": "2026-12-08T03:39:25+00:00",
+      "lastSuccess": "2026-12-08T03:39:25+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
-      "status": "ok",
-      "lastAttempt": "2026-12-07T14:16:27+00:00",
+      "status": "attention",
+      "lastAttempt": "2026-12-08T03:39:25+00:00",
       "lastSuccess": "2026-12-07T14:16:27+00:00",
-      "problems": []
+      "problems": [
+        "pga-documentary: PGA documentary announcement not found unambiguously"
+      ]
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-07T14:16:27+00:00",
-      "lastSuccess": "2026-12-07T14:16:27+00:00",
+      "lastAttempt": "2026-12-08T03:39:25+00:00",
+      "lastSuccess": "2026-12-08T03:39:25+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2026-12-07T14:16:27+00:00",
-      "lastSuccess": "2026-12-07T14:16:27+00:00",
+      "lastAttempt": "2026-12-08T03:39:25+00:00",
+      "lastSuccess": "2026-12-08T03:39:25+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "attention",
-      "lastAttempt": "2026-12-07T14:16:27+00:00",
+      "lastAttempt": "2026-12-08T03:39:25+00:00",
       "lastSuccess": "2026-12-06T22:08:20+00:00",
       "problems": [
         "No scoring-day observations have been captured yet."
       ]
     }
   ],
-  "awardsErrors": [],
+  "awardsErrors": [
+    "pga-documentary: PGA documentary announcement not found unambiguously"
+  ],
   "note": "Events are sourced calculations or historical estimates. A matching total does not prove Vulture awarded a particular event."
 }
