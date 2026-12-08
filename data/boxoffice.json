@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T20:24:59+00:00",
+  "checkedAt": "2026-12-08T21:43:54+00:00",
   "latestWeekend": "2026-12-06",
   "source": "Box Office Mojo domestic weekend charts",
   "films": {
@@ -807,6 +807,44 @@
         }
       ]
     },
+    "The Only Living Pickpocket in New York": {
+      "score": 5,
+      "gross": 5221826,
+      "releaseDate": "2026-10-16",
+      "asOf": "2026-12-06",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl4489473/",
+      "events": [
+        {
+          "date": "2026-11-01",
+          "label": "Domestic gross reached $2.1m",
+          "points": 2,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W44/"
+        },
+        {
+          "date": "2026-11-08",
+          "label": "Domestic gross reached $3.9m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W45/"
+        },
+        {
+          "date": "2026-11-15",
+          "label": "Domestic gross reached $4.7m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W46/"
+        },
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $5.1m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        }
+      ]
+    },
     "Fatherland": {
       "score": 0,
       "gross": 802207,
@@ -1213,6 +1251,53 @@
         }
       ]
     },
+    "I Play Rocky": {
+      "score": 38,
+      "gross": 28240869,
+      "releaseDate": "2026-11-06",
+      "asOf": "2026-12-06",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl2056355841/",
+      "events": [
+        {
+          "date": "2026-11-22",
+          "label": "Domestic gross reached $10.4m",
+          "points": 10,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        },
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $22.8m",
+          "points": 12,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        },
+        {
+          "date": "2026-12-06",
+          "label": "Domestic gross reached $28.2m",
+          "points": 6,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W49/"
+        },
+        {
+          "date": "2026-12-06",
+          "label": "Passed $25m domestic",
+          "points": 10,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W49/"
+        }
+      ]
+    },
+    "Soul Patrol": {
+      "score": 0,
+      "gross": 53524,
+      "releaseDate": "2026-11-06",
+      "asOf": "2026-12-06",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl3528556801/",
+      "events": []
+    },
     "How to Rob a Bank": {
       "score": 10,
       "gross": 10039280,
@@ -1298,6 +1383,39 @@
           "url": "https://www.boxofficemojo.com/weekend/2026W46/"
         }
       ]
+    },
+    "Paper Tiger": {
+      "score": 5,
+      "gross": 5289258,
+      "releaseDate": "2026-11-13",
+      "asOf": "2026-12-06",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl4005134337/",
+      "events": [
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $3.9m",
+          "points": 3,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        },
+        {
+          "date": "2026-12-06",
+          "label": "Domestic gross reached $5.3m",
+          "points": 2,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W49/"
+        }
+      ]
+    },
+    "Bitter Christmas": {
+      "score": 0,
+      "gross": 456194,
+      "releaseDate": "2026-11-13",
+      "asOf": "2026-12-06",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl4099178753/",
+      "events": []
     },
     "The Hunger Games: Sunrise on the Reaping": {
       "score": 458,
@@ -1407,6 +1525,30 @@
         }
       ]
     },
+    "Elsinore": {
+      "score": 2,
+      "gross": 2066280,
+      "releaseDate": "2026-11-20",
+      "asOf": "2026-12-06",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl2789441793/",
+      "events": [
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $1.0m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        },
+        {
+          "date": "2026-12-06",
+          "label": "Domestic gross reached $2.1m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W49/"
+        }
+      ]
+    },
     "Minotaur": {
       "score": 0,
       "gross": 395183,
@@ -1415,6 +1557,53 @@
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl961511681/",
       "events": []
+    },
+    "Josephine": {
+      "score": 0,
+      "gross": 546387,
+      "releaseDate": "2026-11-20",
+      "asOf": "2026-12-06",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl3997466881/",
+      "events": []
+    },
+    "Focker-in-Law": {
+      "score": 79,
+      "gross": 54181065,
+      "releaseDate": "2026-11-25",
+      "asOf": "2026-12-06",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl2026930177/",
+      "events": [
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $38.7m",
+          "points": 38,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        },
+        {
+          "date": "2026-11-29",
+          "label": "Passed $25m domestic",
+          "points": 10,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        },
+        {
+          "date": "2026-12-06",
+          "label": "Domestic gross reached $54.2m",
+          "points": 16,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W49/"
+        },
+        {
+          "date": "2026-12-06",
+          "label": "Passed $50m domestic",
+          "points": 15,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W49/"
+        }
+      ]
     },
     "Hexed": {
       "score": 51,
@@ -1573,7 +1762,16 @@
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl1349157121/",
       "events": []
+    },
+    "A Fox Under a Pink Moon": {
+      "score": 0,
+      "gross": 3300,
+      "releaseDate": "2026-12-02",
+      "asOf": "2026-12-06",
+      "weeksAtNumberOne": 0,
+      "url": "https://www.boxofficemojo.com/release/rl1214152961/",
+      "events": []
     }
   },
-  "awaitingReleaseDate": 12
+  "awaitingReleaseDate": 0
 }

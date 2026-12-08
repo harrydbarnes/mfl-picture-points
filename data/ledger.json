@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T20:24:59+00:00",
+  "generatedAt": "2026-12-08T21:43:55+00:00",
   "leaderboardDate": "December 7, 2026",
   "events": [
     {
@@ -5910,6 +5910,50 @@
       "group": "Domestic box office"
     },
     {
+      "id": "a0ae282090e8857c1f85",
+      "film": "The Only Living Pickpocket in New York",
+      "category": "Domestic gross reached $2.1m",
+      "date": "2026-11-01",
+      "points": 2,
+      "source": "https://www.boxofficemojo.com/weekend/2026W44/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "5cdb554f85d2840db5de",
+      "film": "The Only Living Pickpocket in New York",
+      "category": "Domestic gross reached $3.9m",
+      "date": "2026-11-08",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W45/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "95f44d920c813de128b2",
+      "film": "The Only Living Pickpocket in New York",
+      "category": "Domestic gross reached $4.7m",
+      "date": "2026-11-15",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W46/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "8335d4ff7e9e3d3dc3d4",
+      "film": "The Only Living Pickpocket in New York",
+      "category": "Domestic gross reached $5.1m",
+      "date": "2026-11-29",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W48/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "9b27b33105b1bbc5c6a9",
       "film": "Everest: The Other Side",
       "category": "Domestic gross reached $1.1m",
@@ -6350,6 +6394,50 @@
       "group": "Domestic box office"
     },
     {
+      "id": "919949e4093c0cdd6a6f",
+      "film": "I Play Rocky",
+      "category": "Domestic gross reached $10.4m",
+      "date": "2026-11-22",
+      "points": 10,
+      "source": "https://www.boxofficemojo.com/weekend/2026W47/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "514337e408cfcbcb57ed",
+      "film": "I Play Rocky",
+      "category": "Domestic gross reached $22.8m",
+      "date": "2026-11-29",
+      "points": 12,
+      "source": "https://www.boxofficemojo.com/weekend/2026W48/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "50ee25187a3a7136019a",
+      "film": "I Play Rocky",
+      "category": "Domestic gross reached $28.2m",
+      "date": "2026-12-06",
+      "points": 6,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "1b69cbd7756054b1514c",
+      "film": "I Play Rocky",
+      "category": "Passed $25m domestic",
+      "date": "2026-12-06",
+      "points": 10,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "34f7c88a2b9f42e4000c",
       "film": "How to Rob a Bank",
       "category": "Domestic gross reached $5.2m",
@@ -6433,6 +6521,28 @@
       "date": "2026-11-15",
       "points": 1,
       "source": "https://www.boxofficemojo.com/weekend/2026W46/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "9204cc569a43b00d4244",
+      "film": "Paper Tiger",
+      "category": "Domestic gross reached $3.9m",
+      "date": "2026-11-29",
+      "points": 3,
+      "source": "https://www.boxofficemojo.com/weekend/2026W48/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "b11a7d6976d6d9f10a7a",
+      "film": "Paper Tiger",
+      "category": "Domestic gross reached $5.3m",
+      "date": "2026-12-06",
+      "points": 2,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
       "group": "Domestic box office"
@@ -6586,6 +6696,72 @@
       "category": "No. 1 domestic weekend",
       "date": "2026-12-06",
       "points": 20,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "3378f49750b83cd76c5e",
+      "film": "Elsinore",
+      "category": "Domestic gross reached $1.0m",
+      "date": "2026-11-29",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W48/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "679c8ecd0d64a12c812d",
+      "film": "Elsinore",
+      "category": "Domestic gross reached $2.1m",
+      "date": "2026-12-06",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "ca8cea640bb9ef05b998",
+      "film": "Focker-in-Law",
+      "category": "Domestic gross reached $38.7m",
+      "date": "2026-11-29",
+      "points": 38,
+      "source": "https://www.boxofficemojo.com/weekend/2026W48/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "4c19c8cb90b9ddb84419",
+      "film": "Focker-in-Law",
+      "category": "Passed $25m domestic",
+      "date": "2026-11-29",
+      "points": 10,
+      "source": "https://www.boxofficemojo.com/weekend/2026W48/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "53ee52a2fa5de0623451",
+      "film": "Focker-in-Law",
+      "category": "Domestic gross reached $54.2m",
+      "date": "2026-12-06",
+      "points": 16,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "900253bb9ad73f77b40c",
+      "film": "Focker-in-Law",
+      "category": "Passed $50m domestic",
+      "date": "2026-12-06",
+      "points": 15,
       "source": "https://www.boxofficemojo.com/weekend/2026W49/",
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
@@ -6878,47 +7054,47 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-08T20:24:47+00:00",
-      "lastSuccess": "2026-12-08T20:24:47+00:00",
+      "lastAttempt": "2026-12-08T21:43:48+00:00",
+      "lastSuccess": "2026-12-08T21:43:48+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-08T20:24:47+00:00",
-      "lastSuccess": "2026-12-08T20:24:47+00:00",
+      "lastAttempt": "2026-12-08T21:43:48+00:00",
+      "lastSuccess": "2026-12-08T21:43:48+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
       "status": "ok",
-      "lastAttempt": "2026-12-08T20:24:47+00:00",
-      "lastSuccess": "2026-12-08T20:24:47+00:00",
+      "lastAttempt": "2026-12-08T21:43:48+00:00",
+      "lastSuccess": "2026-12-08T21:43:48+00:00",
       "problems": []
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-08T20:24:47+00:00",
-      "lastSuccess": "2026-12-08T20:24:47+00:00",
+      "lastAttempt": "2026-12-08T21:43:48+00:00",
+      "lastSuccess": "2026-12-08T21:43:48+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2026-12-08T20:24:47+00:00",
-      "lastSuccess": "2026-12-08T20:24:47+00:00",
+      "lastAttempt": "2026-12-08T21:43:48+00:00",
+      "lastSuccess": "2026-12-08T21:43:48+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "attention",
-      "lastAttempt": "2026-12-08T20:24:47+00:00",
+      "lastAttempt": "2026-12-08T21:43:48+00:00",
       "lastSuccess": "2026-12-06T22:08:20+00:00",
       "problems": [
         "No scoring-day observations have been captured yet."
