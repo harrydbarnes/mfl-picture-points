@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T01:19:49+00:00",
+  "generatedAt": "2026-12-09T13:42:33+00:00",
   "leaderboardDate": "December 7, 2026",
   "events": [
     {
@@ -7054,48 +7054,48 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-09T01:19:41+00:00",
-      "lastSuccess": "2026-12-09T01:19:41+00:00",
+      "lastAttempt": "2026-12-09T13:42:27+00:00",
+      "lastSuccess": "2026-12-09T13:42:27+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-09T01:19:41+00:00",
-      "lastSuccess": "2026-12-09T01:19:41+00:00",
+      "lastAttempt": "2026-12-09T13:42:27+00:00",
+      "lastSuccess": "2026-12-09T13:42:27+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
       "status": "ok",
-      "lastAttempt": "2026-12-09T01:19:41+00:00",
-      "lastSuccess": "2026-12-09T01:19:41+00:00",
+      "lastAttempt": "2026-12-09T13:42:27+00:00",
+      "lastSuccess": "2026-12-09T13:42:27+00:00",
       "problems": []
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-09T01:19:41+00:00",
-      "lastSuccess": "2026-12-09T01:19:41+00:00",
+      "lastAttempt": "2026-12-09T13:42:27+00:00",
+      "lastSuccess": "2026-12-09T13:42:27+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2026-12-09T01:19:41+00:00",
-      "lastSuccess": "2026-12-09T01:19:41+00:00",
+      "lastAttempt": "2026-12-09T13:42:27+00:00",
+      "lastSuccess": "2026-12-09T13:42:27+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "ok",
-      "lastAttempt": "2026-12-09T01:19:41+00:00",
-      "lastSuccess": "2026-12-09T01:19:41+00:00",
+      "lastAttempt": "2026-12-09T13:42:27+00:00",
+      "lastSuccess": "2026-12-09T13:42:27+00:00",
       "problems": []
     }
   ],
