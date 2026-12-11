@@ -85,6 +85,30 @@
           "points": 10,
           "kind": "win",
           "url": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards"
+        },
+        {
+          "film": "Once Upon a Time in Harlem",
+          "category": "Best Editing",
+          "date": "2026-12-06",
+          "points": 10,
+          "kind": "win",
+          "url": "https://www.vulture.com/article/golden-globes-digger.html"
+        },
+        {
+          "film": "Backrooms",
+          "category": "Best Production Design",
+          "date": "2026-12-06",
+          "points": 10,
+          "kind": "win",
+          "url": "https://www.vulture.com/article/golden-globes-digger.html"
+        },
+        {
+          "film": "I Love Boosters",
+          "category": "Best Costume Design",
+          "date": "2026-12-06",
+          "points": 10,
+          "kind": "win",
+          "url": "https://www.vulture.com/article/golden-globes-digger.html"
         }
       ]
     },
