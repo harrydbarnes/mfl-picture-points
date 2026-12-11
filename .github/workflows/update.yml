@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17,47 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -62,7 +62,8 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           test -f data/rating_inputs.json || printf '{}\n' > data/rating_inputs.json
-          git add data/scores.json data/teams.json.gz data/critics.json data/boxoffice.json data/release_cache.json data/future_awards.json data/source_health.json data/ledger.json data/rating_snapshots.json data/rating_inputs.json data/mystic-ball-inputs.json data/mystic-ball-predictions.json
+          python scripts/dashboard.py
+          git add data/history.json data/scores.json data/teams.json.gz data/critics.json data/boxoffice.json data/release_cache.json data/future_awards.json data/source_health.json data/ledger.json data/rating_snapshots.json data/rating_inputs.json data/mystic-ball-inputs.json data/mystic-ball-predictions.json
           git diff --cached --quiet || (git commit -m 'Update leaderboard scores' && git push)
       - uses: actions/upload-pages-artifact@v3
         with:

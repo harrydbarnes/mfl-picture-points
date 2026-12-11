@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Refresh independently, retain snapshots on errors, publish source health."""
-import datetime as dt, json, os, subprocess, sys
+import time, datetime as dt, json, os, subprocess, sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from ratings import DATES
@@ -20,7 +20,14 @@ def run():
  for ident,label,script in SOURCES:
   problems=[]
   try:
-   proc=subprocess.run([sys.executable,str(ROOT/'scripts'/script)],cwd=ROOT,text=True,capture_output=True,timeout=600 if ident=='ratings-provider' else 180)
+   for attempt in range(3):
+    try:
+     proc=subprocess.run([sys.executable,str(ROOT/'scripts'/script)],cwd=ROOT,text=True,capture_output=True,timeout=600 if ident=='ratings-provider' else 180)
+    except subprocess.TimeoutExpired:
+     if attempt==2 or ident=='ratings-provider':raise
+    else:
+     if not proc.returncode or ident=='ratings-provider':break
+    if attempt<2:time.sleep(2**attempt)
    if proc.stdout:print(proc.stdout,end='')
    if proc.stderr:print(proc.stderr,end='',file=sys.stderr)
    if proc.returncode:problems.append((proc.stderr or proc.stdout or 'Refresh failed').strip().splitlines()[-1][:350])

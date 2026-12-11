@@ -3,11 +3,16 @@
 function leagueShareData(){
  const name=($('#leagueInput').value||state.team?.leagueName||'').trim();
  const peers=leaguePeers(name);
- return {name,asOf:date(state.data?.leaderboardUpdated),url:new URL('./',location.href).href,
+ const link=new URL('./',location.href);link.searchParams.set('league',name);
+ if(state.leagueMode==='mystic'&&state.mystic){
+ const rows=MysticBall.rankMiniLeague(peers,state.data.scores,state.mystic,teamFilms);
+ return {name,projected:true,url:link.href,asOf:date(state.mystic.lastUpdated),teams:rows.map(x=>({rank:x.projectedRank,name:x.peer.displayName,score:x.projectedFinal,mine:sameTeam(x.peer,state.team)}))}
+ }
+ return {name,asOf:date(state.data?.leaderboardUpdated),url:link.href,
   teams:peers.map(r=>({rank:peers.findIndex(p=>p.score===r.score)+1,name:r.displayName||'Unnamed team',score:r.score,mine:sameTeam(r,state.team)}))};
 }
 function leagueShareText(data){
- return [`${data.name} | Picture Points`,`MFL leaderboard as of ${data.asOf}`,'',...data.teams.map(t=>`#${t.rank} ${t.name}${t.mine?' (you)':''}: ${Number(t.score).toLocaleString('en-GB')} pts`),'',data.url].join('\n');
+ return [`${data.name} | Picture Points`,`MFL ${data.projected?'projected ':''}leaderboard as of ${data.asOf}`,'',...data.teams.map(t=>`#${t.rank} ${t.name}${t.mine?' (you)':''}: ${Number(t.score).toLocaleString('en-GB')} pts`),'',data.url].join('\n');
 }
 function shareStatus(message,blob){
  const box=$('#shareStatus');box.hidden=false;box.replaceChildren(document.createTextNode(message));
@@ -24,14 +29,14 @@ function leagueImage(data){
    c.fillStyle='#284e3c';c.font='bold 29px sans-serif';c.fillText('✳  PICTURE POINTS',60,65);
    c.fillStyle='#728072';c.font='bold 24px sans-serif';c.fillText('YOUR MINI-LEAGUE',60,130);
    c.fillStyle='#1b2520';c.font='bold 59px Georgia, serif';c.fillText(data.name,60,204,960);
-   c.fillStyle='#667169';c.font='28px sans-serif';c.fillText(`MFL leaderboard as of ${data.asOf}`,60,254);
+   c.fillStyle='#667169';c.font='28px sans-serif';c.fillText(`MFL ${data.projected?'projected ':''}leaderboard as of ${data.asOf}`,60,254);
    teams.forEach((t,i)=>{const y=310+i*rowHeight;if(t.mine){c.fillStyle='#eaf2e2';c.fillRect(50,y-40,980,rowHeight)}
     c.fillStyle='#1b2520';c.font='30px sans-serif';c.textAlign='left';c.fillText(`#${t.rank}`,70,y+8,100);
     c.fillText(t.name+(t.mine?' · You':''),185,y+8,560);c.font='bold 30px sans-serif';c.textAlign='right';c.fillText(`${Number(t.score).toLocaleString('en-GB')} pts`,1008,y+8);c.textAlign='left';
     c.strokeStyle='#dbe0d7';c.beginPath();c.moveTo(60,y+35);c.lineTo(1020,y+35);c.stroke();});
    const foot=330+teams.length*rowHeight;c.fillStyle='#667169';c.font='24px sans-serif';
    if(data.teams.length>teams.length)c.fillText(`Showing the top ${teams.length} of ${data.teams.length} teams`,60,foot);
-   c.fillText(data.url,60,foot+45,960);
+   c.fillText(decodeURI(data.url),60,foot+45,960);
    canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image could not be created')),'image/png');
   }catch(e){reject(e)}
  });
@@ -54,7 +59,7 @@ $('#shareImage').onclick=async()=>{
  // Start the clipboard request before Web Share consumes the user gesture.
  let copying=Promise.resolve(false);
  try{if(navigator.clipboard?.write&&typeof ClipboardItem!=='undefined')copying=navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(()=>true,()=>false)}catch{}
- try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:`${data.name} | Picture Points`,text:`MFL leaderboard as of ${data.asOf}`,url:data.url,files:[file]});shared=true}}catch(e){if(e.name==='AbortError')cancelled=true}
+ try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:`${data.name} | Picture Points`,text:`MFL ${data.projected?'projected ':''}leaderboard as of ${data.asOf}`,url:data.url,files:[file]});shared=true}}catch(e){if(e.name==='AbortError')cancelled=true}
  const copied=await copying;
  let message=shared?(copied?'Image shared and copied to clipboard.':'Share opened.'):copied?'Image copied to clipboard.':cancelled?'Share cancelled.':'Your browser could not open image sharing or copy the image.';
  if(data.teams.length>100)message+=' The image shows the top 100 teams.';

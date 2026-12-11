@@ -635,6 +635,16 @@ def build_predictions(
         if banked_box['status'] == 'unverified':
             unverified_count += 1
 
+        # Estimate a declining tail only from consecutive completed weeks.
+        gains = [e for e in (bom_entry or {}).get('events', []) if e.get('kind') == 'gross']
+        if len(gains) >= 2 and gains[-2]['points'] > 0 and 0 < gains[-1]['points'] < gains[-2]['points']:
+            latest, previous = (parse_date(e.get('date')) for e in (gains[-1], gains[-2]))
+            if latest and previous and (latest-previous).days == 7 and 0 <= (today-latest).days <= 8:
+                ratio = min(.8, gains[-1]['points']/gains[-2]['points'])
+                gross = bom_entry['gross']/1e6
+                tail = gains[-1]['points'] * ratio / (1-ratio)
+                target = max(gross, float(cfg.get('projectedDomesticMillions') or 0))
+                cfg = dict(cfg, projectedDomesticMillions=(target+gross+tail)/2)
         rem_box, proj_final_gross_m = compute_remaining_box_office(cfg, banked_box, release_date, today, season_end)
         awards_proj = compute_awards_projection(film, cfg, observed_awards, future_events_by_id, today, leaderboard_date)
         reception_proj = compute_reception_projection(film, cfg, rating_events, today, leaderboard_date)

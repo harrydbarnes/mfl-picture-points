@@ -99,6 +99,7 @@ def update(saved, films, today, errors):
             results=extract(response.read(),films)
         saved['lafca-win']={'id':'lafca-win','title':'Los Angeles Film Critics winners',
             'date':DATE,'source':URL,'results':results}
+        supplement(saved['lafca-win'], films)
     except Exception as exc:
         # LAFCA's own HTTPS certificate currently fails verification. Do not
         # bypass TLS; fall back to clearly identified secondary coverage.
@@ -110,5 +111,14 @@ def update(saved, films, today, errors):
                 results=extract_secondary(response.read(),films)
             saved['lafca-win']={'id':'lafca-win','title':'Los Angeles Film Critics results so far',
                 'date':DATE,'source':FALLBACK,'results':results}
+            supplement(saved['lafca-win'], films)
         except Exception as fallback_exc:
             errors.append('lafca: official source unavailable; secondary results incomplete: '+str(fallback_exc))
+
+
+# Vulture's scoring recap explicitly credits these three craft prizes.
+def supplement(event, films):
+    source='https://www.vulture.com/article/golden-globes-digger.html'
+    for film,category in [('Once Upon a Time in Harlem','Best Editing'),('Backrooms','Best Production Design'),('I Love Boosters','Best Costume Design')]:
+        if film in films and not any(r['film']==film and r['category']==category for r in event['results']):
+            event['results'].append(dict(film=film,category=category,date=DATE,points=10,kind='win',url=source))

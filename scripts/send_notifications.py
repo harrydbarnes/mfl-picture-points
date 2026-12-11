@@ -28,7 +28,7 @@ def message(events,cadence):
     films=list(dict.fromkeys(e['film'] for e in events))
     heading='Your weekly Picture Points update' if cadence=='weekly' else (titles[0] if len(titles)==1 else 'New updates for your films')
     description=', '.join(films[:3]) + (f' and {len(films)-3} more' if len(films)>3 else '')
-    return {'title':heading[:100],'body':(description+' have new results. Tap to see the details.')[:200], 'url':SITE+'#feed','tag':'picture-points-update'}
+    return {'title':heading[:100],'body':(description+' · '+str(len(events))+' new scoring updates. Tap for your breakdown.')[:200], 'url':SITE+'#feed','tag':'picture-points-update'}
 
 class API:
     def __init__(self,url,token):

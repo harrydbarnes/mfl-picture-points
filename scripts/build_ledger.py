@@ -40,7 +40,7 @@ def build(scores,base,box,critics,future,ratings,health,today):
   coverage.append({'name':label,'date':date,'status':status,'rules':RULES})
  ratings_ids={e['id'] for e in ratings.get('events',[])}
  for name,date,ident in [('Metacritic scoring','2027-01-04','critical-rating'),('Letterboxd scoring','2027-03-01','audience-rating')]:
-  status='observations available; coverage may be incomplete' if ident in ratings_ids else ('scheduled; no data provider connected' if today<date else 'missing; no data provider connected')
+  status='observations available; coverage may be incomplete' if ident in ratings_ids else (('scheduled' if any(x.get('id')=='ratings-provider' and x.get('status')=='ok' for x in health.get('sources',[])) else 'scheduled; no data provider connected') if today<date else 'missing scoring-day observations')
   coverage.append({'name':name,'date':date,'status':status,'rules':RULES})
  return {'generatedAt':dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'),'leaderboardDate':scores.get('leaderboardUpdated'),'events':events,'coverage':coverage,'sourceHealth':health.get('sources',[]),'awardsErrors':errors,'note':'Events are sourced calculations or historical estimates. A matching total does not prove Vulture awarded a particular event.'}
 if __name__=='__main__':
