@@ -1,52 +1,52 @@
 {
-  "checkedAt": "2026-12-11T23:52:19+00:00",
+  "checkedAt": "2026-12-11T23:53:24+00:00",
   "sources": [
     {
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-11T23:52:19+00:00",
-      "lastSuccess": "2026-12-11T23:52:19+00:00",
+      "lastAttempt": "2026-12-11T23:53:24+00:00",
+      "lastSuccess": "2026-12-11T23:53:24+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-11T23:52:19+00:00",
-      "lastSuccess": "2026-12-11T23:52:19+00:00",
+      "lastAttempt": "2026-12-11T23:53:24+00:00",
+      "lastSuccess": "2026-12-11T23:53:24+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
       "status": "ok",
-      "lastAttempt": "2026-12-11T23:52:19+00:00",
-      "lastSuccess": "2026-12-11T23:52:19+00:00",
+      "lastAttempt": "2026-12-11T23:53:24+00:00",
+      "lastSuccess": "2026-12-11T23:53:24+00:00",
       "problems": []
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-11T23:52:19+00:00",
-      "lastSuccess": "2026-12-11T23:52:19+00:00",
+      "lastAttempt": "2026-12-11T23:53:24+00:00",
+      "lastSuccess": "2026-12-11T23:53:24+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2026-12-11T23:52:19+00:00",
-      "lastSuccess": "2026-12-11T23:52:19+00:00",
+      "lastAttempt": "2026-12-11T23:53:24+00:00",
+      "lastSuccess": "2026-12-11T23:53:24+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "ok",
-      "lastAttempt": "2026-12-11T23:52:19+00:00",
-      "lastSuccess": "2026-12-11T23:52:19+00:00",
+      "lastAttempt": "2026-12-11T23:53:24+00:00",
+      "lastSuccess": "2026-12-11T23:53:24+00:00",
       "problems": []
     }
   ]
