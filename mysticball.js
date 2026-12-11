@@ -166,8 +166,8 @@
     const index = indexPredictions(predictions);
     const officialSorted = [...peers].sort((a, b) => b.score - a.score || a.ranking - b.ranking);
     const officialRankByTeam = new Map();
-    officialSorted.forEach((peer) => {
-      const rank = officialSorted.findIndex((p) => p.score === peer.score) + 1;
+    let previousRank=0;officialSorted.forEach((peer,i) => {
+      if(!i||peer.score!==officialSorted[i-1].score)previousRank=i+1;const rank=previousRank;
       officialRankByTeam.set(peer, rank);
     });
 
@@ -196,8 +196,8 @@
 
     enriched.sort((a, b) => b.projectedFinal - a.projectedFinal || b.currentOfficial - a.currentOfficial || a.peer.ranking - b.peer.ranking);
 
-    return enriched.map((entry) => {
-      const projectedRank = enriched.findIndex((x) => x.projectedFinal === entry.projectedFinal) + 1;
+    let position=0;return enriched.map((entry,i) => {
+      if(!i||entry.projectedFinal!==enriched[i-1].projectedFinal)position=i+1;const projectedRank=position;
       const rankDelta = entry.officialRank - projectedRank; // positive = moved up
       return {
         ...entry,

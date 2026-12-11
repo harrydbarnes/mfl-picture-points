@@ -1,7 +1,7 @@
 name: Monitor data coverage
 on:
   schedule:
-    - cron: '22 10 * * *'
+    - cron: '14 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,3 +14,21 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/monitor.py
+  recover:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Request a refresh after an hour without a successful leaderboard check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          stamp=$(gh api "repos/$GITHUB_REPOSITORY/contents/data/scores.json" --jq .content | base64 --decode | jq -r .checkedAt)
+          age=$(( $(date +%s) - $(date -d "$stamp" +%s) ))
+          if (( age > 3600 )); then
+            active=$(gh run list -R "$GITHUB_REPOSITORY" --workflow update.yml --limit 5 --json status --jq '[.[] | select(.status != "completed")] | length')
+            if (( active == 0 )); then
+              gh workflow run update.yml -R "$GITHUB_REPOSITORY" --ref main
+            fi
+          fi
