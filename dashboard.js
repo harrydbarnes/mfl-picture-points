@@ -96,7 +96,7 @@ async function refreshData(force=false){
  if(refreshing)return;refreshing=true;
  try{
  const version=await getData('version.json',Date.now()).catch(()=>({generated:Date.now()}));
- if(!force&&state.version===version.generated)return;
+ if(!force&&state.version===version.generated&&state.data?.checkedAt===version.checked){pulse();return}
  const data=await getData('scores.json',version.checked||version.generated);
  if(!data.scores)throw Error();
  state.cached=false;installScores(data);cache(':scores',data);directory=null;state.rows=[];state.compared=null;
@@ -115,9 +115,9 @@ async function refreshData(force=false){
  if(token!==state.data.checkedAt)return;
  if(Object.entries(data.scores).some(([f,n])=>m.films?.[f]?.currentOfficialPoints!==n))throw Error();
  state.mystic=m;state.mysticIndex=MysticBall.indexPredictions(m);$('#mysticUpdated').textContent=date(m.lastUpdated);renderMysticLineup();renderLeague();renderStats()
- }catch{$('#mysticUpdated').textContent='Forecast awaiting refresh'}};
+ }catch{if(token!==state.data.checkedAt)return;state.version=null;$('#mysticUpdated').textContent='Forecast awaiting refresh'}};
  if(window.requestIdleCallback)requestIdleCallback(forecast,{timeout:1500});else setTimeout(forecast,50)
- }catch(e){$('#searchStatus').textContent='Refresh failed. Try again shortly.';$('#pulse').prepend(el('p','late','Unable to refresh. Showing the last available data.'))}finally{refreshing=false}
+ }catch(e){state.version=null;if(state.data)pulse();$('#searchStatus').textContent='Refresh failed. Try again shortly.';$('#pulse').prepend(el('p','late','Unable to refresh. Showing the last available data.'))}finally{refreshing=false}
 }
 function boot(){
  const alerts=$('#notificationSettings');$('.maincol').append(alerts);
