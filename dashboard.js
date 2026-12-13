@@ -9,10 +9,16 @@ function pulse(){
  const root=$('#pulse');root.replaceChildren();
  const saved=state.films.length>0;
  document.body.classList.toggle('returning',saved);
- const when=state.ledger?.generatedAt||state.data.checkedAt;
  const stale=Date.now()-Date.parse(state.data.checkedAt)>3600000;
- const status=el('div','fresh'+(stale?' late':''), 'Vulture · '+(state.data.leaderboardUpdated||'date unknown')+'   /   '+(stale?'Check overdue · ':'Checked ')+timestamp(state.data.checkedAt));
- const retry=el('button','text-button','Refresh ↻');retry.onclick=()=>refreshData(true);status.append(retry);root.append(status);
+ const status=el('div','fresh'+(stale?' late':''), 'Vulture · '+(state.data.leaderboardUpdated||'date unknown')+'   /   '+(stale?'Refresh delayed · Last checked ':'Last checked ')+timestamp(state.data.checkedAt));
+ const retry=el('button','text-button',manualRefreshPending?'Checking…':'Check for updates');
+ retry.disabled=manualRefreshPending;
+ retry.onclick=checkForUpdates;
+ status.append(retry);
+ root.append(status);
+ const feedback=el('p','help',refreshFeedback|| (stale?'Showing the latest published scores while the automatic refresh is delayed.':''));
+ feedback.setAttribute('role','status');
+ root.append(feedback);
  if(state.partial)root.append(el('p','late','Some detail sources could not load. Official standings remain available.'));
  if(!saved)return;
  const nav=el('nav','quick');
@@ -68,8 +74,24 @@ function eventImpact(card,films,yours,top){
  if(impact.length)top.append(el('span','impact','League impact · '+impact.slice(0,10).map(([n,p])=>n+' '+fmtSigned(p)).join(' · ')))}
 }
 let directory=null,refreshing=false,serial=0;
+let manualRefreshPending=false,refreshFeedback='';
+async function checkForUpdates(){
+ if(refreshing){
+  refreshFeedback='A check is already in progress.';
+  pulse();
+  return;
+ }
+ const previous=state.data.checkedAt;
+ manualRefreshPending=true;
+ refreshFeedback='Checking for a newer published update…';
+ pulse();
+ const success=await refreshData(true);
+ manualRefreshPending=false;
+ refreshFeedback=!success?'Could not check for updates. Try again shortly.':state.data.checkedAt===previous?'No newer update has been published yet.':'Latest published data loaded.';
+ pulse();
+}
 async function getData(name,version){
- const res=await fetch('data/'+name+'?v='+encodeURIComponent(version),{cache:'no-cache'});
+ const res=await fetch('data/'+name+'?v='+encodeURIComponent(version),{cache:'no-cache',signal:AbortSignal.timeout(15000)});
  if(!res.ok)throw Error(name);
  return name.endsWith('.gz')?new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json():res.json()
 }
@@ -117,6 +139,8 @@ async function refreshData(force=false){
  state.mystic=m;state.mysticIndex=MysticBall.indexPredictions(m);$('#mysticUpdated').textContent=date(m.lastUpdated);renderMysticLineup();renderLeague();renderStats()
  }catch{if(token!==state.data.checkedAt)return;state.version=null;$('#mysticUpdated').textContent='Forecast awaiting refresh'}};
  if(window.requestIdleCallback)requestIdleCallback(forecast,{timeout:1500});else setTimeout(forecast,50)
+ if(!manualRefreshPending&&refreshFeedback){refreshFeedback='';pulse()}
+ return true;
  }catch(e){state.version=null;if(state.data)pulse();$('#searchStatus').textContent='Refresh failed. Try again shortly.';$('#pulse').prepend(el('p','late','Unable to refresh. Showing the last available data.'))}finally{refreshing=false}
 }
 function boot(){
