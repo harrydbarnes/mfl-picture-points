@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T09:07:21+00:00",
+  "checkedAt": "2026-12-15T06:31:55+00:00",
   "latestWeekend": "2026-12-13",
   "source": "Box Office Mojo domestic weekend charts",
   "films": {
@@ -130,9 +130,9 @@
     },
     "Atonement": {
       "score": 0,
-      "gross": 48373,
+      "gross": 49088,
       "releaseDate": "2026-10-02",
-      "asOf": "2026-11-22",
+      "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl4232675585/",
       "events": []
@@ -537,7 +537,7 @@
     },
     "La Bola Negra": {
       "score": 4,
-      "gross": 4508474,
+      "gross": 4508323,
       "releaseDate": "2026-10-16",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -575,18 +575,18 @@
     },
     "Once Upon a Time in Harlem": {
       "score": 0,
-      "gross": 803018,
+      "gross": 831095,
       "releaseDate": "2026-10-16",
-      "asOf": "2026-12-06",
+      "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl1152548865/",
       "events": []
     },
     "Clayface": {
       "score": 112,
-      "gross": 67606141,
+      "gross": 67715761,
       "releaseDate": "2026-10-23",
-      "asOf": "2026-12-06",
+      "asOf": "2026-12-13",
       "weeksAtNumberOne": 1,
       "url": "https://www.boxofficemojo.com/release/rl3542188033/",
       "events": [
@@ -656,10 +656,10 @@
       ]
     },
     "Wildwood": {
-      "score": 80,
-      "gross": 55881965,
+      "score": 81,
+      "gross": 56360272,
       "releaseDate": "2026-10-23",
-      "asOf": "2026-12-06",
+      "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl3065282561/",
       "events": [
@@ -718,6 +718,13 @@
           "points": 3,
           "kind": "gross",
           "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        },
+        {
+          "date": "2026-12-13",
+          "label": "Domestic gross reached $56.4m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
         }
       ]
     },
@@ -816,9 +823,9 @@
     },
     "The Only Living Pickpocket in New York": {
       "score": 5,
-      "gross": 5221826,
+      "gross": 5335654,
       "releaseDate": "2026-10-16",
-      "asOf": "2026-12-06",
+      "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl4489473/",
       "events": [
@@ -854,7 +861,7 @@
     },
     "Fatherland": {
       "score": 0,
-      "gross": 853454,
+      "gross": 851624,
       "releaseDate": "2026-10-23",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -913,25 +920,25 @@
     },
     "Queen at Sea": {
       "score": 0,
-      "gross": 39849,
+      "gross": 43222,
       "releaseDate": "2026-10-30",
-      "asOf": "2026-11-29",
+      "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl1145536769/",
       "events": []
     },
     "Closure": {
       "score": 0,
-      "gross": 7806,
+      "gross": 8441,
       "releaseDate": "2026-10-28",
-      "asOf": "2026-11-29",
+      "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl290423041/",
       "events": []
     },
     "Godzilla Minus Zero": {
       "score": 104,
-      "gross": 59758012,
+      "gross": 59765221,
       "releaseDate": "2026-11-06",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 1,
@@ -1004,7 +1011,7 @@
     },
     "The Cat in the Hat": {
       "score": 84,
-      "gross": 59501103,
+      "gross": 59486021,
       "releaseDate": "2026-11-06",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1070,7 +1077,7 @@
     },
     "Drummer Boy": {
       "score": 21,
-      "gross": 21061185,
+      "gross": 21062049,
       "releaseDate": "2026-11-06",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1115,9 +1122,9 @@
     },
     "Ramayana": {
       "score": 42,
-      "gross": 32032044,
+      "gross": 32342604,
       "releaseDate": "2026-11-06",
-      "asOf": "2026-12-06",
+      "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl2471264513/",
       "events": [
@@ -1167,7 +1174,7 @@
     },
     "Wild Horse Nine": {
       "score": 22,
-      "gross": 22797692,
+      "gross": 22825462,
       "releaseDate": "2026-11-06",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1295,7 +1302,7 @@
     },
     "I Play Rocky": {
       "score": 42,
-      "gross": 32162731,
+      "gross": 32125102,
       "releaseDate": "2026-11-06",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1331,7 +1338,7 @@
         },
         {
           "date": "2026-12-13",
-          "label": "Domestic gross reached $32.2m",
+          "label": "Domestic gross reached $32.1m",
           "points": 4,
           "kind": "gross",
           "url": "https://www.boxofficemojo.com/weekend/2026W50/"
@@ -1340,9 +1347,9 @@
     },
     "Soul Patrol": {
       "score": 0,
-      "gross": 53524,
+      "gross": 53800,
       "releaseDate": "2026-11-06",
-      "asOf": "2026-12-06",
+      "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl3528556801/",
       "events": []
@@ -1435,7 +1442,7 @@
     },
     "Paper Tiger": {
       "score": 5,
-      "gross": 5731882,
+      "gross": 5737964,
       "releaseDate": "2026-11-13",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1459,16 +1466,16 @@
     },
     "Bitter Christmas": {
       "score": 0,
-      "gross": 456194,
+      "gross": 508082,
       "releaseDate": "2026-11-13",
-      "asOf": "2026-12-06",
+      "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl4099178753/",
       "events": []
     },
     "The Hunger Games: Sunrise on the Reaping": {
-      "score": 479,
-      "gross": 289855492,
+      "score": 480,
+      "gross": 290045540,
       "releaseDate": "2026-11-20",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 3,
@@ -1574,8 +1581,8 @@
         },
         {
           "date": "2026-12-13",
-          "label": "Domestic gross reached $289.9m",
-          "points": 21,
+          "label": "Domestic gross reached $290.0m",
+          "points": 22,
           "kind": "gross",
           "url": "https://www.boxofficemojo.com/weekend/2026W50/"
         }
@@ -1583,7 +1590,7 @@
     },
     "Elsinore": {
       "score": 3,
-      "gross": 3173845,
+      "gross": 3223095,
       "releaseDate": "2026-11-20",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1614,7 +1621,7 @@
     },
     "Minotaur": {
       "score": 0,
-      "gross": 627936,
+      "gross": 620331,
       "releaseDate": "2026-11-20",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1623,7 +1630,7 @@
     },
     "Josephine": {
       "score": 0,
-      "gross": 920544,
+      "gross": 919594,
       "releaseDate": "2026-11-20",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1632,7 +1639,7 @@
     },
     "Focker-in-Law": {
       "score": 88,
-      "gross": 63850480,
+      "gross": 63852150,
       "releaseDate": "2026-11-25",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1677,7 +1684,7 @@
     },
     "Hexed": {
       "score": 57,
-      "gross": 47836298,
+      "gross": 47845195,
       "releaseDate": "2026-11-25",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1715,7 +1722,7 @@
     },
     "Hershey": {
       "score": 11,
-      "gross": 11340819,
+      "gross": 11335085,
       "releaseDate": "2026-11-25",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1745,10 +1752,10 @@
       ]
     },
     "The Further Misadventures of Cliff Booth": {
-      "score": 6,
-      "gross": 6316897,
+      "score": 7,
+      "gross": 7040977,
       "releaseDate": "2026-11-25",
-      "asOf": "2026-12-06",
+      "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl391086337/",
       "events": [
@@ -1765,12 +1772,19 @@
           "points": 2,
           "kind": "gross",
           "url": "https://www.boxofficemojo.com/weekend/2026W49/"
+        },
+        {
+          "date": "2026-12-13",
+          "label": "Domestic gross reached $7.0m",
+          "points": 1,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
         }
       ]
     },
     "All of a Sudden": {
       "score": 0,
-      "gross": 218116,
+      "gross": 218837,
       "releaseDate": "2026-11-25",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1779,7 +1793,7 @@
     },
     "Violent Night 2": {
       "score": 13,
-      "gross": 13675640,
+      "gross": 13728780,
       "releaseDate": "2026-12-04",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1803,7 +1817,7 @@
     },
     "Behemoth!": {
       "score": 5,
-      "gross": 5261488,
+      "gross": 5292999,
       "releaseDate": "2026-12-04",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1827,7 +1841,7 @@
     },
     "Above the Below": {
       "score": 0,
-      "gross": 616598,
+      "gross": 621262,
       "releaseDate": "2026-12-04",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1836,18 +1850,18 @@
     },
     "The Gallerist": {
       "score": 0,
-      "gross": 243131,
+      "gross": 332180,
       "releaseDate": "2026-12-04",
-      "asOf": "2026-12-06",
+      "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl3628892417/",
       "events": []
     },
     "Nuisance Bear": {
       "score": 0,
-      "gross": 28873,
+      "gross": 73884,
       "releaseDate": "2026-11-06",
-      "asOf": "2026-12-06",
+      "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl2170257665/",
       "events": []
@@ -1863,16 +1877,16 @@
     },
     "A Fox Under a Pink Moon": {
       "score": 0,
-      "gross": 3300,
+      "gross": 9259,
       "releaseDate": "2026-12-02",
-      "asOf": "2026-12-06",
+      "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl1214152961/",
       "events": []
     },
     "Project Hail Mary": {
-      "score": 2,
-      "gross": 2495000,
+      "score": 474,
+      "gross": 344973007,
       "releaseDate": "2026-12-11",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1880,9 +1894,72 @@
       "events": [
         {
           "date": "2026-12-13",
-          "label": "Domestic gross reached $2.5m",
+          "label": "Domestic gross reached $2.6m",
           "points": 2,
           "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
+        },
+        {
+          "date": "2026-12-13",
+          "label": "Domestic gross reached $345.0m",
+          "points": 342,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
+        },
+        {
+          "date": "2026-12-13",
+          "label": "Passed $25m domestic",
+          "points": 10,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
+        },
+        {
+          "date": "2026-12-13",
+          "label": "Passed $50m domestic",
+          "points": 15,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
+        },
+        {
+          "date": "2026-12-13",
+          "label": "Passed $75m domestic",
+          "points": 15,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
+        },
+        {
+          "date": "2026-12-13",
+          "label": "Passed $100m domestic",
+          "points": 20,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
+        },
+        {
+          "date": "2026-12-13",
+          "label": "Passed $125m domestic",
+          "points": 15,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
+        },
+        {
+          "date": "2026-12-13",
+          "label": "Passed $150m domestic",
+          "points": 15,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
+        },
+        {
+          "date": "2026-12-13",
+          "label": "Passed $175m domestic",
+          "points": 15,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
+        },
+        {
+          "date": "2026-12-13",
+          "label": "Passed $200m domestic",
+          "points": 25,
+          "kind": "milestone",
           "url": "https://www.boxofficemojo.com/weekend/2026W50/"
         }
       ]
@@ -1898,7 +1975,7 @@
     },
     "Ink": {
       "score": 0,
-      "gross": 370000,
+      "gross": 363020,
       "releaseDate": "2026-12-11",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1907,7 +1984,7 @@
     },
     "Tender Loving Care": {
       "score": 0,
-      "gross": 47531,
+      "gross": 46709,
       "releaseDate": "2026-12-04",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1916,7 +1993,7 @@
     },
     "Rose": {
       "score": 0,
-      "gross": 38200,
+      "gross": 39610,
       "releaseDate": "2026-12-11",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
