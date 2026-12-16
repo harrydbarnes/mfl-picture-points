@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T21:14:42+00:00",
+  "generatedAt": "2026-12-16T23:05:03+00:00",
   "leaderboardDate": "December 15, 2026",
   "events": [
     {
@@ -7866,105 +7866,6 @@
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
       "group": "Domestic box office"
-    },
-    {
-      "id": "888bbca44b446b3c0643",
-      "film": "Project Hail Mary",
-      "category": "Domestic gross reached $345.0m",
-      "date": "2026-12-13",
-      "points": 342,
-      "source": "https://www.boxofficemojo.com/weekend/2026W50/",
-      "kind": "boxoffice",
-      "confidence": "calculated from reported grosses",
-      "group": "Domestic box office"
-    },
-    {
-      "id": "81e2eaa34532d4e3e6a5",
-      "film": "Project Hail Mary",
-      "category": "Passed $25m domestic",
-      "date": "2026-12-13",
-      "points": 10,
-      "source": "https://www.boxofficemojo.com/weekend/2026W50/",
-      "kind": "boxoffice",
-      "confidence": "calculated from reported grosses",
-      "group": "Domestic box office"
-    },
-    {
-      "id": "3ea08a80c8a10af7b1d0",
-      "film": "Project Hail Mary",
-      "category": "Passed $50m domestic",
-      "date": "2026-12-13",
-      "points": 15,
-      "source": "https://www.boxofficemojo.com/weekend/2026W50/",
-      "kind": "boxoffice",
-      "confidence": "calculated from reported grosses",
-      "group": "Domestic box office"
-    },
-    {
-      "id": "581248bb14af84e30358",
-      "film": "Project Hail Mary",
-      "category": "Passed $75m domestic",
-      "date": "2026-12-13",
-      "points": 15,
-      "source": "https://www.boxofficemojo.com/weekend/2026W50/",
-      "kind": "boxoffice",
-      "confidence": "calculated from reported grosses",
-      "group": "Domestic box office"
-    },
-    {
-      "id": "3473ac9174bd80e59718",
-      "film": "Project Hail Mary",
-      "category": "Passed $100m domestic",
-      "date": "2026-12-13",
-      "points": 20,
-      "source": "https://www.boxofficemojo.com/weekend/2026W50/",
-      "kind": "boxoffice",
-      "confidence": "calculated from reported grosses",
-      "group": "Domestic box office"
-    },
-    {
-      "id": "396576ffefdb15ad1fd0",
-      "film": "Project Hail Mary",
-      "category": "Passed $125m domestic",
-      "date": "2026-12-13",
-      "points": 15,
-      "source": "https://www.boxofficemojo.com/weekend/2026W50/",
-      "kind": "boxoffice",
-      "confidence": "calculated from reported grosses",
-      "group": "Domestic box office"
-    },
-    {
-      "id": "2a7b45c82d2c1fb0d1bd",
-      "film": "Project Hail Mary",
-      "category": "Passed $150m domestic",
-      "date": "2026-12-13",
-      "points": 15,
-      "source": "https://www.boxofficemojo.com/weekend/2026W50/",
-      "kind": "boxoffice",
-      "confidence": "calculated from reported grosses",
-      "group": "Domestic box office"
-    },
-    {
-      "id": "01d43c4bf244a4bf1f3a",
-      "film": "Project Hail Mary",
-      "category": "Passed $175m domestic",
-      "date": "2026-12-13",
-      "points": 15,
-      "source": "https://www.boxofficemojo.com/weekend/2026W50/",
-      "kind": "boxoffice",
-      "confidence": "calculated from reported grosses",
-      "group": "Domestic box office"
-    },
-    {
-      "id": "ed9ae53701a3634135df",
-      "film": "Project Hail Mary",
-      "category": "Passed $200m domestic",
-      "date": "2026-12-13",
-      "points": 25,
-      "source": "https://www.boxofficemojo.com/weekend/2026W50/",
-      "kind": "boxoffice",
-      "confidence": "calculated from reported grosses",
-      "group": "Domestic box office"
     }
   ],
   "coverage": [
@@ -8154,23 +8055,23 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-16T21:14:32+00:00",
-      "lastSuccess": "2026-12-16T21:14:32+00:00",
+      "lastAttempt": "2026-12-16T23:04:57+00:00",
+      "lastSuccess": "2026-12-16T23:04:57+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-16T21:14:32+00:00",
-      "lastSuccess": "2026-12-16T21:14:32+00:00",
+      "lastAttempt": "2026-12-16T23:04:57+00:00",
+      "lastSuccess": "2026-12-16T23:04:57+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
       "status": "attention",
-      "lastAttempt": "2026-12-16T21:14:32+00:00",
+      "lastAttempt": "2026-12-16T23:04:57+00:00",
       "lastSuccess": "2026-12-14T09:07:14+00:00",
       "problems": [
         "oscar-shortlists: HTTP Error 403: Forbidden"
@@ -8180,24 +8081,24 @@
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-16T21:14:32+00:00",
-      "lastSuccess": "2026-12-16T21:14:32+00:00",
+      "lastAttempt": "2026-12-16T23:04:57+00:00",
+      "lastSuccess": "2026-12-16T23:04:57+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2026-12-16T21:14:32+00:00",
-      "lastSuccess": "2026-12-16T21:14:32+00:00",
+      "lastAttempt": "2026-12-16T23:04:57+00:00",
+      "lastSuccess": "2026-12-16T23:04:57+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "ok",
-      "lastAttempt": "2026-12-16T21:14:32+00:00",
-      "lastSuccess": "2026-12-16T21:14:32+00:00",
+      "lastAttempt": "2026-12-16T23:04:57+00:00",
+      "lastSuccess": "2026-12-16T23:04:57+00:00",
       "problems": []
     }
   ],

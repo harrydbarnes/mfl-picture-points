@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T21:14:42+00:00",
+  "checkedAt": "2026-12-16T23:05:03+00:00",
   "latestWeekend": "2026-12-13",
   "source": "Box Office Mojo domestic weekend charts",
   "films": {
@@ -1885,8 +1885,8 @@
       "events": []
     },
     "Project Hail Mary": {
-      "score": 474,
-      "gross": 344973007,
+      "score": 2,
+      "gross": 2608864,
       "releaseDate": "2026-12-11",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1897,69 +1897,6 @@
           "label": "Domestic gross reached $2.6m",
           "points": 2,
           "kind": "gross",
-          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
-        },
-        {
-          "date": "2026-12-13",
-          "label": "Domestic gross reached $345.0m",
-          "points": 342,
-          "kind": "gross",
-          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
-        },
-        {
-          "date": "2026-12-13",
-          "label": "Passed $25m domestic",
-          "points": 10,
-          "kind": "milestone",
-          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
-        },
-        {
-          "date": "2026-12-13",
-          "label": "Passed $50m domestic",
-          "points": 15,
-          "kind": "milestone",
-          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
-        },
-        {
-          "date": "2026-12-13",
-          "label": "Passed $75m domestic",
-          "points": 15,
-          "kind": "milestone",
-          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
-        },
-        {
-          "date": "2026-12-13",
-          "label": "Passed $100m domestic",
-          "points": 20,
-          "kind": "milestone",
-          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
-        },
-        {
-          "date": "2026-12-13",
-          "label": "Passed $125m domestic",
-          "points": 15,
-          "kind": "milestone",
-          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
-        },
-        {
-          "date": "2026-12-13",
-          "label": "Passed $150m domestic",
-          "points": 15,
-          "kind": "milestone",
-          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
-        },
-        {
-          "date": "2026-12-13",
-          "label": "Passed $175m domestic",
-          "points": 15,
-          "kind": "milestone",
-          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
-        },
-        {
-          "date": "2026-12-13",
-          "label": "Passed $200m domestic",
-          "points": 25,
-          "kind": "milestone",
           "url": "https://www.boxofficemojo.com/weekend/2026W50/"
         }
       ]
