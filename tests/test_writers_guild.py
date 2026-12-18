@@ -14,3 +14,6 @@ try:extract(page.replace('2027','2026').encode(),films,'2027-02-13');raise Asser
 except ValueError:pass
 saved={};errors=[];update(saved,films,'2027-01-07',errors);assert not saved and not errors
 print('Writers Guild film categories, wins, dates and television exclusion passed.')
+r_ws=extract(page.encode(),['Film A ' if f=='Film A' else f for f in films],'2027-01-08')
+assert len(r_ws)==6 and any(x['film']=='Film A ' for x in r_ws)
+

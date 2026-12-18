@@ -101,8 +101,9 @@ def update(saved, films, today, errors):
         last_exc = exc
         for fallback in FALLBACK_URLS:
             try:
-                host = urlparse(fallback).hostname
-                results = extract(fetch(fallback, expected_hosts=(host,)), fallback, films)
+                host = urlparse(fallback).hostname or ''
+                bare = host[4:] if host.startswith('www.') else host
+                results = extract(fetch(fallback, expected_hosts=(bare, 'www.' + bare)), fallback, films)
                 saved['oscar-shortlists'] = {'id':'oscar-shortlists', 'title':'Oscar shortlists',
                     'date':DATE, 'source':fallback, 'results':results}
                 return

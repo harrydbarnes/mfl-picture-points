@@ -18,7 +18,7 @@ def extract(page,films,today,year='2027',nom_date=NOM,win_date=WIN):
   if upper in CATEGORIES:active=upper;seen.add(active);continue
   if upper.startswith('TELEVISION, STREAMING') or upper in ('DRAMA SERIES','COMEDY SERIES'):active=None;continue
   if not active:continue
-  matches=[f for f in films if re.match(re.escape(f)+r'\s*[,–—-]',line,re.I)]
+  matches=[f for f in films if re.match(re.escape(f.strip())+r'\s*[,–—-]',line,re.I)]
   if len(matches)!=1:continue
   film=matches[0];found+=1
   results.append({'film':film,'category':active.title(),'date':nom_date,'points':10,'kind':'nomination','url':URL})

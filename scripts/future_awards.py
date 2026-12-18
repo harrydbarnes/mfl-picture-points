@@ -57,7 +57,7 @@ def extract(page,config,film_names,today):
      if len(match)==1 and match[0] not in names:names.append(match[0])
     if len(names)!=1:continue
     film=names[0];events.append({'film':film,'category':heading,'date':config['nominations'],'points':points[0],'kind':'nomination','url':config['url']})
-    if today>=config['wins'] and item.xpath('./b|./strong|./i/b|./i/strong'):
+    if today>=config['wins'] and item.xpath('./b|./strong|./i/b|./i/strong|./em/b|./em/strong|./a/b|./a/strong|./i/a/b|./i/a/strong'):
      events.append({'film':film,'category':heading,'date':config['wins'],'points':points[1],'kind':'win','url':config['url']})
   if len(categories)>=6 and sum(e['kind']=='nomination' for e in events)>=15:possible.append((len(categories),events))
  if not possible:return []

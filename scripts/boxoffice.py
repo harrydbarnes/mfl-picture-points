@@ -4,7 +4,7 @@
 Only exact unambiguous title matches are used. Opening date must be on or after
 season start, and dates, milestones and number-one weekends are retained.
 """
-import concurrent.futures, datetime as dt, json, math, re, sys, time, unicodedata, urllib.request
+import concurrent.futures, datetime as dt, json, math, re, sys, time, unicodedata, urllib.error, urllib.request
 from pathlib import Path
 from lxml import html
 ROOT=Path(__file__).resolve().parents[1]
@@ -54,7 +54,16 @@ def main():
  for name in scores:names.setdefault(norm(name),[]).append(name)
  weeks=week_urls(dt.datetime.now(dt.timezone.utc).date())
  if not weeks:raise ValueError('No completed weekends in scoring period')
- with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:charts=list(ex.map(chart,weeks))
+ try:
+  latest_chart=chart(weeks[-1])
+ except (ValueError,urllib.error.HTTPError) as exc:
+  if isinstance(exc,urllib.error.HTTPError) and exc.code!=404:raise
+  if len(weeks)<2:raise
+  print('Latest weekend chart not yet available; using prior weekend:',weeks[-1][0].isoformat(),str(exc),file=sys.stderr)
+  weeks=weeks[:-1];latest_chart=None
+ prior_weeks=weeks[:-1] if latest_chart is not None else weeks
+ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:charts=list(ex.map(chart,prior_weeks))
+ if latest_chart is not None:charts.append(latest_chart)
  observed={}
  for rows in charts:
   for row in rows:

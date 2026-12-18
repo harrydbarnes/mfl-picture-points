@@ -25,3 +25,8 @@ spirit=('<table class="wikitable">'+head+cells+'</table>').encode();cfg['kind']=
 r=extract(spirit,cfg,['Film 0','Film 1','Film 2'],'2027-01-11')
 assert len([x for x in r if x['kind']=='win'])==6
 assert any(x['category']=='Best Cinematography' and x['kind']=='win' and x['points']==10 for x in r)
+linked_cells=''.join('<td><div>'+h+'</div><ul>'+''.join('<li>'+('<i><a href="/w"><b>Film '+str(i)+'</b></a></i>' if i==0 else '<i>Film '+str(i)+'</i>')+'</li>' for i in range(3))+'</ul></td>' for h in cat)
+linked=('<table class="wikitable"><tr>'+linked_cells+'</tr></table>').encode();cfg['kind']='globes'
+r=extract(linked,cfg,['Film 0','Film 1','Film 2'],'2027-01-11')
+assert len([x for x in r if x['kind']=='win'])==6
+
