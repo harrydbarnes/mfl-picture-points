@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T22:53:29+00:00",
+  "checkedAt": "2026-12-18T23:57:12+00:00",
   "latestWeekend": "2026-12-13",
   "source": "Box Office Mojo domestic weekend charts",
   "films": {
@@ -351,7 +351,7 @@
     },
     "You Can See Everything": {
       "score": 158,
-      "gross": 98080617,
+      "gross": 98075161,
       "releaseDate": "2026-10-16",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 1,
@@ -938,7 +938,7 @@
     },
     "Godzilla Minus Zero": {
       "score": 104,
-      "gross": 59765221,
+      "gross": 59770886,
       "releaseDate": "2026-11-06",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 1,
@@ -1257,7 +1257,7 @@
     },
     "Club Kid": {
       "score": 9,
-      "gross": 9822687,
+      "gross": 9822688,
       "releaseDate": "2026-11-06",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
@@ -1687,7 +1687,7 @@
     },
     "Minotaur": {
       "score": 0,
-      "gross": 620331,
+      "gross": 622253,
       "releaseDate": "2026-11-20",
       "asOf": "2026-12-13",
       "weeksAtNumberOne": 0,
