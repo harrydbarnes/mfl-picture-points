@@ -109,7 +109,9 @@ def update(saved, films, today, errors):
                 if urlparse(response.geturl()).hostname != 'en.wikipedia.org':
                     raise ValueError('Unexpected results redirect')
                 results=extract_secondary(response.read(),films)
-            saved['lafca-win']={'id':'lafca-win','title':'Los Angeles Film Critics results so far',
+            complete=len({r['category'] for r in results})>=7
+            title='Los Angeles Film Critics winners' if complete else 'Los Angeles Film Critics results so far'
+            saved['lafca-win']={'id':'lafca-win','title':title,
                 'date':DATE,'source':FALLBACK,'results':results}
             supplement(saved['lafca-win'], films)
         except Exception as fallback_exc:

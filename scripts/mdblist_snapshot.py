@@ -5,13 +5,13 @@ MDBList is an aggregator and can lag the original sites. The captured values
 are estimates, not proof of the values at Vulture's undisclosed scoring time.
 No key, title match, rating or release status is guessed.
 """
-import concurrent.futures,datetime as dt,json,os,re,sys,urllib.parse,urllib.request,urllib.error
+import concurrent.futures,datetime as dt,json,os,re,sys,unicodedata,urllib.parse,urllib.request,urllib.error
 from pathlib import Path
 from zoneinfo import ZoneInfo
 ROOT=Path(__file__).resolve().parents[1]
 API='https://api.mdblist.com/'
 DAYS={'critical':'2027-01-04','audience':'2027-03-01'}
-def normalized(text):return re.sub(r'[^a-z0-9]','',text.casefold())
+def normalized(text):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',text).encode('ascii','ignore').decode().casefold())
 def find_match(name,data):
  found=[]
  for row in data.get('search',[]):
@@ -53,12 +53,17 @@ def request(path,params,key):
 
 def collect(kind,films,key,now,get=request,clock=None):
  def one(name):
-  result=get('search/movie',{'query':name,'limit':30},key);ident=find_match(name,result)
-  if not ident:return name,None
-  doc=get('tmdb/movie/'+str(ident),{},key)
-  if (doc.get('ids') or {}).get('tmdb')!=ident:return name,None
-  observed=clock() if clock else now
-  return name,observation(name,doc,kind,observed)
+  try:
+   result=get('search/movie',{'query':name.strip(),'limit':30},key);ident=find_match(name,result)
+   if not ident:return name,None
+   doc=get('tmdb/movie/'+str(ident),{},key)
+   if (doc.get('ids') or {}).get('tmdb')!=ident:return name,None
+   observed=clock() if clock else now
+   return name,observation(name,doc,kind,observed)
+  except Exception:
+   # Isolate per-film failures so one transient error doesn't abort all captures
+   # and burn the daily free API quota on retries.
+   return name,None
  rows=[];unmatched=[]
  # Approximately 440 reads for the current draft, below the free daily quota.
  with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:

@@ -36,3 +36,22 @@ saved = {'old': {'id': 'old'}}; errors = []
 update(saved, ['Film A'], '2026-12-14', errors)
 assert saved == {'old': {'id': 'old'}} and errors == []
 print('Official shortlist discovery, matches, song attribution and failure handling passed.')
+
+import oscar_shortlists as _os
+from unittest.mock import patch
+def _mock_fetch(url, expected_hosts=('press.oscars.org',)):
+    if 'press.oscars.org' in url:
+        raise RuntimeError('HTTP Error 403: Forbidden')
+    return page
+saved = {}; errors = []
+with patch.object(_os, 'fetch', _mock_fetch):
+    update(saved, ['Film A', 'Film B'], '2026-12-18', errors)
+assert 'oscar-shortlists' in saved and not errors
+assert len(saved['oscar-shortlists']['results']) == 13
+assert saved['oscar-shortlists']['source'] == _os.FALLBACK_URLS[0]
+alias_page = page.replace(b'\xe2\x80\x9cOther 1\xe2\x80\x9d', b'\xe2\x80\x9cEbenezer\xe2\x80\x9d', 1).replace(b'\xe2\x80\x9cOther 2\xe2\x80\x9d', b'\xe2\x80\x9cStar Wars: The Mandalorian and Grogu\xe2\x80\x9d', 1)
+alias_results = extract(alias_page, url, ['Film A', 'Film B', 'Ebenezer: A Christmas Carol', 'The Mandalorian and Grogu'])
+assert any(r['film'] == 'Ebenezer: A Christmas Carol' for r in alias_results)
+assert any(r['film'] == 'The Mandalorian and Grogu' for r in alias_results)
+
+

@@ -5,6 +5,13 @@ from future_awards import rule,extract
 assert rule('globes','Best Motion Picture – Drama')==(20,35)
 assert rule('globes','Best Motion Picture – Animated')==(15,25)
 assert rule('globes','Best Television Series – Drama') is None
+assert rule('globes','Best Male Actor in a Limited Series, Anthology Series, or Motion Picture Made for Television') is None
+assert rule('critics','Best Actor in a Drama Series') is None
+assert rule('critics','Best Actor in a Limited Series or Movie Made for Television') is None
+assert rule('critics','Best Comedy Special') is None
+assert rule('spirit','Best Lead Performance in a New Scripted Series') is None
+assert rule('spirit','Best New Non-Scripted or Documentary Series') is None
+assert rule('spirit','Best International Film')==(5,10)
 assert rule('oscars','Best Picture')==(50,100)
 assert rule('bafta','Best Cinematography')==(10,20)
 assert rule('critics','Best Actor')==(15,25)
@@ -25,3 +32,8 @@ spirit=('<table class="wikitable">'+head+cells+'</table>').encode();cfg['kind']=
 r=extract(spirit,cfg,['Film 0','Film 1','Film 2'],'2027-01-11')
 assert len([x for x in r if x['kind']=='win'])==6
 assert any(x['category']=='Best Cinematography' and x['kind']=='win' and x['points']==10 for x in r)
+linked_cells=''.join('<td><div>'+h+'</div><ul>'+''.join('<li>'+('<i><a href="/w"><b>Film '+str(i)+'</b></a></i>' if i==0 else '<i>Film '+str(i)+'</i>')+'</li>' for i in range(3))+'</ul></td>' for h in cat)
+linked=('<table class="wikitable"><tr>'+linked_cells+'</tr></table>').encode();cfg['kind']='globes'
+r=extract(linked,cfg,['Film 0','Film 1','Film 2'],'2027-01-11')
+assert len([x for x in r if x['kind']=='win'])==6
+

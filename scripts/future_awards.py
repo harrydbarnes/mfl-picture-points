@@ -18,12 +18,13 @@ SOURCES=[
 def norm(s):return re.sub(r'[^a-z0-9]','',s.casefold())
 def rule(kind,name):
  s=' '.join(name.lower().replace('–','-').split())
+ if kind in ('globes','critics','spirit') and any(x in s for x in ['series','television','made for tv','comedy special','stand-up','podcast']):return None
  if kind=='globes':
   if 'motion picture' in s and ('musical or comedy' in s or 'drama' in s) and not any(x in s for x in ['actor','actress']):return (20,35)
   if (('actor' in s or 'actress' in s) and 'motion picture' in s) or s in ['best director','best screenplay','best original score','best original song','cinematic and box office achievement'] or ('motion picture' in s and ('animated' in s or 'non-english' in s)):return (15,25)
  if kind in ('critics','spirit'):
   major=['best picture','best feature','director','actor','actress','lead performance','supporting performance','breakthrough performance','original screenplay','adapted screenplay','best screenplay']
-  technical=['young actor','ensemble','cinematography','editing','costume','production design','score','song','sound','makeup','make-up','visual effects','animated','comedy','foreign','stunt','first feature','first screenplay','documentary','international feature','cassavetes','altman']
+  technical=['young actor','ensemble','cinematography','editing','costume','production design','score','song','sound','makeup','make-up','visual effects','animated','comedy','foreign','stunt','first feature','first screenplay','documentary','international feature','international film','cassavetes','altman']
   if any(x in s for x in technical):return (5,10)
   if any(x in s for x in major):return (15,25)
  if kind in ('oscars','bafta'):
@@ -57,7 +58,7 @@ def extract(page,config,film_names,today):
      if len(match)==1 and match[0] not in names:names.append(match[0])
     if len(names)!=1:continue
     film=names[0];events.append({'film':film,'category':heading,'date':config['nominations'],'points':points[0],'kind':'nomination','url':config['url']})
-    if today>=config['wins'] and item.xpath('./b|./strong|./i/b|./i/strong'):
+    if today>=config['wins'] and item.xpath('./b|./strong|./i/b|./i/strong|./em/b|./em/strong|./a/b|./a/strong|./i/a/b|./i/a/strong'):
      events.append({'film':film,'category':heading,'date':config['wins'],'points':points[1],'kind':'win','url':config['url']})
   if len(categories)>=6 and sum(e['kind']=='nomination' for e in events)>=15:possible.append((len(categories),events))
  if not possible:return []
