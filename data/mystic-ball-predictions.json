@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-17T01:35:43+00:00",
-  "asOfDate": "2026-12-17",
+  "lastUpdated": "2026-12-18T00:24:21+00:00",
+  "asOfDate": "2026-12-18",
   "leaderboardUpdated": "December 15, 2026",
   "seasonEnd": "2027-03-14",
   "filmCount": 218,
-  "unverifiedBoxOfficeCount": 0,
+  "unverifiedBoxOfficeCount": 2,
   "awardsSchedule": {
     "remainingWeight": 0.87,
     "resolvedEvents": [
@@ -533,8 +533,8 @@
     "Avengers: Doomsday": {
       "currentOfficialPoints": 0,
       "bankedBoxOffice": 0,
-      "bankedBoxOfficeSource": "unreleased",
-      "boxOfficeStatus": "unreleased",
+      "bankedBoxOfficeSource": "unverified",
+      "boxOfficeStatus": "unverified",
       "projectedFinalGrossMillions": 928.0,
       "projectedRemainingBoxOffice": 1138,
       "projectedRemainingAwards": 39,
@@ -1370,8 +1370,8 @@
     "Dune: Part Three": {
       "currentOfficialPoints": 125,
       "bankedBoxOffice": 0,
-      "bankedBoxOfficeSource": "unreleased",
-      "boxOfficeStatus": "unreleased",
+      "bankedBoxOfficeSource": "unverified",
+      "boxOfficeStatus": "unverified",
       "projectedFinalGrossMillions": 315.0,
       "projectedRemainingBoxOffice": 445,
       "projectedRemainingAwards": 287,
