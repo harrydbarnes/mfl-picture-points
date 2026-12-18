@@ -36,3 +36,17 @@ saved = {'old': {'id': 'old'}}; errors = []
 update(saved, ['Film A'], '2026-12-14', errors)
 assert saved == {'old': {'id': 'old'}} and errors == []
 print('Official shortlist discovery, matches, song attribution and failure handling passed.')
+
+import oscar_shortlists as _os
+from unittest.mock import patch
+def _mock_fetch(url, expected_hosts=('press.oscars.org',)):
+    if 'press.oscars.org' in url:
+        raise RuntimeError('HTTP Error 403: Forbidden')
+    return page
+saved = {}; errors = []
+with patch.object(_os, 'fetch', _mock_fetch):
+    update(saved, ['Film A', 'Film B'], '2026-12-18', errors)
+assert 'oscar-shortlists' in saved and not errors
+assert len(saved['oscar-shortlists']['results']) == 13
+assert saved['oscar-shortlists']['source'] == _os.FALLBACK_URLS[0]
+

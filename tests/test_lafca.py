@@ -37,3 +37,28 @@ print('LAFCA winners, runners-up, scoring and incomplete sources passed.')
 nested='<h1>2026 Los Angeles Film Critics Association Awards</h1><ul><li>BEST LEAD PERFORMANCE:<ul><li><i>Film A</i><ul><li>Runner-up: <i>Film C</i></li></ul></li></ul></li><li>BEST SCREENPLAY:<ul><li>Film B<ul><li>Runner-up: <i>Film D</i></li></ul></li></ul></li></ul>'
 nested_results=extract_secondary(nested.encode(),['Film A','Film B','Film C','Film D'])
 assert {x['film'] for x in nested_results}=={'Film A','Film B'}
+
+from unittest.mock import patch
+class _Resp:
+    def __init__(self, body, url): self._body=body; self._url=url
+    def read(self): return self._body
+    def geturl(self): return self._url
+    def __enter__(self): return self
+    def __exit__(self, *a): pass
+def _mock_urlopen(req, timeout=35):
+    u = req.full_url if hasattr(req, 'full_url') else req
+    if 'lafca.net' in u: raise OSError('TLS verify failed')
+    return _Resp(secondary.encode(), u)
+saved={}; errors=[]
+with patch('urllib.request.urlopen', _mock_urlopen):
+    update(saved, ['Film A', 'Film B'], '2026-12-18', errors)
+assert saved['lafca-win']['title']=='Los Angeles Film Critics winners' and not errors
+def _mock_partial(req, timeout=35):
+    u = req.full_url if hasattr(req, 'full_url') else req
+    if 'lafca.net' in u: raise OSError('TLS verify failed')
+    return _Resp(partial.encode(), u)
+saved={}; errors=[]
+with patch('urllib.request.urlopen', _mock_partial):
+    update(saved, ['Film A', 'Film B', 'Film C'], '2026-12-18', errors)
+assert saved['lafca-win']['title']=='Los Angeles Film Critics results so far' and not errors
+

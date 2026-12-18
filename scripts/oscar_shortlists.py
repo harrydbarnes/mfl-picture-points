@@ -11,6 +11,10 @@ from lxml import html
 from future_awards import norm
 
 INDEX = 'https://press.oscars.org/tag/oscars'
+FALLBACK_URLS = (
+    'https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/',
+    'https://www.awardsdaily.com/2026/12/15/99th-oscars-shortlists-announced/',
+)
 DATE = '2026-12-15'
 HEADINGS = {'ANIMATED SHORT FILM', 'CASTING', 'CINEMATOGRAPHY',
  'DOCUMENTARY FEATURE FILM', 'DOCUMENTARY SHORT FILM',
@@ -79,10 +83,10 @@ def extract(page, url, film_names, edition='99', date=DATE):
         raise ValueError('No unique draft-film matches in Academy shortlists')
     return results
 
-def fetch(url):
+def fetch(url, expected_hosts=('press.oscars.org',)):
     request = urllib.request.Request(url, headers={'User-Agent':'PicturePoints/1.0 (https://github.com/harrydbarnes/mfl-picture-points)'})
     with urllib.request.urlopen(request, timeout=35) as response:
-        if urlparse(response.geturl()).hostname != 'press.oscars.org':
+        if urlparse(response.geturl()).hostname not in expected_hosts:
             raise ValueError('Unexpected Academy redirect')
         return response.read()
 
@@ -94,4 +98,14 @@ def update(saved, films, today, errors):
         saved['oscar-shortlists'] = {'id':'oscar-shortlists', 'title':'Oscar shortlists',
             'date':DATE, 'source':url, 'results':results}
     except Exception as exc:
-        errors.append('oscar-shortlists: ' + str(exc))
+        last_exc = exc
+        for fallback in FALLBACK_URLS:
+            try:
+                host = urlparse(fallback).hostname
+                results = extract(fetch(fallback, expected_hosts=(host,)), fallback, films)
+                saved['oscar-shortlists'] = {'id':'oscar-shortlists', 'title':'Oscar shortlists',
+                    'date':DATE, 'source':fallback, 'results':results}
+                return
+            except Exception as fallback_exc:
+                last_exc = fallback_exc
+        errors.append('oscar-shortlists: ' + str(last_exc))
