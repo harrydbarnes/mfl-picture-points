@@ -20,3 +20,17 @@ try:check_connection('test-key',lambda path,params,key:{'error':'invalid key'})
 except RuntimeError:pass
 else:raise AssertionError('Invalid keys must not be marked as connected')
 print('MDBList matching, scale conversion, eligibility and capture passed.')
+accent_search={'search':[{'title':'Andre Is an Idiot','year':2026,'type':'movie','ids':{'tmdbid':99}}]}
+assert find_match('André Is an Idiot',accent_search)==99
+accent_doc={'title':'Andre Is an Idiot','released':'2026-10-15','ids':{'tmdb':99},'ratings':[{'source':'metacritic','value':68,'score':68}]}
+assert observation('André Is an Idiot',accent_doc,'critical',now)['rating']==68
+seen_queries=[]
+def flaky(path,params,key):
+ if path=='search/movie':
+  seen_queries.append(params['query'])
+  if params['query']=='Flaky':raise RuntimeError('transient timeout')
+  return search
+ return doc
+rows,missing=collect('audience',['Flaky','Example '],'test-key',now,flaky)
+assert missing==['Flaky'] and set(seen_queries)=={'Flaky','Example'} and len(rows)==1 and rows[0]['film']=='Example '
+

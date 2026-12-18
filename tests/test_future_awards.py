@@ -5,6 +5,13 @@ from future_awards import rule,extract
 assert rule('globes','Best Motion Picture – Drama')==(20,35)
 assert rule('globes','Best Motion Picture – Animated')==(15,25)
 assert rule('globes','Best Television Series – Drama') is None
+assert rule('globes','Best Male Actor in a Limited Series, Anthology Series, or Motion Picture Made for Television') is None
+assert rule('critics','Best Actor in a Drama Series') is None
+assert rule('critics','Best Actor in a Limited Series or Movie Made for Television') is None
+assert rule('critics','Best Comedy Special') is None
+assert rule('spirit','Best Lead Performance in a New Scripted Series') is None
+assert rule('spirit','Best New Non-Scripted or Documentary Series') is None
+assert rule('spirit','Best International Film')==(5,10)
 assert rule('oscars','Best Picture')==(50,100)
 assert rule('bafta','Best Cinematography')==(10,20)
 assert rule('critics','Best Actor')==(15,25)

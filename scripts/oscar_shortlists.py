@@ -21,6 +21,10 @@ HEADINGS = {'ANIMATED SHORT FILM', 'CASTING', 'CINEMATOGRAPHY',
  'INTERNATIONAL FEATURE FILM', 'LIVE ACTION SHORT FILM',
  'MAKEUP AND HAIRSTYLING', 'MUSIC (ORIGINAL SCORE)',
  'MUSIC (ORIGINAL SONG)', 'SOUND', 'VISUAL EFFECTS'}
+ALIASES = {
+    'ebenezer': 'Ebenezer: A Christmas Carol',
+    'starwarsthemandalorianandgrogu': 'The Mandalorian and Grogu',
+}
 
 def discover(page, index=INDEX, edition='99'):
     doc = html.fromstring(page, parser=html.HTMLParser(encoding='utf-8'))
@@ -71,7 +75,10 @@ def extract(page, url, film_names, edition='99', date=DATE):
     results = []
     for category, entries in complete.items():
         for title, line in entries:
-            match = names.get(norm(title), [])
+            key = norm(title)
+            match = names.get(key, [])
+            if not match and key in ALIASES and ALIASES[key] in film_names:
+                match = [ALIASES[key]]
             if len(match) != 1: continue
             detail = category.title()
             if category == 'MUSIC (ORIGINAL SONG)':

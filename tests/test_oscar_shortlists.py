@@ -49,4 +49,9 @@ with patch.object(_os, 'fetch', _mock_fetch):
 assert 'oscar-shortlists' in saved and not errors
 assert len(saved['oscar-shortlists']['results']) == 13
 assert saved['oscar-shortlists']['source'] == _os.FALLBACK_URLS[0]
+alias_page = page.replace(b'\xe2\x80\x9cOther 1\xe2\x80\x9d', b'\xe2\x80\x9cEbenezer\xe2\x80\x9d', 1).replace(b'\xe2\x80\x9cOther 2\xe2\x80\x9d', b'\xe2\x80\x9cStar Wars: The Mandalorian and Grogu\xe2\x80\x9d', 1)
+alias_results = extract(alias_page, url, ['Film A', 'Film B', 'Ebenezer: A Christmas Carol', 'The Mandalorian and Grogu'])
+assert any(r['film'] == 'Ebenezer: A Christmas Carol' for r in alias_results)
+assert any(r['film'] == 'The Mandalorian and Grogu' for r in alias_results)
+
 

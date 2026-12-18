@@ -18,12 +18,13 @@ SOURCES=[
 def norm(s):return re.sub(r'[^a-z0-9]','',s.casefold())
 def rule(kind,name):
  s=' '.join(name.lower().replace('–','-').split())
+ if kind in ('globes','critics','spirit') and any(x in s for x in ['series','television','made for tv','comedy special','stand-up','podcast']):return None
  if kind=='globes':
   if 'motion picture' in s and ('musical or comedy' in s or 'drama' in s) and not any(x in s for x in ['actor','actress']):return (20,35)
   if (('actor' in s or 'actress' in s) and 'motion picture' in s) or s in ['best director','best screenplay','best original score','best original song','cinematic and box office achievement'] or ('motion picture' in s and ('animated' in s or 'non-english' in s)):return (15,25)
  if kind in ('critics','spirit'):
   major=['best picture','best feature','director','actor','actress','lead performance','supporting performance','breakthrough performance','original screenplay','adapted screenplay','best screenplay']
-  technical=['young actor','ensemble','cinematography','editing','costume','production design','score','song','sound','makeup','make-up','visual effects','animated','comedy','foreign','stunt','first feature','first screenplay','documentary','international feature','cassavetes','altman']
+  technical=['young actor','ensemble','cinematography','editing','costume','production design','score','song','sound','makeup','make-up','visual effects','animated','comedy','foreign','stunt','first feature','first screenplay','documentary','international feature','international film','cassavetes','altman']
   if any(x in s for x in technical):return (5,10)
   if any(x in s for x in major):return (15,25)
  if kind in ('oscars','bafta'):

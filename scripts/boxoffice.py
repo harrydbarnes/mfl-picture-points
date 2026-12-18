@@ -11,6 +11,10 @@ ROOT=Path(__file__).resolve().parents[1]
 START=dt.date(2026,10,2)
 BASE='https://www.boxofficemojo.com'
 LIMITS=[(25,10),(50,15),(75,15),(100,20),(125,15),(150,15),(175,15),(200,25)]
+ALIASES={
+ 'ebenezer':'Ebenezer: A Christmas Carol',
+ 'zeroadthebirthofchrist':'Zero A.D.',
+}
 def get(url):
  request=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; PicturePoints/1.0; +https://github.com/harrydbarnes/mfl-picture-points)'})
  with urllib.request.urlopen(request,timeout=45) as r:return r.read()
@@ -18,13 +22,18 @@ def norm(s):return re.sub(r'[^a-z0-9]+','',unicodedata.normalize('NFKD',s).encod
 def money(s):return int(re.sub(r'[^0-9]','',s) or 0)
 def box_score(gross, number_one_weeks):
  return gross//1_000_000+sum(p for million,p in LIMITS if gross>million*1_000_000)+20*number_one_weeks
+def weekend_code(sunday):
+ # Box Office Mojo numbers weekends by the Friday's year/ordinal week (no ISO week 53:
+ # Fri Jan 1–Sun Jan 3, 2027 is 2027W01, matching 2021W01, whereas ISO gives 2026W53 -> HTTP 400).
+ friday=sunday-dt.timedelta(days=2)
+ return f'{friday.year}W{(friday.timetuple().tm_yday-1)//7+1:02d}'
 def week_urls(now):
  sunday=now-dt.timedelta(days=(now.weekday()+1)%7)
  if sunday==now:sunday-=dt.timedelta(days=7)
  first=START+dt.timedelta(days=2)
  result=[]
  while sunday>=first:
-  y,w,_=sunday.isocalendar();result.append((sunday,f'{BASE}/weekend/{y}W{w:02d}/'));sunday-=dt.timedelta(days=7)
+  result.append((sunday,f'{BASE}/weekend/{weekend_code(sunday)}/'));sunday-=dt.timedelta(days=7)
  return list(reversed(result))
 def chart(item):
  sunday,url=item;doc=html.fromstring(get(url));tables=doc.xpath('//table[.//th[contains(normalize-space(.),"Total Gross")]]')
@@ -57,7 +66,7 @@ def main():
  try:
   latest_chart=chart(weeks[-1])
  except (ValueError,urllib.error.HTTPError) as exc:
-  if isinstance(exc,urllib.error.HTTPError) and exc.code!=404:raise
+  if isinstance(exc,urllib.error.HTTPError) and exc.code not in (400,404):raise
   if len(weeks)<2:raise
   print('Latest weekend chart not yet available; using prior weekend:',weeks[-1][0].isoformat(),str(exc),file=sys.stderr)
   weeks=weeks[:-1];latest_chart=None
@@ -67,7 +76,10 @@ def main():
  observed={}
  for rows in charts:
   for row in rows:
-   match=names.get(norm(row['title']),[])
+   key=norm(row['title'])
+   match=names.get(key,[])
+   if not match and key in ALIASES and ALIASES[key] in scores:
+    match=[ALIASES[key]]
    if len(match)!=1:continue
    observed.setdefault(match[0],[]).append(row)
  cache_path=ROOT/'data/release_cache.json';cache=json.loads(cache_path.read_text()) if cache_path.exists() else {}

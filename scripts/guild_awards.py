@@ -18,6 +18,7 @@ def rule(kind,heading):
  if kind=='dga' and h in {'feature film','documentary film','first-time feature film','first-time theatrical feature film'}:return 15,30
  if kind=='pga' and ('outstanding producer of' in h or 'zanuck award' in h) and ('theatrical motion picture' in h or 'documentary motion picture' in h):return 15,30
  if kind=='actor':
+  if 'series' in h or 'television' in h:return None
   if 'cast in a motion picture' in h:return 25,50
   if 'stunt ensemble in a motion picture' in h:return 5,10
   if ('male actor' in h or 'female actor' in h) and ('leading role' in h or 'supporting role' in h):return 20,35
@@ -42,7 +43,7 @@ def extract(page,conf,films,today):
    matches={n for it in item.xpath('.//i|.//em') for n in names.get(norm(' '.join(it.text_content().split())),[])}
    if len(matches)!=1:continue
    f=matches.pop();cats[h]+=1
-   is_winner=bool(item.xpath('./b|./strong|./i/b|./i/strong|./em/b|./em/strong|./p/b|./p/strong|./p/i/b'))
+   is_winner=bool(item.xpath('./b|./strong|./i/b|./i/strong|./em/b|./em/strong|./a/b|./a/strong|./i/a/b|./i/a/strong|./p/b|./p/strong|./p/i/b|./p/i/a/b'))
    if conf['id']!='pga' or 'documentary' not in h.lower():
     out.append({'film':f,'category':h,'date':conf['nom'],'points':pts[0],'kind':'nomination','url':conf['url']})
    if today>=conf['win'] and is_winner:out.append({'film':f,'category':h,'date':conf['win'],'points':pts[1],'kind':'win','url':conf['url']})
