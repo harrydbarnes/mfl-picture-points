@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T20:33:34+00:00",
+  "generatedAt": "2026-12-18T20:41:03+00:00",
   "leaderboardDate": "December 15, 2026",
   "events": [
     {
@@ -3168,7 +3168,7 @@
       "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
-      "group": "Los Angeles Film Critics results so far"
+      "group": "Los Angeles Film Critics winners"
     },
     {
       "id": "5222716f5dacf10426fa",
@@ -3179,7 +3179,7 @@
       "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
-      "group": "Los Angeles Film Critics results so far"
+      "group": "Los Angeles Film Critics winners"
     },
     {
       "id": "799ad94e68ec95b99e42",
@@ -3190,7 +3190,7 @@
       "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
-      "group": "Los Angeles Film Critics results so far"
+      "group": "Los Angeles Film Critics winners"
     },
     {
       "id": "d92912fc993041c83c57",
@@ -3201,7 +3201,7 @@
       "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
-      "group": "Los Angeles Film Critics results so far"
+      "group": "Los Angeles Film Critics winners"
     },
     {
       "id": "667b29ae63066184de75",
@@ -3212,7 +3212,7 @@
       "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
-      "group": "Los Angeles Film Critics results so far"
+      "group": "Los Angeles Film Critics winners"
     },
     {
       "id": "ca8df5cc600b6f39070f",
@@ -3223,7 +3223,7 @@
       "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
-      "group": "Los Angeles Film Critics results so far"
+      "group": "Los Angeles Film Critics winners"
     },
     {
       "id": "6cd4bb3d6f0ae2fa567b",
@@ -3234,7 +3234,7 @@
       "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
-      "group": "Los Angeles Film Critics results so far"
+      "group": "Los Angeles Film Critics winners"
     },
     {
       "id": "9f902b8928de6baf099d",
@@ -3245,7 +3245,7 @@
       "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
-      "group": "Los Angeles Film Critics results so far"
+      "group": "Los Angeles Film Critics winners"
     },
     {
       "id": "5fcc2803bf776b2c4511",
@@ -3256,7 +3256,7 @@
       "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
-      "group": "Los Angeles Film Critics results so far"
+      "group": "Los Angeles Film Critics winners"
     },
     {
       "id": "c72b3be22ad4c186c37b",
@@ -3267,7 +3267,7 @@
       "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
-      "group": "Los Angeles Film Critics results so far"
+      "group": "Los Angeles Film Critics winners"
     },
     {
       "id": "92ba7ff3906d241f22fd",
@@ -3278,7 +3278,7 @@
       "source": "https://www.vulture.com/article/golden-globes-digger.html",
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
-      "group": "Los Angeles Film Critics results so far"
+      "group": "Los Angeles Film Critics winners"
     },
     {
       "id": "d4a7752b5aa66b23c328",
@@ -3289,7 +3289,7 @@
       "source": "https://www.vulture.com/article/golden-globes-digger.html",
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
-      "group": "Los Angeles Film Critics results so far"
+      "group": "Los Angeles Film Critics winners"
     },
     {
       "id": "2338d9469c83dbdfde69",
@@ -3300,7 +3300,7 @@
       "source": "https://www.vulture.com/article/golden-globes-digger.html",
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
-      "group": "Los Angeles Film Critics results so far"
+      "group": "Los Angeles Film Critics winners"
     },
     {
       "id": "532028daafb8a15f948d",
@@ -4390,6 +4390,1194 @@
       "kind": "awards",
       "confidence": "sourced result; scoring unconfirmed",
       "group": "Producers Guild documentary nominations"
+    },
+    {
+      "id": "3e4460925ca04bb20d41",
+      "film": "Being Heumann",
+      "category": "Casting",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "76275f04a74fdb2df734",
+      "film": "Clarissa",
+      "category": "Casting",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "cd19274dbd6ab19648f8",
+      "film": "Club Kid",
+      "category": "Casting",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "77d82970c9967407334e",
+      "film": "The Debut",
+      "category": "Casting",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "a1b85b94e502db9aafaf",
+      "film": "Elsinore",
+      "category": "Casting",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "decef437287f9aace678",
+      "film": "Fjord",
+      "category": "Casting",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "cb40e2d2178e0bd9a3b6",
+      "film": "I Play Rocky",
+      "category": "Casting",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "b9613ab1645501a6f18f",
+      "film": "La Bola Negra",
+      "category": "Casting",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "9dc686d3e99a78359814",
+      "film": "The Odyssey",
+      "category": "Casting",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "dd8b7044342a275d6747",
+      "film": "Wild Horse Nine",
+      "category": "Casting",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "14aa97e9266439d20c3b",
+      "film": "All of a Sudden",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "dd18d03c8792d2978108",
+      "film": "The Bride!",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "3b5b2784ea014f68aae8",
+      "film": "Digger",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "b0c5723b773df69cec29",
+      "film": "Disclosure Day",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "7ba14db728a0dd76cee9",
+      "film": "Dune: Part Three",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "8921a82b82ae05a7ad06",
+      "film": "Fatherland",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "28fdaafbfbc268a44b96",
+      "film": "Fjord",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "2b39a0bc3c63d08fca7f",
+      "film": "The Further Misadventures of Cliff Booth",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "34363c1ce8f4cf9c2edb",
+      "film": "La Bola Negra",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "5f4a8b7df927aa7f691a",
+      "film": "The Odyssey",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "e19d15964e8ae4495661",
+      "film": "Paper Tiger",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "c0501f7049de71bcb717",
+      "film": "Primetime",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "24a94cab321538fcbe06",
+      "film": "Project Hail Mary",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "ed94353c27180c0a7268",
+      "film": "Queen at Sea",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "cedadbcf10f5d415af66",
+      "film": "Rose",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "05ff4df060cce2eef0a2",
+      "film": "Werwulf",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "bc2f0c47ee06e114a53d",
+      "film": "Wild Horse Nine",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "a7f57528c6fda893f43e",
+      "film": "Wildwood",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "279bb04267d7fa644f17",
+      "film": "You Can See Everything",
+      "category": "Cinematography",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "11729e13df853869c4da",
+      "film": "American Doctor",
+      "category": "Documentary Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "d511b47a9206cb42e9c9",
+      "film": "14th",
+      "category": "Documentary Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "ff17441dbae96beb4851",
+      "film": "A Fox Under a Pink Moon",
+      "category": "Documentary Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "66f8d75a8f14595dd941",
+      "film": "Musk",
+      "category": "Documentary Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "48a5ad664931fc782998",
+      "film": "NAZA",
+      "category": "Documentary Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "f0c2a919b5737b86a1bf",
+      "film": "Once Upon a Time in Harlem",
+      "category": "Documentary Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "a5777d389469dd2b8992",
+      "film": "One in a Million",
+      "category": "Documentary Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "3781e9ee60f50d9c3981",
+      "film": "Rehearsals for a Revolution",
+      "category": "Documentary Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "64a35ed755db56419ce4",
+      "film": "To Hold a Mountain",
+      "category": "Documentary Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "265c9d8621715ac6c1e2",
+      "film": "You Can See Everything",
+      "category": "Documentary Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "c3445a988d850a1dd87c",
+      "film": "All of a Sudden",
+      "category": "International Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "5dee8b52ad6e10ce7f07",
+      "film": "Coward",
+      "category": "International Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "87e4bac474002b45df60",
+      "film": "Fatherland",
+      "category": "International Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "697f544b261eb07428f8",
+      "film": "Fjord",
+      "category": "International Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "3d850f30924e677d871d",
+      "film": "La Bola Negra",
+      "category": "International Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "3fe874dc7ed0385d2254",
+      "film": "Minotaur",
+      "category": "International Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "8b9b326c5c2c4e7416e3",
+      "film": "Possible Love",
+      "category": "International Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "926a516a770f3fda4532",
+      "film": "Rehearsals for a Revolution",
+      "category": "International Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "6c75dbe03ccfe3603de7",
+      "film": "Rose",
+      "category": "International Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "04c52b9675a50b3eaf5d",
+      "film": "Woman Unknown",
+      "category": "International Feature Film",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "3597e15b94d3930c565c",
+      "film": "The Bride!",
+      "category": "Makeup And Hairstyling",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "45937bc1387a203d03bb",
+      "film": "Digger",
+      "category": "Makeup And Hairstyling",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "7472c0c934d69b2d96fe",
+      "film": "Dune: Part Three",
+      "category": "Makeup And Hairstyling",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "ec94d19051f637120f79",
+      "film": "Ebenezer: A Christmas Carol",
+      "category": "Makeup And Hairstyling",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "665c07286c1d60de1a2b",
+      "film": "Fatherland",
+      "category": "Makeup And Hairstyling",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "1b0f5f2ae266f51525f4",
+      "film": "The Further Misadventures of Cliff Booth",
+      "category": "Makeup And Hairstyling",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "ebb194dcfa5485651b9f",
+      "film": "Michael ",
+      "category": "Makeup And Hairstyling",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "7fad028efc5ca13739c1",
+      "film": "The Odyssey",
+      "category": "Makeup And Hairstyling",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "662e190de5b1971556a0",
+      "film": "Werwulf",
+      "category": "Makeup And Hairstyling",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "9cd2345f6822a936b1a2",
+      "film": "Wicker",
+      "category": "Makeup And Hairstyling",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "78d3f246eeae8846ed13",
+      "film": "Artificial",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "2645e898037b5ba9a4ac",
+      "film": "Coyote vs. ACME",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "c647e5a7ce83315f75fd",
+      "film": "The Debut",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "52a2137db7c9e04353c7",
+      "film": "Digger",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "2b5467191fb641f2c7f0",
+      "film": "Disclosure Day",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "7df7a952284df031d28b",
+      "film": "Dune: Part Three",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "974772ae8e85da2bbfe8",
+      "film": "The Invite",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "82049e52c342f8524bc4",
+      "film": "La Bola Negra",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "2397a8bfdc84ecb664fc",
+      "film": "Obsession",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "a331dd22adf282a21af8",
+      "film": "The Odyssey",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "1d671c24ae8a6ba2060e",
+      "film": "Project Hail Mary",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "9eaebd1fc0ea95131393",
+      "film": "Tenzing",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "43926d8afc78e2d3e608",
+      "film": "Toy Story 5",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "6364abc2add4e175cc9c",
+      "film": "Wicker",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "1eb8ffc575ad4eb208e8",
+      "film": "Wild Horse Nine",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "55fa61534d016598b9b3",
+      "film": "Wildwood",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "3ae382b03990ad50f255",
+      "film": "Wuthering Heights",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "145c127aa2007e168d5c",
+      "film": "You Can See Everything",
+      "category": "Music (Original Score)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "62444dc34f19e916e780",
+      "film": "Artificial",
+      "category": "Music (Original Song): The Saddest Song",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "0894d7b594d96598ba42",
+      "film": "Behemoth!",
+      "category": "Music (Original Song): Your God Is Sleeping",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "e3e0df27af9af28acfee",
+      "film": "By Any Means",
+      "category": "Music (Original Song): By Any Means",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "f5df3a188c16019c2380",
+      "film": "The Debut",
+      "category": "Music (Original Song): This City May Have Chewed Me Up (But It Hasn’t Spit Me Out)",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "261337fd9809779dd014",
+      "film": "The Devil Wears Prada 2",
+      "category": "Music (Original Song): Runway",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "99f108624df035b0eb14",
+      "film": "The Hunger Games: Sunrise on the Reaping",
+      "category": "Music (Original Song): Draw You Out",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "ff777d5c9ecba873fbf2",
+      "film": "La Bola Negra",
+      "category": "Music (Original Song): La Nieve",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "1a805d1c98dd615afb00",
+      "film": "The Odyssey",
+      "category": "Music (Original Song): When I’m Home",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "ff489513e16b1b4415d7",
+      "film": "Toy Story 5",
+      "category": "Music (Original Song): I Knew It, I Knew You",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "0ad431566648cd6908ed",
+      "film": "Wildwood",
+      "category": "Music (Original Song): The Better Part Of Bravery",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "fe8782dd3658fb7226cb",
+      "film": "Wuthering Heights",
+      "category": "Music (Original Song): House",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "733a3ac11b781938abca",
+      "film": "Behemoth!",
+      "category": "Sound",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "24140f6865c642a17363",
+      "film": "Digger",
+      "category": "Sound",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "e65da4ea05c0cc5dc501",
+      "film": "Disclosure Day",
+      "category": "Sound",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "f297c984e8f7e186e09b",
+      "film": "Dune: Part Three",
+      "category": "Sound",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "b4e8254a6a03e8a7da9f",
+      "film": "The Further Misadventures of Cliff Booth",
+      "category": "Sound",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "07f2acae1f20998c6a2e",
+      "film": "Michael ",
+      "category": "Sound",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "032c621638a1e2137b09",
+      "film": "The Odyssey",
+      "category": "Sound",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "224879c2068a1afebc2b",
+      "film": "Project Hail Mary",
+      "category": "Sound",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "7a9fe2b5c00c1fc1f3ef",
+      "film": "Spider-Man: Brand New Day",
+      "category": "Sound",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "f84262788bbe3dbff6ef",
+      "film": "Tuner",
+      "category": "Sound",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "13eca511e7112b99ccbe",
+      "film": "Digger",
+      "category": "Visual Effects",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "4cf6dce93e8faef91602",
+      "film": "Dune: Part Three",
+      "category": "Visual Effects",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "8050ddda63bdb2abe287",
+      "film": "Godzilla Minus Zero",
+      "category": "Visual Effects",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "11fa84807e9d4bedc660",
+      "film": "Heart of the Beast",
+      "category": "Visual Effects",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "c7de99eee86d8c1719a0",
+      "film": "The Odyssey",
+      "category": "Visual Effects",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "eeb576ad852887e2b042",
+      "film": "Project Hail Mary",
+      "category": "Visual Effects",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "7fcb6a6e714fa4989380",
+      "film": "The Sheep Detectives",
+      "category": "Visual Effects",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "ce78f3142c7dc9968eb9",
+      "film": "Spider-Man: Brand New Day",
+      "category": "Visual Effects",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "8eb7a6953e091bce7df3",
+      "film": "The Mandalorian and Grogu",
+      "category": "Visual Effects",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
+    },
+    {
+      "id": "f3d9c1a14593368987c0",
+      "film": "Wildwood",
+      "category": "Visual Effects",
+      "date": "2026-12-15",
+      "points": 5,
+      "source": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Oscar shortlists"
     },
     {
       "id": "eee0134e0b9b5060d750",
@@ -7340,6 +8528,94 @@
       "group": "Domestic box office"
     },
     {
+      "id": "cd4c979b9f3ee3c11a83",
+      "film": "Ebenezer: A Christmas Carol",
+      "category": "Domestic gross reached $19.0m",
+      "date": "2026-11-15",
+      "points": 19,
+      "source": "https://www.boxofficemojo.com/weekend/2026W46/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "35506e57b90089432325",
+      "film": "Ebenezer: A Christmas Carol",
+      "category": "No. 1 domestic weekend",
+      "date": "2026-11-15",
+      "points": 20,
+      "source": "https://www.boxofficemojo.com/weekend/2026W46/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "6cd89a9585f522e4356a",
+      "film": "Ebenezer: A Christmas Carol",
+      "category": "Domestic gross reached $32.6m",
+      "date": "2026-11-22",
+      "points": 13,
+      "source": "https://www.boxofficemojo.com/weekend/2026W47/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "9db4b821b38e4f58b611",
+      "film": "Ebenezer: A Christmas Carol",
+      "category": "Passed $25m domestic",
+      "date": "2026-11-22",
+      "points": 10,
+      "source": "https://www.boxofficemojo.com/weekend/2026W47/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "4761a7347a7844dab824",
+      "film": "Ebenezer: A Christmas Carol",
+      "category": "Domestic gross reached $47.7m",
+      "date": "2026-11-29",
+      "points": 15,
+      "source": "https://www.boxofficemojo.com/weekend/2026W48/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "5c0a40a81e0259c7453e",
+      "film": "Ebenezer: A Christmas Carol",
+      "category": "Domestic gross reached $54.4m",
+      "date": "2026-12-06",
+      "points": 7,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "e4c8c2cc58d53762f52f",
+      "film": "Ebenezer: A Christmas Carol",
+      "category": "Passed $50m domestic",
+      "date": "2026-12-06",
+      "points": 15,
+      "source": "https://www.boxofficemojo.com/weekend/2026W49/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "104f357f47e579187864",
+      "film": "Ebenezer: A Christmas Carol",
+      "category": "Domestic gross reached $60.0m",
+      "date": "2026-12-13",
+      "points": 6,
+      "source": "https://www.boxofficemojo.com/weekend/2026W50/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "34f7c88a2b9f42e4000c",
       "film": "How to Rob a Bank",
       "category": "Domestic gross reached $5.2m",
@@ -7857,6 +9133,28 @@
       "group": "Domestic box office"
     },
     {
+      "id": "b4a1534c199996b6c9c7",
+      "film": "Zero A.D.",
+      "category": "Domestic gross reached $14.4m",
+      "date": "2026-12-13",
+      "points": 14,
+      "source": "https://www.boxofficemojo.com/weekend/2026W50/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "a93d4f8468e76ffe3495",
+      "film": "Zero A.D.",
+      "category": "No. 1 domestic weekend",
+      "date": "2026-12-13",
+      "points": 20,
+      "source": "https://www.boxofficemojo.com/weekend/2026W50/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "7217ded51a1307483ec0",
       "film": "Project Hail Mary",
       "category": "Domestic gross reached $2.6m",
@@ -7914,7 +9212,7 @@
     {
       "name": "Los Angeles Film Critics",
       "date": "2026-12-06",
-      "status": "partial results available",
+      "status": "available",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
@@ -7932,7 +9230,7 @@
     {
       "name": "Oscar shortlists",
       "date": "2026-12-15",
-      "status": "awaiting source or complete results",
+      "status": "available",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
@@ -8055,55 +9353,51 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-18T20:33:27+00:00",
-      "lastSuccess": "2026-12-18T20:33:27+00:00",
+      "lastAttempt": "2026-12-18T20:40:57+00:00",
+      "lastSuccess": "2026-12-18T20:40:57+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-18T20:33:27+00:00",
-      "lastSuccess": "2026-12-18T20:33:27+00:00",
+      "lastAttempt": "2026-12-18T20:40:57+00:00",
+      "lastSuccess": "2026-12-18T20:40:57+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
-      "status": "attention",
-      "lastAttempt": "2026-12-18T20:33:27+00:00",
-      "lastSuccess": "2026-12-14T09:07:14+00:00",
-      "problems": [
-        "oscar-shortlists: HTTP Error 403: Forbidden"
-      ]
+      "status": "ok",
+      "lastAttempt": "2026-12-18T20:40:57+00:00",
+      "lastSuccess": "2026-12-18T20:40:57+00:00",
+      "problems": []
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-18T20:33:27+00:00",
-      "lastSuccess": "2026-12-18T20:33:27+00:00",
+      "lastAttempt": "2026-12-18T20:40:57+00:00",
+      "lastSuccess": "2026-12-18T20:40:57+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2026-12-18T20:33:27+00:00",
-      "lastSuccess": "2026-12-18T20:33:27+00:00",
+      "lastAttempt": "2026-12-18T20:40:57+00:00",
+      "lastSuccess": "2026-12-18T20:40:57+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "ok",
-      "lastAttempt": "2026-12-18T20:33:27+00:00",
-      "lastSuccess": "2026-12-18T20:33:27+00:00",
+      "lastAttempt": "2026-12-18T20:40:57+00:00",
+      "lastSuccess": "2026-12-18T20:40:57+00:00",
       "problems": []
     }
   ],
-  "awardsErrors": [
-    "oscar-shortlists: HTTP Error 403: Forbidden"
-  ],
+  "awardsErrors": [],
   "note": "Events are sourced calculations or historical estimates. A matching total does not prove Vulture awarded a particular event."
 }

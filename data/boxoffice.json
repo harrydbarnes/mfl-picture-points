@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T20:33:34+00:00",
+  "checkedAt": "2026-12-18T20:41:03+00:00",
   "latestWeekend": "2026-12-13",
   "source": "Box Office Mojo domestic weekend charts",
   "films": {
@@ -1354,6 +1354,72 @@
       "url": "https://www.boxofficemojo.com/release/rl3528556801/",
       "events": []
     },
+    "Ebenezer: A Christmas Carol": {
+      "score": 105,
+      "gross": 60047616,
+      "releaseDate": "2026-11-13",
+      "asOf": "2026-12-13",
+      "weeksAtNumberOne": 1,
+      "url": "https://www.boxofficemojo.com/release/rl754089985/",
+      "events": [
+        {
+          "date": "2026-11-15",
+          "label": "Domestic gross reached $19.0m",
+          "points": 19,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W46/"
+        },
+        {
+          "date": "2026-11-15",
+          "label": "No. 1 domestic weekend",
+          "points": 20,
+          "kind": "number-one",
+          "url": "https://www.boxofficemojo.com/weekend/2026W46/"
+        },
+        {
+          "date": "2026-11-22",
+          "label": "Domestic gross reached $32.6m",
+          "points": 13,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        },
+        {
+          "date": "2026-11-22",
+          "label": "Passed $25m domestic",
+          "points": 10,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W47/"
+        },
+        {
+          "date": "2026-11-29",
+          "label": "Domestic gross reached $47.7m",
+          "points": 15,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W48/"
+        },
+        {
+          "date": "2026-12-06",
+          "label": "Domestic gross reached $54.4m",
+          "points": 7,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W49/"
+        },
+        {
+          "date": "2026-12-06",
+          "label": "Passed $50m domestic",
+          "points": 15,
+          "kind": "milestone",
+          "url": "https://www.boxofficemojo.com/weekend/2026W49/"
+        },
+        {
+          "date": "2026-12-13",
+          "label": "Domestic gross reached $60.0m",
+          "points": 6,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
+        }
+      ]
+    },
     "How to Rob a Bank": {
       "score": 10,
       "gross": 10039280,
@@ -1883,6 +1949,30 @@
       "weeksAtNumberOne": 0,
       "url": "https://www.boxofficemojo.com/release/rl1214152961/",
       "events": []
+    },
+    "Zero A.D.": {
+      "score": 34,
+      "gross": 14436128,
+      "releaseDate": "2026-12-11",
+      "asOf": "2026-12-13",
+      "weeksAtNumberOne": 1,
+      "url": "https://www.boxofficemojo.com/release/rl3135209473/",
+      "events": [
+        {
+          "date": "2026-12-13",
+          "label": "Domestic gross reached $14.4m",
+          "points": 14,
+          "kind": "gross",
+          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
+        },
+        {
+          "date": "2026-12-13",
+          "label": "No. 1 domestic weekend",
+          "points": 20,
+          "kind": "number-one",
+          "url": "https://www.boxofficemojo.com/weekend/2026W50/"
+        }
+      ]
     },
     "Project Hail Mary": {
       "score": 2,
