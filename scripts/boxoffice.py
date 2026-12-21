@@ -61,8 +61,20 @@ def release_date(url):
 def main():
  scores=json.loads((ROOT/'data/scores.json').read_text())['scores'];names={}
  for name in scores:names.setdefault(norm(name),[]).append(name)
- weeks=week_urls(dt.datetime.now(dt.timezone.utc).date())
+ today=dt.datetime.now(dt.timezone.utc).date()
+ weeks=week_urls(today)
  if not weeks:raise ValueError('No completed weekends in scoring period')
+ weekend_cache_path=ROOT/'data/weekend_cache.json'
+ weekend_cache=json.loads(weekend_cache_path.read_text()) if weekend_cache_path.exists() else {}
+ cutoff=today-dt.timedelta(days=21)
+ def load_week(item):
+  sunday,url=item
+  code=weekend_code(sunday)
+  if sunday<cutoff and code in weekend_cache and len(weekend_cache[code])>=5:
+   return weekend_cache[code]
+  rows=chart(item)
+  if sunday<cutoff:weekend_cache[code]=rows
+  return rows
  try:
   latest_chart=chart(weeks[-1])
  except (ValueError,urllib.error.HTTPError) as exc:
@@ -71,7 +83,7 @@ def main():
   print('Latest weekend chart not yet available; using prior weekend:',weeks[-1][0].isoformat(),str(exc),file=sys.stderr)
   weeks=weeks[:-1];latest_chart=None
  prior_weeks=weeks[:-1] if latest_chart is not None else weeks
- with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:charts=list(ex.map(chart,prior_weeks))
+ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:charts=list(ex.map(load_week,prior_weeks))
  if latest_chart is not None:charts.append(latest_chart)
  observed={}
  for rows in charts:
@@ -110,7 +122,9 @@ def main():
   films[name]={'score':score,'gross':gross,'releaseDate':opened,'asOf':last['week'],'weeksAtNumberOne':len(ranks),'url':url,'events':events}
  out={'checkedAt':dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'),'latestWeekend':weeks[-1][0].isoformat(),'source':'Box Office Mojo domestic weekend charts','films':films,'awaitingReleaseDate':len(urls[:35])-sum(1 for u in urls[:35] if u in cache)}
  (ROOT/'data/boxoffice.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n');cache_path.write_text(json.dumps(cache,sort_keys=True,indent=2)+'\n')
- print('Box office calculated for',len(films),'films through',out['latestWeekend'],'; release dates cached:',len(cache))
+ new_wc=json.dumps(weekend_cache,sort_keys=True,separators=(',',':'))
+ if not weekend_cache_path.exists() or weekend_cache_path.read_text()!=new_wc:weekend_cache_path.write_text(new_wc+'\n')
+ print('Box office calculated for',len(films),'films through',out['latestWeekend'],'; release dates cached:',len(cache),'; weekends cached:',len(weekend_cache))
 if __name__=='__main__':
  try:main()
  except Exception as e:print('Box office update failed; retaining prior data:',e,file=sys.stderr);sys.exit(1)

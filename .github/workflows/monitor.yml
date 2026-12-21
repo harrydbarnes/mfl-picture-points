@@ -24,7 +24,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          stamp=$(gh api "repos/$GITHUB_REPOSITORY/contents/data/scores.json" --jq .content | base64 --decode | jq -r .checkedAt)
+          stamp=$(gh run list -R "$GITHUB_REPOSITORY" --workflow update.yml --status success --limit 1 --json updatedAt --jq '.[0].updatedAt // empty')
+          if [ -z "$stamp" ]; then
+            stamp=$(gh api "repos/$GITHUB_REPOSITORY/contents/data/scores.json" --jq .content | base64 --decode | jq -r .checkedAt)
+          fi
           age=$(( $(date +%s) - $(date -d "$stamp" +%s) ))
           if (( age > 3600 )); then
             active=$(gh run list -R "$GITHUB_REPOSITORY" --workflow update.yml --limit 5 --json status --jq '[.[] | select(.status != "completed")] | length')

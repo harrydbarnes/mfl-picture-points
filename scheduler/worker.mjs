@@ -12,7 +12,7 @@ export async function check(env, request = fetch, now = Date.now()) {
     return res;
   }
   const {workflow_runs:runs} = await (await api('runs?branch=main&per_page=5')).json();
-  if(runs.some(r=>r.status!=='completed'||now-Date.parse(r.created_at)<14*60000)) return 'recent';
+  if(runs.some(r=>r.status!=='completed'||now-Date.parse(r.created_at)<14*60000||(r.conclusion==='success'&&now-Date.parse(r.updated_at||r.created_at)<35*60000))) return 'recent';
   await api('dispatches',{method:'POST',body:JSON.stringify({ref:'main'})});
   return 'requested';
 }

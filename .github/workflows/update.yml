@@ -3,10 +3,11 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '7 * * * *'
-    - cron: '22 * * * *'
-    - cron: '37 * * * *'
-    - cron: '52 * * * *'
+    - cron: '11 * * * *'
+    - cron: '41 * * * *'
+    # Extra afternoon triggers on Metacritic (Jan 4) and Letterboxd (Mar 1) scoring days (ET).
+    - cron: '5 17,19,21 4 1 *'
+    - cron: '5 17,19,21 1 3 *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,12 +19,16 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.save.outputs.deploy }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install numpy==2.2.6 scipy==1.15.3 lxml==5.4.0
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
       - run: node tests/test_breakdown.cjs
       - run: node tests/test_feed.cjs
       - run: node tests/test_share.cjs
@@ -41,6 +46,7 @@ jobs:
       - run: python tests/test_ledger.py
       - run: python tests/test_source_health.py
       - run: python tests/test_monitor.py
+      - run: python tests/test_should_commit.py
       - run: python tests/test_notifications.py
       - run: python tests/test_mystic_ball.py
       - run: node tests/test_notification_worker.mjs
@@ -61,18 +67,30 @@ jobs:
         run: |
           python -c 'import json; d=json.load(open("data/source_health.json")); print("\n".join("{}: {}".format(x["label"], x["status"]) for x in d["sources"]))' >> "$GITHUB_STEP_SUMMARY"
       - name: Save updated data
+        id: save
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           test -f data/rating_inputs.json || printf '{}\n' > data/rating_inputs.json
           python scripts/dashboard.py
-          git add data/history.json data/scores.json data/teams.json.gz data/critics.json data/boxoffice.json data/release_cache.json data/future_awards.json data/source_health.json data/ledger.json data/rating_snapshots.json data/rating_inputs.json data/mystic-ball-inputs.json data/mystic-ball-predictions.json
-          git diff --cached --quiet || (git commit -m 'Update leaderboard scores' && git push)
+          DATA_FILES="data/history.json data/forecast_history.json data/scores.json data/teams.json.gz data/critics.json data/boxoffice.json data/release_cache.json data/weekend_cache.json data/future_awards.json data/source_health.json data/ledger.json data/rating_snapshots.json data/rating_inputs.json data/mystic-ball-inputs.json data/mystic-ball-predictions.json"
+          if python scripts/should_commit.py $DATA_FILES; then
+            git add $DATA_FILES
+            git diff --cached --quiet || (git commit -m 'Update leaderboard scores' && git push)
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping timestamp-only commit and Pages deploy."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-pages-artifact@v3
+        if: steps.save.outputs.deploy == 'true'
         with:
           path: .
   deploy:
     needs: update
+    if: needs.update.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

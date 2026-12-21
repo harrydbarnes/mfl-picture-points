@@ -1,6 +1,6 @@
 import {check} from './worker.mjs';
 import assert from 'node:assert/strict';
-for(const [age,runs,result] of [[1,[],'fresh'],[60,[{status:'queued'}],'recent'],[60,[],'requested']]){
+for(const [age,runs,result] of [[1,[],'fresh'],[60,[{status:'queued'}],'recent'],[60,[{status:'completed',conclusion:'success',updated_at:new Date(-10*60000).toISOString()}],'recent'],[60,[],'requested']]){
  let posts=0;
  const request=async(url,opts)=>{
   if(url.includes('github.io')){assert.equal(opts,undefined);return Response.json({checked:new Date(-60000*age)})}
