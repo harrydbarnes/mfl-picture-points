@@ -35,18 +35,51 @@ function pulse(){
  if(changed.length)root.append(el('p','change','Since your last visit · '+changed.map(n=>n+' '+fmtSigned(state.data.scores[n]-state.previous[n])).join(' · ')));
  if(!state.cached)cache(':visit',state.data.scores);
 }
+let chartMode='points';
+function currentSnapshots(){
+ if(typeof PictureRecap!=='undefined'){
+  return PictureRecap.compactSnapshots(historyRows,state.data?.scores,state.data?.leaderboardUpdated,state.data?.checkedAt);
+ }
+ return historyRows;
+}
 function trend(peers){
  const root=$('#trend');root.replaceChildren();if(!peers.length)return;
- const section=el('details','history');section.append(el('summary','','League history & gaps'));
- const week=historyRows.filter(x=>Date.parse(x.time)<=Date.now()-604800000).at(-1);
- const prior=week||historyRows[0];
- section.append(el('p','help',prior?'Since '+date(prior.time)+' · Current line-ups applied to recorded scores':'History begins with the next refresh.'));
+ const snapshots=currentSnapshots();
+ const section=el('details','history');section.open=snapshots.length>1;
+ section.append(el('summary','','League history & gaps'));
  const own=peers.find(r=>sameTeam(r,state.team));
+ const link=new URL('./',location.href);link.searchParams.set('league',activeLeague());
+ if(typeof PictureRecap!=='undefined'&&snapshots.length>1){
+  const series=PictureRecap.seasonSeriesData(peers,snapshots,own,teamFilms,activeLeague(),link.href,10);
+  const head=el('div','chart-head');
+  head.append(el('p','help',series.dateRange+' · '+snapshots.length+' official snapshots · current line-ups applied to recorded scores'));
+  const toggle=el('div','mode-switch chart-switch');toggle.setAttribute('role','group');toggle.setAttribute('aria-label','History chart mode');
+  const btnPts=el('button','mode-btn'+(chartMode==='points'?' active':''),'Points');btnPts.type='button';btnPts.setAttribute('aria-pressed',String(chartMode==='points'));
+  const btnRank=el('button','mode-btn'+(chartMode==='rank'?' active':''),'Rank');btnRank.type='button';btnRank.setAttribute('aria-pressed',String(chartMode==='rank'));
+  const canvas=el('canvas','season-chart');canvas.width=1080;canvas.height=520;canvas.setAttribute('role','img');
+  canvas.setAttribute('aria-label',activeLeague()+' '+(chartMode==='rank'?'rank':'points')+' history from '+series.dateRange);
+  const drawChart=()=>{
+   const ctx=canvas.getContext('2d');if(!ctx)return;
+   PictureRecap.drawSeasonChartFrame(ctx,canvas.width,canvas.height,series,chartMode,1,true);
+   btnPts.classList.toggle('active',chartMode==='points');btnPts.setAttribute('aria-pressed',String(chartMode==='points'));
+   btnRank.classList.toggle('active',chartMode==='rank');btnRank.setAttribute('aria-pressed',String(chartMode==='rank'));
+   canvas.setAttribute('aria-label',activeLeague()+' '+(chartMode==='rank'?'rank':'points')+' history from '+series.dateRange);
+  };
+  btnPts.onclick=()=>{chartMode='points';drawChart()};
+  btnRank.onclick=()=>{chartMode='rank';drawChart()};
+  toggle.append(btnPts,btnRank);head.append(toggle);
+  section.append(head,canvas);
+  drawChart();
+ }else{
+  const week=historyRows.filter(x=>Date.parse(x.time)<=Date.now()-604800000).at(-1);
+  const prior=week||historyRows[0];
+  section.append(el('p','help',prior?'Since '+date(prior.time)+' · Current line-ups applied to recorded scores':'History begins with the next refresh.'));
+ }
+ const week=snapshots.filter(x=>Date.parse(x.date||x.time)<=Date.now()-604800000).at(-1);
+ const prior=week||snapshots[0];
  for(const [i,r] of peers.slice(0,Math.max(10,state.shown)).entries()){
  const names=teamFilms(r),past=totalAt(names,prior?.scores);
  const line=el('div','trail');line.append(el('strong','',r.displayName),el('span','',fmtPts(r.score)+(past===null?'':' · '+fmtSigned(r.score-past))));
- const values=historyRows.map(h=>totalAt(names,h.scores)).filter(x=>x!==null);
- if(values.length>1){const graph=el('div','bars');const max=Math.max(...values,1);for(const v of values.slice(-40)){const bar=el('i');bar.style.height=Math.max(2,v/max*30)+'px';bar.title=fmtPts(v);graph.append(bar)}line.append(graph)}
  const prev=prior&&peers.map(t=>totalAt(teamFilms(t),prior.scores));
  const move=prev&&prev.every(Number.isFinite)?1+prev.filter(x=>x>past).length-(1+peers.filter(x=>x.score>r.score).length):null;
  line.append(el('small','', (move==null?'':'Rank '+fmtSigned(move)+' · ')+(i?'Gap to first '+fmtPts(peers[0].score-r.score)+' · To previous '+fmtPts(peers[i-1].score-r.score):'Leader')));
