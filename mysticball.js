@@ -164,7 +164,7 @@
 
   function rankMiniLeague(peers, scores, predictions, teamFilmsFn) {
     const index = indexPredictions(predictions);
-    const officialSorted = [...peers].sort((a, b) => b.score - a.score || a.ranking - b.ranking);
+    const officialSorted = peers.toSorted((a, b) => b.score - a.score || a.ranking - b.ranking);
     const officialRankByTeam = new Map();
     let previousRank=0;officialSorted.forEach((peer,i) => {
       if(!i||peer.score!==officialSorted[i-1].score)previousRank=i+1;const rank=previousRank;

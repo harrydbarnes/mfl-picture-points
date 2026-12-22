@@ -93,7 +93,7 @@
   }
 
   function rankByScore(items, key) {
-    const sorted = [...items].sort((a, b) => b[key] - a[key]);
+    const sorted = items.toSorted((a, b) => b[key] - a[key]);
     const ranks = new Map();
     for (let i = 0; i < sorted.length; i++) {
       const r = i > 0 && sorted[i][key] === sorted[i - 1][key] ? ranks.get(sorted[i - 1]) : i + 1;
@@ -257,7 +257,7 @@
     // Compute full-league ranks at every snapshot index so ranks match the real table.
     const rankTables = list.map((_, idx) => {
       const valid = basePeers.filter((p) => Number.isFinite(p.values[idx]));
-      const sorted = [...valid].sort((a, b) => b.values[idx] - a.values[idx]);
+      const sorted = valid.toSorted((a, b) => b.values[idx] - a.values[idx]);
       const map = new Map();
       for (let i = 0; i < sorted.length; i++) {
         const r = i > 0 && sorted[i].values[idx] === sorted[i - 1].values[idx] ? map.get(sorted[i - 1]) : i + 1;
@@ -266,7 +266,7 @@
       return map;
     });
 
-    const sortedAll = [...basePeers].sort((a, b) => b.latestScore - a.latestScore || a.name.localeCompare(b.name));
+    const sortedAll = basePeers.toSorted((a, b) => b.latestScore - a.latestScore || a.name.localeCompare(b.name));
     let selected = sortedAll.slice(0, maxTeams);
     const mineEntry = sortedAll.find((p) => p.mine);
     if (mineEntry && !selected.includes(mineEntry)) {
@@ -583,7 +583,7 @@
   }
 
   function resolveLabelPositions(items, minGap, minY, maxY) {
-    const sorted = [...items].sort((a, b) => a.y - b.y);
+    const sorted = items.toSorted((a, b) => a.y - b.y);
     for (let i = 1; i < sorted.length; i++) {
       if (sorted[i].y - sorted[i - 1].y < minGap) {
         sorted[i].y = sorted[i - 1].y + minGap;
@@ -799,7 +799,7 @@
     const reveal = easeOutCubic(clamp01(t));
     const maxX = padL + reveal * chartW;
 
-    const orderedTeams = [...series.teams].sort((a, b) => Number(a.mine) - Number(b.mine));
+    const orderedTeams = series.teams.toSorted((a, b) => Number(a.mine) - Number(b.mine));
     const endLabels = [];
 
     for (const team of orderedTeams) {

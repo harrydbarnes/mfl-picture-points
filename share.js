@@ -98,16 +98,18 @@ async function shareOrCopyFile(blob,filename,mime,title,text,url){
  const message=shared?(copied?'Shared and copied to clipboard.':'Share opened.'):copied?'Image copied to clipboard.':cancelled?'Share cancelled.':mime==='image/png'?'Your browser could not open image sharing or copy the image.':'Ready to share or download.';
  return {message,shared,copied,cancelled};
 }
+function cleanupSharePreview(){
+ if(previewState?.objectUrl){URL.revokeObjectURL(previewState.objectUrl);previewState.objectUrl=null}
+ previewState=null;
+}
 function closeSharePreview(){
  const modal=$('#sharePreviewModal');if(!modal)return;
- if(previewState?.objectUrl){URL.revokeObjectURL(previewState.objectUrl);previewState.objectUrl=null}
- modal.hidden=true;
- previewState=null;
+ if(typeof modal.close==='function'&&modal.open){modal.close()}else{modal.hidden=true;cleanupSharePreview()}
 }
 async function renderSharePreview(kind){
  const modal=$('#sharePreviewModal');if(!modal)return false;
  const body=$('#sharePreviewMedia'),controls=$('#sharePreviewControls'),titleEl=$('#sharePreviewTitle'),msgEl=$('#sharePreviewMsg'),dl=$('#sharePreviewDownload'),go=$('#sharePreviewGo');
- modal.hidden=false;
+ if(typeof modal.showModal==='function'){if(!modal.open)modal.showModal()}else{modal.hidden=false}
  if(previewState?.objectUrl){URL.revokeObjectURL(previewState.objectUrl);previewState.objectUrl=null}
  body.replaceChildren(el('p','help','Rendering preview…'));
  msgEl.textContent='';
@@ -187,18 +189,23 @@ async function renderSharePreview(kind){
  }
  return true;
 }
-function closeShareMenu(){const menu=$('#shareMenu');menu.hidden=true;$('#shareLeague').setAttribute('aria-expanded','false')}
-$('#shareLeague').onclick=()=>{const menu=$('#shareMenu');menu.hidden=!menu.hidden;$('#shareLeague').setAttribute('aria-expanded',String(!menu.hidden))};
-document.addEventListener('click',e=>{
- if(!e.target.closest('.share-wrap'))closeShareMenu();
- if(e.target?.id==='sharePreviewModal')closeSharePreview();
-});
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){
-  if($('#sharePreviewModal')&&!$('#sharePreviewModal').hidden){closeSharePreview();return}
-  if(!$('#shareMenu').hidden){closeShareMenu();$('#shareLeague').focus()}
+function closeShareMenu(){
+ const menu=$('#shareMenu');if(!menu)return;
+ if(typeof menu.hidePopover==='function'){try{if(menu.matches?.(':popover-open'))menu.hidePopover()}catch{}}
+ else{menu.hidden=true;$('#shareLeague')?.setAttribute?.('aria-expanded','false')}
+}
+const previewDialog=$('#sharePreviewModal');
+if(previewDialog&&typeof previewDialog.addEventListener==='function'){
+ previewDialog.addEventListener('close',cleanupSharePreview);
+ if(typeof HTMLDialogElement!=='undefined'&&!('closedBy' in HTMLDialogElement.prototype)){
+  previewDialog.addEventListener('click',e=>{
+   if(e.target!==previewDialog)return;
+   const rect=previewDialog.getBoundingClientRect();
+   const inside=rect.top<=e.clientY&&e.clientY<=rect.top+rect.height&&rect.left<=e.clientX&&e.clientX<=rect.left+rect.width;
+   if(!inside)previewDialog.close();
+  });
  }
-});
+}
 const closePreviewBtn=$('#sharePreviewClose');
 if(closePreviewBtn)closePreviewBtn.onclick=closeSharePreview;
 const goPreviewBtn=$('#sharePreviewGo');
