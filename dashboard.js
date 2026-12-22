@@ -9,7 +9,7 @@ function pulse(){
  const root=$('#pulse');root.replaceChildren();
  const saved=state.films.length>0;
  document.body.classList.toggle('returning',saved);
- const stale=Date.now()-Date.parse(state.data.checkedAt)>3600000;
+ const stale=Date.now()-Date.parse(state.data.checkedAt)>21600000;
  const status=el('div','fresh'+(stale?' late':''), 'Vulture · '+(state.data.leaderboardUpdated||'date unknown')+'   /   '+(stale?'Refresh delayed · Last checked ':'Last checked ')+timestamp(state.data.checkedAt));
  const retry=el('button','text-button',manualRefreshPending?'Checking…':'Check for updates');
  retry.disabled=manualRefreshPending;
