@@ -1,9 +1,9 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-22T15:50:44+00:00",
+  "checkedAt": "2026-12-22T18:06:49+00:00",
   "leaderboardUpdated": "December 15, 2026",
   "leaderboardUrl": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
-  "teamCount": 29932,
+  "teamCount": 29967,
   "scores": {
     "14th": 5,
     "28 Years Later: The Bone Temple": 5,
@@ -21,10 +21,10 @@
     "Animals": 0,
     "Artificial": 100,
     "Atonement": 30,
-    "Avengers: Doomsday": 0,
+    "Avengers: Doomsday": 515,
     "Backrooms": 45,
     "Bedford Park": 25,
-    "Behemoth!": 95,
+    "Behemoth!": 96,
     "Being Heumann": 40,
     "Bitter Christmas": 0,
     "Blue Heron": 45,
@@ -39,7 +39,7 @@
     "Cliffhanger": 0,
     "Closing Night": 0,
     "Closure": 25,
-    "Club Kid": 149,
+    "Club Kid": 150,
     "Couture": 0,
     "Coward": 5,
     "Coyote vs. ACME": 45,
@@ -48,8 +48,8 @@
     "Disclosure Day": 45,
     "Don't Say Good Luck": 0,
     "Drummer Boy": 21,
-    "Dune: Part Three": 125,
-    "Ebenezer: A Christmas Carol": 110,
+    "Dune: Part Three": 243,
+    "Ebenezer: A Christmas Carol": 113,
     "Elsinore": 108,
     "Everest: The Other Side": 17,
     "Evil Dead Burn": 0,
@@ -57,7 +57,7 @@
     "Famous": 0,
     "Fatherland": 90,
     "Fjord": 96,
-    "Focker-in-Law": 88,
+    "Focker-in-Law": 94,
     "Forgotten Island": 0,
     "Free Leonard Peltier": 0,
     "Fuze": 0,
@@ -65,19 +65,19 @@
     "Gail Daughtry and the Celebrity Sex Pass": 0,
     "Gentle Monster": 15,
     "Ghost Soldier": 15,
-    "Godzilla Minus Zero": 144,
+    "Godzilla Minus Zero": 145,
     "Heart of the Beast": 20,
     "Heartland": 0,
     "Her Private Hell": 0,
     "Hershey": 11,
-    "Hexed": 57,
+    "Hexed": 75,
     "Hokum": 0,
     "Hope": 0,
     "Hoppers": 5,
     "How to Make a Killing": 0,
     "How to Rob a Bank": 10,
     "I Love Boosters": 15,
-    "I Play Rocky": 172,
+    "I Play Rocky": 173,
     "I Swear": 0,
     "I Want Your Sex": 0,
     "Idiots": 0,
@@ -89,7 +89,7 @@
     "Is God Is": 35,
     "Jane Elliott Against the World": 0,
     "Jimmy": 5,
-    "Josephine": 130,
+    "Josephine": 131,
     "Jumanji: Open World": 0,
     "Klara and the Sun": 1,
     "La Bola Negra": 304,
@@ -165,7 +165,7 @@
     "The Angry Birds Movie 3": 0,
     "The Boy in the Iron Box": 0,
     "The Bride!": 10,
-    "The Cat in the Hat": 84,
+    "The Cat in the Hat": 85,
     "The Christophers": 25,
     "The Death of Robin Hood": 0,
     "The Debut": 265,
@@ -173,11 +173,11 @@
     "The Dog Stars": 0,
     "The Drama": 25,
     "The End of Oak Street": 0,
-    "The Further Misadventures of Cliff Booth": 41,
+    "The Further Misadventures of Cliff Booth": 42,
     "The Gallerist": 0,
     "The History of Concrete": 10,
     "The Housewife": 0,
-    "The Hunger Games: Sunrise on the Reaping": 484,
+    "The Hunger Games: Sunrise on the Reaping": 496,
     "The Incomer": 0,
     "The Invite": 365,
     "The Last First: Winter K2": 0,
@@ -212,19 +212,131 @@
     "Union Town": 0,
     "Verity": 136,
     "Victorian Psycho": 1,
-    "Violent Night 2": 13,
+    "Violent Night 2": 15,
     "Way of the Warrior Kid": 0,
     "Werwulf": 10,
     "Whalefall": 17,
     "Wicker": 85,
-    "Wild Horse Nine": 327,
+    "Wild Horse Nine": 328,
     "Wildwood": 161,
     "Woman Unknown": 5,
     "Wuthering Heights": 15,
     "You Can See Everything": 333,
-    "Zero A.D.": 34
+    "Zero A.D.": 42
   },
   "changes": [
+    {
+      "film": "Zero A.D.",
+      "delta": 8,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 34,
+      "after": 42
+    },
+    {
+      "film": "Wild Horse Nine",
+      "delta": 1,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 327,
+      "after": 328
+    },
+    {
+      "film": "Violent Night 2",
+      "delta": 2,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 13,
+      "after": 15
+    },
+    {
+      "film": "The Hunger Games: Sunrise on the Reaping",
+      "delta": 12,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 484,
+      "after": 496
+    },
+    {
+      "film": "The Further Misadventures of Cliff Booth",
+      "delta": 1,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 41,
+      "after": 42
+    },
+    {
+      "film": "The Cat in the Hat",
+      "delta": 1,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 84,
+      "after": 85
+    },
+    {
+      "film": "Josephine",
+      "delta": 1,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 130,
+      "after": 131
+    },
+    {
+      "film": "I Play Rocky",
+      "delta": 1,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 172,
+      "after": 173
+    },
+    {
+      "film": "Hexed",
+      "delta": 18,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 57,
+      "after": 75
+    },
+    {
+      "film": "Godzilla Minus Zero",
+      "delta": 1,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 144,
+      "after": 145
+    },
+    {
+      "film": "Focker-in-Law",
+      "delta": 6,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 88,
+      "after": 94
+    },
+    {
+      "film": "Ebenezer: A Christmas Carol",
+      "delta": 3,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 110,
+      "after": 113
+    },
+    {
+      "film": "Dune: Part Three",
+      "delta": 118,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 125,
+      "after": 243
+    },
+    {
+      "film": "Club Kid",
+      "delta": 1,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 149,
+      "after": 150
+    },
+    {
+      "film": "Behemoth!",
+      "delta": 1,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 95,
+      "after": 96
+    },
+    {
+      "film": "Avengers: Doomsday",
+      "delta": 515,
+      "date": "2026-12-22T18:06:49+00:00",
+      "before": 0,
+      "after": 515
+    },
     {
       "film": "Zero A.D.",
       "delta": 34,
