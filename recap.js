@@ -143,19 +143,27 @@
     return { rows: trimmed, omittedCount: teams.length - trimmed.length, includesMineOutside: true };
   }
 
-  function weeklyRecapData(peers, snapshots, myTeam, teamFilms, leagueName, url, nowMs) {
-    const now = Number.isFinite(nowMs) ? nowMs : Date.now();
+  function weeklyRecapData(peers, snapshots, myTeam, teamFilms, leagueName, url, optsOrNow) {
+    const opts = typeof optsOrNow === 'object' && optsOrNow !== null ? optsOrNow : { nowMs: optsOrNow };
+    const timeframe = opts.timeframe === 'last' || opts.timeframe === 'season' ? opts.timeframe : 'week';
+    const now = Number.isFinite(opts.nowMs) ? opts.nowMs : Date.now();
     const list = snapshots || [];
     const latest = list.length ? list[list.length - 1] : null;
     const latestMs = latest ? (parseDate(latest.date || latest.time)?.getTime() ?? now) : now;
-    const targetMs = latestMs - 7 * 86400000;
     let prior = null;
     if (list.length > 1) {
-      const older = list.filter((s) => {
-        const ms = parseDate(s.date || s.time)?.getTime();
-        return Number.isFinite(ms) && ms <= targetMs;
-      });
-      prior = older.length ? older[older.length - 1] : list[0];
+      if (timeframe === 'season') {
+        prior = list[0];
+      } else if (timeframe === 'last') {
+        prior = list[list.length - 2];
+      } else {
+        const targetMs = latestMs - 7 * 86400000;
+        const older = list.filter((s) => {
+          const ms = parseDate(s.date || s.time)?.getTime();
+          return Number.isFinite(ms) && ms <= targetMs;
+        });
+        prior = older.length ? older[older.length - 1] : list[0];
+      }
       if (prior === latest) prior = list[list.length - 2];
     }
 
@@ -194,15 +202,32 @@
       })
       .sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
 
+    const risers = teams.filter((t) => Number.isFinite(t.rankDelta) && t.rankDelta > 0)
+      .sort((a, b) => b.rankDelta - a.rankDelta || (b.scoreDelta || 0) - (a.scoreDelta || 0));
+    const topRiser = risers.length ? { name: risers[0].name, rankDelta: risers[0].rankDelta } : null;
+
+    const scorers = teams.filter((t) => Number.isFinite(t.scoreDelta) && t.scoreDelta > 0)
+      .sort((a, b) => b.scoreDelta - a.scoreDelta || a.rank - b.rank);
+    const topScorer = scorers.length ? { name: scorers[0].name, scoreDelta: scorers[0].scoreDelta } : null;
+
     const fromDate = prior ? shortDate(prior.date || prior.time, false) : '';
     const toDate = latest ? shortDate(latest.date || latest.time, true) : shortDate(new Date(now), true);
     const spanDays = prior && latest ? Math.round((parseDate(latest.date || latest.time) - parseDate(prior.date || prior.time)) / 86400000) : 0;
     const dateRange = prior ? `${fromDate} – ${toDate}` : `As of ${toDate}`;
     const hasChanges = teams.some((t) => (t.scoreDelta || 0) !== 0 || (t.rankDelta || 0) !== 0);
+    const badgeLabel = !prior
+      ? 'STANDINGS'
+      : timeframe === 'season'
+        ? 'SEASON RECAP'
+        : timeframe === 'last'
+          ? 'LATEST UPDATE'
+          : 'WEEKLY RECAP';
 
     return {
       name: leagueName,
       url,
+      timeframe,
+      badgeLabel,
       fromDate,
       toDate,
       fromDay: prior ? isoDay(prior.date || prior.time) : '',
@@ -212,6 +237,8 @@
       dateRange,
       hasHistory: !!prior,
       hasChanges,
+      topRiser,
+      topScorer,
       snapshotCount: list.length,
       teams,
     };
@@ -369,7 +396,7 @@
     ctx.textAlign = 'left';
     ctx.fillText('✳  PICTURE POINTS', pad, Math.round(62 * s));
 
-    const badgeText = recap.hasHistory ? 'WEEKLY RECAP' : 'STANDINGS';
+    const badgeText = recap.badgeLabel || (recap.hasHistory ? 'WEEKLY RECAP' : 'STANDINGS');
     ctx.font = `700 ${Math.round(18 * s)}px "DM Sans", sans-serif`;
     const bw = typeof ctx.measureText === 'function' ? ctx.measureText(badgeText).width + 28 * s : 170 * s;
     fillRoundRect(ctx, w - pad - bw, Math.round(36 * s), bw, Math.round(36 * s), 18 * s, BRAND.limeStrong);
@@ -430,8 +457,14 @@
       ctx.restore();
     }
 
+    const calloutParts = [];
+    if (recap.hasHistory && recap.topRiser) calloutParts.push(`Biggest riser: ${recap.topRiser.name} (▲${recap.topRiser.rankDelta})`);
+    if (recap.hasHistory && recap.topScorer) calloutParts.push(`Top scorer: ${recap.topScorer.name} (+${Number(recap.topScorer.scoreDelta).toLocaleString('en-GB')} pts)`);
+    const calloutText = calloutParts.join('  ·  ');
+    const calloutH = calloutText ? Math.round(52 * s) : 0;
+
     const listTop = Math.round(228 * s) + summaryOffset;
-    const footerH = Math.round(92 * s);
+    const footerH = Math.round(92 * s) + calloutH;
     const availH = h - listTop - footerH;
     const rowH = Math.min(Math.round(84 * s), Math.max(Math.round(52 * s), Math.floor(availH / Math.max(rows.length, 1))));
     const maxScore = Math.max(1, ...rows.map((r) => Math.max(r.score || 0, r.prevScore || 0)));
@@ -520,6 +553,20 @@
       ctx.textAlign = 'left';
     }
 
+    // Callout highlight strip (fades in with badges).
+    if (calloutText) {
+      ctx.save();
+      ctx.globalAlpha = t >= 0.999 ? 1 : badgeAlpha;
+      const cy = h - Math.round(126 * s);
+      fillRoundRect(ctx, pad, cy, w - pad * 2, Math.round(42 * s), 8 * s, BRAND.lime);
+      ctx.fillStyle = BRAND.green;
+      ctx.font = `700 ${Math.round(18 * s)}px "DM Sans", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText(trimText(ctx, calloutText, w - pad * 2 - Math.round(24 * s)), w / 2, cy + Math.round(27 * s));
+      ctx.textAlign = 'left';
+      ctx.restore();
+    }
+
     // Footer.
     const footY = h - Math.round(52 * s);
     ctx.fillStyle = BRAND.subtle;
@@ -561,7 +608,26 @@
     return sorted;
   }
 
-  function drawSeasonChartFrame(ctx, w, h, series, mode = 'points', t = 1, interactive = false) {
+  function nearestSnapshotIndex(series, xPx, w, interactive = true) {
+    const nPts = series?.dates?.length || 0;
+    if (nPts < 2) return -1;
+    const s = w / 1080;
+    const padL = Math.round((interactive ? 56 : 122) * s);
+    const padR = Math.round((interactive ? 174 : 288) * s);
+    const chartW = w - padL - padR;
+    const minTs = series.timestamps[0];
+    const maxTs = series.timestamps[nPts - 1];
+    let best = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < nPts; i++) {
+      const px = maxTs > minTs ? padL + ((series.timestamps[i] - minTs) / (maxTs - minTs)) * chartW : padL + (i / (nPts - 1)) * chartW;
+      const dist = Math.abs(px - xPx);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+    }
+    return best;
+  }
+
+  function drawSeasonChartFrame(ctx, w, h, series, mode = 'points', t = 1, interactive = false, selectedIndex = -1) {
     const s = w / 1080;
     const isRank = mode === 'rank';
     const marginX = Math.round(56 * s);
@@ -714,6 +780,20 @@
       ctx.fillText(series.labels[i], xAt(i), padT + chartH + Math.round(28 * s));
     }
     ctx.textAlign = 'left';
+
+    // Interactive hover/tap guide line.
+    if (selectedIndex >= 0 && selectedIndex < nPts) {
+      const sx = xAt(selectedIndex);
+      ctx.save();
+      ctx.strokeStyle = BRAND.green;
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = Math.max(1.5, Math.round(2 * s));
+      ctx.beginPath();
+      ctx.moveTo(sx, padT);
+      ctx.lineTo(sx, padT + chartH);
+      ctx.stroke();
+      ctx.restore();
+    }
 
     // Reveal progress left-to-right.
     const reveal = easeOutCubic(clamp01(t));
@@ -1100,6 +1180,7 @@
     pickDisplayTeams,
     drawRecapFrame,
     drawSeasonChartFrame,
+    nearestSnapshotIndex,
     encodeGif,
     renderRecapClip,
     renderSeasonClip,
