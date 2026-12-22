@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T19:56:23+00:00",
+  "generatedAt": "2026-12-22T01:18:33+00:00",
   "leaderboardDate": "December 15, 2026",
   "events": [
     {
@@ -8198,9 +8198,9 @@
       "group": "Domestic box office"
     },
     {
-      "id": "b926a181622869c29fd4",
+      "id": "12652d8896b67209ead5",
       "film": "The Cat in the Hat",
-      "category": "Domestic gross reached $60.6m",
+      "category": "Domestic gross reached $60.2m",
       "date": "2026-12-20",
       "points": 1,
       "source": "https://www.boxofficemojo.com/weekend/2026W51/",
@@ -8660,9 +8660,9 @@
       "group": "Domestic box office"
     },
     {
-      "id": "92ec82d043c19d70a939",
+      "id": "7516805ec3bd701d8b36",
       "film": "Ebenezer: A Christmas Carol",
-      "category": "Domestic gross reached $63.1m",
+      "category": "Domestic gross reached $63.2m",
       "date": "2026-12-20",
       "points": 3,
       "source": "https://www.boxofficemojo.com/weekend/2026W51/",
@@ -8946,11 +8946,11 @@
       "group": "Domestic box office"
     },
     {
-      "id": "d5c3bf2a15a166f731e1",
+      "id": "c09b726bc450dd728a64",
       "film": "The Hunger Games: Sunrise on the Reaping",
-      "category": "Domestic gross reached $301.9m",
+      "category": "Domestic gross reached $302.2m",
       "date": "2026-12-20",
-      "points": 11,
+      "points": 12,
       "source": "https://www.boxofficemojo.com/weekend/2026W51/",
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
@@ -9111,9 +9111,9 @@
       "group": "Domestic box office"
     },
     {
-      "id": "268b0c84494d752951a6",
+      "id": "3b8fec5a7339ab832c7f",
       "film": "Hexed",
-      "category": "Domestic gross reached $50.8m",
+      "category": "Domestic gross reached $50.9m",
       "date": "2026-12-20",
       "points": 3,
       "source": "https://www.boxofficemojo.com/weekend/2026W51/",
@@ -9287,9 +9287,9 @@
       "group": "Domestic box office"
     },
     {
-      "id": "f83d0026a5d53b90f77f",
+      "id": "04fe85e1236b88086798",
       "film": "Zero A.D.",
-      "category": "Domestic gross reached $22.2m",
+      "category": "Domestic gross reached $22.3m",
       "date": "2026-12-20",
       "points": 8,
       "source": "https://www.boxofficemojo.com/weekend/2026W51/",
@@ -9309,6 +9309,17 @@
       "group": "Domestic box office"
     },
     {
+      "id": "bf4a5a30753af07120ec",
+      "film": "Project Hail Mary",
+      "category": "Domestic gross reached $3.4m",
+      "date": "2026-12-20",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W51/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "ea64233f41915c7ebbc1",
       "film": "The Debut",
       "category": "Domestic gross reached $1.0m",
@@ -9320,9 +9331,9 @@
       "group": "Domestic box office"
     },
     {
-      "id": "6f3cf46e242ec8dae970",
+      "id": "63545793fd546150dece",
       "film": "Avengers: Doomsday",
-      "category": "Domestic gross reached $365.0m",
+      "category": "Domestic gross reached $365.3m",
       "date": "2026-12-20",
       "points": 365,
       "source": "https://www.boxofficemojo.com/weekend/2026W51/",
@@ -9661,48 +9672,48 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-21T19:56:15+00:00",
-      "lastSuccess": "2026-12-21T19:56:15+00:00",
+      "lastAttempt": "2026-12-22T01:18:24+00:00",
+      "lastSuccess": "2026-12-22T01:18:24+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-21T19:56:15+00:00",
-      "lastSuccess": "2026-12-21T19:56:15+00:00",
+      "lastAttempt": "2026-12-22T01:18:24+00:00",
+      "lastSuccess": "2026-12-22T01:18:24+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
       "status": "ok",
-      "lastAttempt": "2026-12-21T19:56:15+00:00",
-      "lastSuccess": "2026-12-21T19:56:15+00:00",
+      "lastAttempt": "2026-12-22T01:18:24+00:00",
+      "lastSuccess": "2026-12-22T01:18:24+00:00",
       "problems": []
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-21T19:56:15+00:00",
-      "lastSuccess": "2026-12-21T19:56:15+00:00",
+      "lastAttempt": "2026-12-22T01:18:24+00:00",
+      "lastSuccess": "2026-12-22T01:18:24+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2026-12-21T19:56:15+00:00",
-      "lastSuccess": "2026-12-21T19:56:15+00:00",
+      "lastAttempt": "2026-12-22T01:18:24+00:00",
+      "lastSuccess": "2026-12-22T01:18:24+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "ok",
-      "lastAttempt": "2026-12-21T19:56:15+00:00",
-      "lastSuccess": "2026-12-21T19:56:15+00:00",
+      "lastAttempt": "2026-12-22T01:18:24+00:00",
+      "lastSuccess": "2026-12-22T01:18:24+00:00",
       "problems": []
     }
   ],
