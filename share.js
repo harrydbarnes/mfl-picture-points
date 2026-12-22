@@ -1,5 +1,6 @@
 'use strict';
-// Share the same snapshot and tied positions shown in the league table.
+// Share the same snapshot and tied positions shown in the league table,
+// plus before/after weekly recap cards, season line graphs, and animated MP4/GIF exports.
 function leagueShareData(){
  const name=($('#leagueInput').value||state.team?.leagueName||'').trim();
  const peers=leaguePeers(name);
@@ -14,9 +15,25 @@ function leagueShareData(){
 function leagueShareText(data){
  return [`${data.name} | Picture Points`,`MFL ${data.projected?'projected ':''}leaderboard as of ${data.asOf}`,'',...data.teams.map(t=>`#${t.rank} ${t.name}${t.mine?' (you)':''}: ${Number(t.score).toLocaleString('en-GB')} pts`),'',data.url].join('\n');
 }
-function shareStatus(message,blob){
+function shareStatus(message,blob,filename='picture-points-league.png',label='Download image'){
  const box=$('#shareStatus');box.hidden=false;box.replaceChildren(document.createTextNode(message));
- if(blob){const link=el('a','share-download','Download image');link.href=URL.createObjectURL(blob);link.download='picture-points-league.png';link.onclick=()=>setTimeout(()=>URL.revokeObjectURL(link.href),60000);box.append(document.createTextNode(' '),link)}
+ if(blob){const link=el('a','share-download',label);link.href=URL.createObjectURL(blob);link.download=filename;link.onclick=()=>setTimeout(()=>URL.revokeObjectURL(link.href),60000);box.append(document.createTextNode(' '),link)}
+}
+function currentRecapData(){
+ if(typeof PictureRecap==='undefined'||state.leagueMode==='mystic')return null;
+ const name=($('#leagueInput').value||state.team?.leagueName||'').trim();
+ const peers=leaguePeers(name);if(!peers.length)return null;
+ const link=new URL('./',location.href);link.searchParams.set('league',name);
+ const snaps=typeof currentSnapshots==='function'?currentSnapshots():PictureRecap.compactSnapshots(typeof historyRows!=='undefined'?historyRows:[],state.data?.scores,state.data?.leaderboardUpdated,state.data?.checkedAt);
+ return PictureRecap.weeklyRecapData(peers,snaps,state.team,teamFilms,name,link.href);
+}
+function currentSeasonSeries(){
+ if(typeof PictureRecap==='undefined')return null;
+ const name=($('#leagueInput').value||state.team?.leagueName||'').trim();
+ const peers=leaguePeers(name);if(!peers.length)return null;
+ const link=new URL('./',location.href);link.searchParams.set('league',name);
+ const snaps=typeof currentSnapshots==='function'?currentSnapshots():PictureRecap.compactSnapshots(typeof historyRows!=='undefined'?historyRows:[],state.data?.scores,state.data?.leaderboardUpdated,state.data?.checkedAt);
+ return PictureRecap.seasonSeriesData(peers,snaps,state.team,teamFilms,name,link.href,10);
 }
 function leagueImage(data){
  return new Promise((resolve,reject)=>{
@@ -41,6 +58,42 @@ function leagueImage(data){
   }catch(e){reject(e)}
  });
 }
+function recapImage(recap){
+ return new Promise((resolve,reject)=>{
+  try{
+   const count=Math.min(recap.teams.length,10);
+   const hasSummary=!!(recap.teams.find(x=>x.mine)&&recap.hasHistory);
+   const canvas=document.createElement('canvas');
+   canvas.width=1080;canvas.height=330+(hasSummary?92:0)+count*84+100;
+   const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
+   PictureRecap.drawRecapFrame(ctx,canvas.width,canvas.height,recap,1);
+   canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image could not be created')),'image/png');
+  }catch(e){reject(e)}
+ });
+}
+function seasonChartImage(series,mode){
+ return new Promise((resolve,reject)=>{
+  try{
+   const canvas=document.createElement('canvas');
+   canvas.width=1080;canvas.height=760;
+   const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
+   PictureRecap.drawSeasonChartFrame(ctx,canvas.width,canvas.height,series,mode,1,false);
+   canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image could not be created')),'image/png');
+  }catch(e){reject(e)}
+ });
+}
+async function shareOrCopyFile(blob,filename,mime,title,text,url,downloadLabel){
+ const file=new File([blob],filename,{type:mime});
+ let shared=false,cancelled=false;
+ let copying=Promise.resolve(false);
+ if(mime==='image/png'){
+  try{if(navigator.clipboard?.write&&typeof ClipboardItem!=='undefined')copying=navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(()=>true,()=>false)}catch{}
+ }
+ try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title,text,url,files:[file]});shared=true}}catch(e){if(e.name==='AbortError')cancelled=true}
+ const copied=await copying;
+ const message=shared?(copied?'Shared and copied to clipboard.':'Share opened.'):copied?'Image copied to clipboard.':cancelled?'Share cancelled.':mime==='image/png'?'Your browser could not open image sharing or copy the image.':'Ready to share or download.';
+ return {message,shared,copied,cancelled};
+}
 function closeShareMenu(){const menu=$('#shareMenu');menu.hidden=true;$('#shareLeague').setAttribute('aria-expanded','false')}
 $('#shareLeague').onclick=()=>{const menu=$('#shareMenu');menu.hidden=!menu.hidden;$('#shareLeague').setAttribute('aria-expanded',String(!menu.hidden))};
 document.addEventListener('click',e=>{if(!e.target.closest('.share-wrap'))closeShareMenu()});
@@ -53,15 +106,57 @@ $('#shareText').onclick=async()=>{
 };
 $('#shareImage').onclick=async()=>{
  closeShareMenu();shareStatus('Preparing your league image…');
- let blob;try{blob=await leagueImage(leagueShareData())}catch{shareStatus('The image could not be created. Please try again.');return}
- const data=leagueShareData(),file=new File([blob],'picture-points-league.png',{type:'image/png'});
- let shared=false,cancelled=false;
- // Start the clipboard request before Web Share consumes the user gesture.
- let copying=Promise.resolve(false);
- try{if(navigator.clipboard?.write&&typeof ClipboardItem!=='undefined')copying=navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(()=>true,()=>false)}catch{}
- try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:`${data.name} | Picture Points`,text:`MFL ${data.projected?'projected ':''}leaderboard as of ${data.asOf}`,url:data.url,files:[file]});shared=true}}catch(e){if(e.name==='AbortError')cancelled=true}
- const copied=await copying;
- let message=shared?(copied?'Image shared and copied to clipboard.':'Share opened.'):copied?'Image copied to clipboard.':cancelled?'Share cancelled.':'Your browser could not open image sharing or copy the image.';
- if(data.teams.length>100)message+=' The image shows the top 100 teams.';
- shareStatus(message,blob);
+ const data=leagueShareData();
+ const recap=currentRecapData();
+ let blob;
+ try{blob=recap&&recap.hasHistory?await recapImage(recap):await leagueImage(data)}catch{shareStatus('The image could not be created. Please try again.');return}
+ const caption=recap&&recap.hasHistory?`MFL weekly recap (${recap.dateRange})`:`MFL ${data.projected?'projected ':''}leaderboard as of ${data.asOf}`;
+ const {message}=await shareOrCopyFile(blob,'picture-points-league.png','image/png',`${data.name} | Picture Points`,caption,data.url,'Download image');
+ let finalMsg=message;
+ if(data.teams.length>100&&!(recap&&recap.hasHistory))finalMsg+=' The image shows the top 100 teams.';
+ else if(recap&&recap.hasHistory&&recap.teams.length>10)finalMsg+=' Showing top 10 teams including yours.';
+ shareStatus(finalMsg,blob,'picture-points-league.png','Download image');
+};
+const recapClipBtn=$('#shareRecapClip');
+if(recapClipBtn)recapClipBtn.onclick=async()=>{
+ closeShareMenu();
+ const recap=currentRecapData();
+ if(!recap||!recap.hasHistory){shareStatus('Weekly recap clips unlock once two leaderboard snapshots are available (switch to Official mode).');return}
+ shareStatus('Creating animated weekly recap…');
+ try{
+  const clip=await PictureRecap.renderRecapClip(recap);
+  const filename=`picture-points-recap.${clip.ext}`;
+  const mime=clip.ext==='mp4'?'video/mp4':'image/gif';
+  const {message}=await shareOrCopyFile(clip.blob,filename,mime,`${recap.name} | Weekly Recap`,`${recap.name} · ${recap.dateRange}`,recap.url,`Download ${clip.format}`);
+  shareStatus(`${message} (${clip.format})`,clip.blob,filename,`Download ${clip.format}`);
+ }catch{shareStatus('The animated recap could not be created. Try Share standings image instead.')}
+};
+const seasonChartBtn=$('#shareSeasonChart');
+if(seasonChartBtn)seasonChartBtn.onclick=async()=>{
+ closeShareMenu();
+ const series=currentSeasonSeries();
+ if(!series||series.dates.length<2){shareStatus('At least two leaderboard snapshots are needed for a line graph.');return}
+ const mode=typeof chartMode!=='undefined'?chartMode:'points';
+ shareStatus('Preparing season line graph…');
+ try{
+  const blob=await seasonChartImage(series,mode);
+  const filename=`picture-points-${mode}-history.png`;
+  const {message}=await shareOrCopyFile(blob,filename,'image/png',`${series.name} | Season History`,`${series.name} · ${series.dateRange}`,series.url,'Download graph');
+  shareStatus(message,blob,filename,'Download graph');
+ }catch{shareStatus('The season graph could not be created. Please try again.')}
+};
+const seasonClipBtn=$('#shareSeasonClip');
+if(seasonClipBtn)seasonClipBtn.onclick=async()=>{
+ closeShareMenu();
+ const series=currentSeasonSeries();
+ if(!series||series.dates.length<2){shareStatus('At least two leaderboard snapshots are needed for an animated line graph.');return}
+ const mode=typeof chartMode!=='undefined'?chartMode:'points';
+ shareStatus('Creating animated season graph…');
+ try{
+  const clip=await PictureRecap.renderSeasonClip(series,mode);
+  const filename=`picture-points-${mode}-history.${clip.ext}`;
+  const mime=clip.ext==='mp4'?'video/mp4':'image/gif';
+  const {message}=await shareOrCopyFile(clip.blob,filename,mime,`${series.name} | Season History`,`${series.name} · ${series.dateRange}`,series.url,`Download ${clip.format}`);
+  shareStatus(`${message} (${clip.format})`,clip.blob,filename,`Download ${clip.format}`);
+ }catch{shareStatus('The animated graph could not be created. Try Season line graph (PNG) instead.')}
 };
