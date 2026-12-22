@@ -67,10 +67,25 @@ def extract(page,config,film_names,today):
  if today>=config['wins'] and sum(x['kind']=='win' for x in events)<3:events=[e for e in events if e['kind']=='nomination']
  return events
 
+def is_settled(saved, event_id, today_date, checked, now_dt, max_hours=24):
+ event=saved.get(event_id)
+ if not event or 'so far' in event.get('title','').lower():return False
+ try:event_date=dt.date.fromisoformat(event['date'])
+ except (KeyError,ValueError):return False
+ if today_date<=event_date+dt.timedelta(days=3):return False
+ stamp=checked.get(event_id)
+ if not stamp:return False
+ try:return now_dt-dt.datetime.fromisoformat(stamp.replace('Z','+00:00'))<dt.timedelta(hours=max_hours)
+ except ValueError:return False
+
 def main():
- path=ROOT/'data/future_awards.json';old=json.loads(path.read_text()) if path.exists() else {'events':[]};saved={e['id']:e for e in old.get('events',[])};today=dt.datetime.now(dt.timezone.utc).date().isoformat();films=json.loads((ROOT/'data/scores.json').read_text())['scores'];errors=[]
+ path=ROOT/'data/future_awards.json';old=json.loads(path.read_text()) if path.exists() else {'events':[]};saved={e['id']:e for e in old.get('events',[])};checked=dict(old.get('eventChecked',{}));now_dt=dt.datetime.now(dt.timezone.utc);now_iso=now_dt.isoformat(timespec='seconds');today_date=now_dt.date();today=today_date.isoformat();films=json.loads((ROOT/'data/scores.json').read_text())['scores'];errors=[]
  for source in SOURCES:
   if today<source['nominations']:continue
+  due_ids=[]
+  if source.get('include_nominations',True):due_ids.append(source['id']+'-nomination')
+  if today>=source['wins']:due_ids.append(source['id']+'-win')
+  if due_ids and all(is_settled(saved,ident,today_date,checked,now_dt) for ident in due_ids):continue
   try:
    req=urllib.request.Request(source['url'],headers={'User-Agent':'PicturePoints/1.0 (https://github.com/harrydbarnes/mfl-picture-points)'})
    with urllib.request.urlopen(req,timeout=35) as resp:page=resp.read()
@@ -78,22 +93,30 @@ def main():
    for kind in ('nomination','win'):
     if kind=='nomination' and not source.get('include_nominations',True):continue
     selected=[x for x in results if x['kind']==kind];ident=source['id']+'-'+kind
-    if selected:saved[ident]={'id':ident,'title':source['title']+(' nominations' if kind=='nomination' else ' winners'),'date':source['nominations'] if kind=='nomination' else source['wins'],'source':source['url'],'results':selected}
+    if selected:
+     saved[ident]={'id':ident,'title':source['title']+(' nominations' if kind=='nomination' else ' winners'),'date':source['nominations'] if kind=='nomination' else source['wins'],'source':source['url'],'results':selected}
+     checked[ident]=now_iso
    if not results:errors.append(source['id']+': no complete recognised film table')
    elif today>=source['wins'] and not any(x['kind']=='win' for x in results):errors.append(source['id']+': winners not yet verified')
   except Exception as e:errors.append(source['id']+': '+str(e))
- from oscar_shortlists import update as update_shortlists
- update_shortlists(saved,films,today,errors)
- from lafca import update as update_lafca
- update_lafca(saved,films,today,errors)
- from pga_documentary import update as update_pga
- update_pga(saved,films,today,errors)
+ def run_adapter(event_id, due_date, fn):
+  before=len(errors)
+  if due_date and today>=due_date and is_settled(saved,event_id,today_date,checked,now_dt):return
+  fn(saved,films,today,errors)
+  if event_id in saved and len(errors)==before and 'so far' not in saved[event_id].get('title','').lower():
+   checked[event_id]=now_iso
+ from oscar_shortlists import update as update_shortlists, DATE as OSCAR_DATE
+ run_adapter('oscar-shortlists', OSCAR_DATE, update_shortlists)
+ from lafca import update as update_lafca, DATE as LAFCA_DATE
+ run_adapter('lafca-win', LAFCA_DATE, update_lafca)
+ from pga_documentary import update as update_pga, DATE as PGA_DOC_DATE
+ run_adapter('pga-documentary-nomination', PGA_DOC_DATE, update_pga)
  from writers_guild import update as update_wga
  update_wga(saved,films,today,errors)
  from guild_awards import update as update_guilds
  update_guilds(saved,films,today,errors)
  from critics_and_aarp import update as update_critics
  update_critics(saved,films,today,errors)
- path.write_text(json.dumps({'events':list(saved.values()),'errors':errors},ensure_ascii=False,indent=2)+'\n')
+ path.write_text(json.dumps({'events':list(saved.values()),'errors':errors,'eventChecked':checked},ensure_ascii=False,indent=2)+'\n')
  print('Award events available:',len(saved),'; incomplete or unavailable:',len(errors))
 if __name__=='__main__':main()

@@ -14,10 +14,26 @@ def rating_problems(captured, now):
  labels={'critical':'Metacritic','audience':'Letterboxd'}
  return [labels[kind]+' scoring-day observations were not captured on '+day+'.'
          for kind,day in DATES.items() if eastern.date()>dt.date.fromisoformat(day) and kind not in present]
+def is_fresh(previous, now_dt, max_hours=24):
+ stamp=previous.get('lastFetched') or previous.get('lastSuccess')
+ if previous.get('status')!='ok' or not stamp:return False
+ try:return now_dt-dt.datetime.fromisoformat(stamp.replace('Z','+00:00'))<dt.timedelta(hours=max_hours)
+ except ValueError:return False
 def run():
  old=json.loads(PATH.read_text()) if PATH.exists() else {}; prior={x['id']:x for x in old.get('sources',[])}
- now=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds');result=[]
+ now_dt=dt.datetime.now(dt.timezone.utc);now=now_dt.isoformat(timespec='seconds');result=[]
  for ident,label,script in SOURCES:
+  previous=prior.get(ident,{})
+  if ident=='critics-choice' and (ROOT/'data/critics.json').exists() and is_fresh(previous,now_dt,24):
+   try:
+    existing=json.loads((ROOT/'data/critics.json').read_text())
+   except (OSError,ValueError):
+    existing=[]
+   if existing:
+    result.append({'id':ident,'label':label,'status':'ok',
+     'lastAttempt':now,'lastSuccess':previous.get('lastSuccess') or now,
+     'lastFetched':previous.get('lastFetched') or previous.get('lastSuccess') or now,'problems':[]})
+    continue
   problems=[]
   try:
    for attempt in range(3):
@@ -38,9 +54,8 @@ def run():
     problems.extend(rating_problems(captured,dt.datetime.now(dt.timezone.utc)))
   except (subprocess.TimeoutExpired,OSError,ValueError) as exc:
    problems.append(str(exc)[:350])
-  previous=prior.get(ident,{})
   result.append({'id':ident,'label':label,'status':'attention' if problems else 'ok',
    'lastAttempt':now,'lastSuccess':previous.get('lastSuccess') if problems else now,
-   'problems':problems})
+   'lastFetched':now,'problems':problems})
  PATH.write_text(json.dumps({'checkedAt':now,'sources':result},ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':run()

@@ -10,7 +10,21 @@ def check(ledger,now):
   if now-generated>dt.timedelta(hours=6):problems.append('Ledger has not refreshed for over 6 hours.')
  except (KeyError,ValueError,TypeError):problems.append('Ledger refresh timestamp is unavailable.')
  for source in ledger.get('sourceHealth',[]):
-  if source.get('id')=='leaderboard' and source.get('status')!='ok':problems.append('Vulture leaderboard refresh failed.')
+  if source.get('status')=='ok':continue
+  ident=source.get('id')
+  label=source.get('label') or ident or 'Unknown source'
+  detail='; '.join(source.get('problems') or []) or source.get('status') or 'unavailable'
+  if ident=='leaderboard':
+   problems.append('Vulture leaderboard refresh failed.')
+  elif ident=='awards':
+   last_ok=source.get('lastSuccess')
+   stale=True
+   if last_ok:
+    try:stale=now-dt.datetime.fromisoformat(last_ok.replace('Z','+00:00'))>dt.timedelta(hours=24)
+    except (ValueError,TypeError):stale=True
+   if stale:problems.append(label+': '+detail)
+  else:
+   problems.append(label+': '+detail)
  today=now.date()
  for item in ledger.get('coverage',[]):
   try:due=dt.date.fromisoformat(item['date'])

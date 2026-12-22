@@ -1,5 +1,5 @@
 'use strict';
-const historyRows=[], calculations=new Map();
+const historyRows=[], forecastHistoryRows=[], calculations=new Map();
 const activeLeague=()=>($('#leagueInput').value||state.team?.leagueName||'').trim();
 const readCache=k=>{try{return JSON.parse(localStorage.getItem(key+k))}catch{return null}};
 function cache(k,v){try{localStorage.setItem(key+k,JSON.stringify(v))}catch{}}
@@ -118,22 +118,25 @@ async function refreshData(force=false){
  if(refreshing)return;refreshing=true;
  try{
  const version=await getData('version.json',Date.now()).catch(()=>({generated:Date.now()}));
- if(!force&&state.version===version.generated&&state.data?.checkedAt===version.checked){pulse();return}
- const data=await getData('scores.json',version.checked||version.generated);
+ const verKey=version.dataVersion||version.generated;
+ if(!force&&state.version===verKey){if(state.data){state.data.checkedAt=version.checked||state.data.checkedAt;$('#checked').textContent=timestamp(state.data.checkedAt)}pulse();return}
+ const data=await getData('scores.json',verKey);
  if(!data.scores)throw Error();
  state.cached=false;installScores(data);cache(':scores',data);directory=null;state.rows=[];state.compared=null;
  state.mystic=null;state.mysticIndex=null;
  state.leagueFailed=false;const league=loadLeague(activeLeague()).catch(()=>{state.leagueFailed=true});
- const paths=['critics','baseline','boxoffice','future_awards','rating_snapshots','ledger','history'];
- const results=await Promise.allSettled(paths.map(n=>getData(n+'.json',version.generated)));
- const [cc,base,box,aw,ratings,ledger,history]=results.map(r=>r.value);
+ const paths=['critics','baseline','boxoffice','future_awards','rating_snapshots','ledger','history','forecast_history'];
+ const results=await Promise.allSettled(paths.map(n=>getData(n+'.json',verKey)));
+ const [cc,base,box,aw,ratings,ledger,history,fhistory]=results.map(r=>r.value);
  state.critics=cc||[];state.baseline=base;state.boxoffice=box;state.future=[...(aw?.events||[]),...(ratings?.events||[])];state.futureErrors=aw?.errors||[];state.ledger=ledger;
- historyRows.splice(0,historyRows.length,...(history||[]));calculations.clear();
- await league;state.partial=results.some(r=>r.status==='rejected');if(!state.partial&&!state.leagueFailed)state.version=version.generated;
+ historyRows.splice(0,historyRows.length,...(history||[]));
+ forecastHistoryRows.splice(0,forecastHistoryRows.length,...(fhistory||history||[]).filter(x=>x?.forecast));
+ calculations.clear();
+ await league;state.partial=results.some(r=>r.status==='rejected');if(!state.partial&&!state.leagueFailed)state.version=verKey;
  $('#searchStatus').textContent='Search by team name or mini-league.';render();
  if(location.hash==='#feed'&&!state.arrived){state.arrived=true;$('#updates').scrollIntoView()}
  const token=data.checkedAt;
- const forecast=async()=>{try{const m=await getData('mystic-ball-predictions.json',version.generated);
+ const forecast=async()=>{try{const m=await getData('mystic-ball-predictions.json',verKey);
  if(token!==state.data.checkedAt)return;
  if(Object.entries(data.scores).some(([f,n])=>m.films?.[f]?.currentOfficialPoints!==n))throw Error();
  state.mystic=m;state.mysticIndex=MysticBall.indexPredictions(m);$('#mysticUpdated').textContent=date(m.lastUpdated);renderMysticLineup();renderLeague();renderStats()
@@ -175,7 +178,7 @@ function scenarios(ranked,index,meta){
  const rivals=teamFilms(other.peer).filter(f=>!state.films.includes(f)).sort((a,b)=>filmPred(b).projectedRemainingPoints-filmPred(a).projectedRemainingPoints);
  d.append(el('p','help',gap>=0?'You need to outscore '+other.peer.displayName+' by '+fmtPts(gap+1)+' to finish above them.':other.peer.displayName+' needs to outscore you by '+fmtPts(1-gap)+' to pass you.'));
  for(const f of rivals.slice(0,3))d.append(el('p','help',f+' · '+fmtPts(filmPred(f).projectedRemainingPoints)+' projected for your rival'));
- const prev=historyRows.slice(0,-1).reverse().find(h=>totalAt(state.films,h.forecast)!==null&&totalAt(state.films,h.forecast)!==mine.projectedFinal);
+ const prev=forecastHistoryRows.slice(0,-1).reverse().find(h=>totalAt(state.films,h.forecast)!==null&&totalAt(state.films,h.forecast)!==mine.projectedFinal);
  if(prev){d.append(el('strong','','Forecast changes since '+date(prev.time)));for(const f of state.films){const diff=filmPred(f).projectedFinalPoints-prev.forecast[f];if(diff)d.append(el('p','help',f+' '+fmtSigned(diff)+' pts'))}}
  meta.append(d)
 }
