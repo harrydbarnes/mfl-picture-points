@@ -8,12 +8,42 @@ permissions:
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python scripts/monitor.py
+      - name: Run monitor check
+        id: check
+        continue-on-error: true
+        run: |
+          set +e
+          python scripts/monitor.py > /tmp/monitor_out.txt 2>&1
+          code=$?
+          cat /tmp/monitor_out.txt
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit $code
+      - name: Alert or resolve GitHub issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Data coverage alert"
+          ISSUE=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number,title --jq '.[] | select(.title == "'"$TITLE"'") | .number' | head -n 1)
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ "${{ steps.check.outputs.exit_code }}" != "0" ]; then
+            BODY=$(printf "Automated health check failed in [workflow run](%s):\n\n\`\`\`\n%s\n\`\`\`\n" "$RUN_URL" "$(cat /tmp/monitor_out.txt)")
+            if [ -n "$ISSUE" ]; then
+              gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body "$BODY"
+            else
+              gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
+            fi
+            exit 1
+          elif [ -n "$ISSUE" ]; then
+            gh issue close "$ISSUE" -R "$GITHUB_REPOSITORY" --comment "Data coverage check recovered in [workflow run]($RUN_URL)."
+          fi
   recover:
     runs-on: ubuntu-latest
     permissions:

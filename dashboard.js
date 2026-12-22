@@ -58,17 +58,42 @@ function trend(peers){
   const btnRank=el('button','mode-btn'+(chartMode==='rank'?' active':''),'Rank');btnRank.type='button';btnRank.setAttribute('aria-pressed',String(chartMode==='rank'));
   const canvas=el('canvas','season-chart');canvas.width=1080;canvas.height=520;canvas.setAttribute('role','img');
   canvas.setAttribute('aria-label',activeLeague()+' '+(chartMode==='rank'?'rank':'points')+' history from '+series.dateRange);
+  const tip=el('div','chart-tooltip');tip.setAttribute('role','status');tip.setAttribute('aria-live','polite');
+  let selectedIdx=-1;
+  const renderTip=()=>{
+   if(selectedIdx<0||selectedIdx>=series.dates.length){tip.replaceChildren(el('span','help','Hover or tap a date on the graph to inspect exact standings.'));return}
+   const rows=series.teams.map(t=>({name:t.name,mine:t.mine,color:t.color,val:t.values[selectedIdx],rank:t.ranks[selectedIdx]})).filter(r=>Number.isFinite(r.val)||Number.isFinite(r.rank)).sort((a,b)=>(a.rank??999)-(b.rank??999));
+   const headRow=el('strong','',series.labels[selectedIdx]+' ('+series.dates[selectedIdx]+')');
+   const chips=el('div','chart-tip-grid');
+   for(const r of rows){
+    const item=el('span','chart-tip-item'+(r.mine?' mine':''));
+    const dot=el('i','chart-tip-dot');dot.style.background=r.color;
+    item.append(dot,document.createTextNode('#'+(r.rank??'–')+' '+r.name+' · '+(Number.isFinite(r.val)?Number(r.val).toLocaleString('en-GB')+' pts':'–')));
+    chips.append(item);
+   }
+   tip.replaceChildren(headRow,chips);
+  };
   const drawChart=()=>{
    const ctx=canvas.getContext('2d');if(!ctx)return;
-   PictureRecap.drawSeasonChartFrame(ctx,canvas.width,canvas.height,series,chartMode,1,true);
+   PictureRecap.drawSeasonChartFrame(ctx,canvas.width,canvas.height,series,chartMode,1,true,selectedIdx);
    btnPts.classList.toggle('active',chartMode==='points');btnPts.setAttribute('aria-pressed',String(chartMode==='points'));
    btnRank.classList.toggle('active',chartMode==='rank');btnRank.setAttribute('aria-pressed',String(chartMode==='rank'));
    canvas.setAttribute('aria-label',activeLeague()+' '+(chartMode==='rank'?'rank':'points')+' history from '+series.dateRange);
+   renderTip();
   };
+  const inspectAt=ev=>{
+   const rect=canvas.getBoundingClientRect();if(!rect.width)return;
+   const xPx=(ev.clientX-rect.left)*(canvas.width/rect.width);
+   const idx=PictureRecap.nearestSnapshotIndex(series,xPx,canvas.width,true);
+   if(idx!==selectedIdx){selectedIdx=idx;drawChart()}
+  };
+  canvas.addEventListener('pointermove',ev=>{if(ev.pointerType!=='touch')inspectAt(ev)});
+  canvas.addEventListener('click',inspectAt);
+  canvas.addEventListener('pointerleave',()=>{if(selectedIdx!==-1){selectedIdx=-1;drawChart()}});
   btnPts.onclick=()=>{chartMode='points';drawChart()};
   btnRank.onclick=()=>{chartMode='rank';drawChart()};
   toggle.append(btnPts,btnRank);head.append(toggle);
-  section.append(head,canvas);
+  section.append(head,canvas,tip);
   drawChart();
  }else{
   const week=historyRows.filter(x=>Date.parse(x.time)<=Date.now()-604800000).at(-1);

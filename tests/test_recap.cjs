@@ -59,4 +59,20 @@ assert.equal(String.fromCharCode(...gif.slice(0, 6)), 'GIF89a');
 assert.equal(gif[gif.length - 1], 0x3b);
 assert(gif.length > 800);
 
-console.log('Recap snapshots, deltas, series colors, milestones and GIF89a encoder passed.');
+// Verify timeframe switcher, topRiser/topScorer callouts, and tooltip snapshot hit-testing.
+const recapLast = Recap.weeklyRecapData(peers, snaps, peers[0], teamFilms, 'L', 'https://example.com/?league=L', { timeframe: 'last' });
+assert.equal(recapLast.badgeLabel, 'LATEST UPDATE');
+assert.equal(recapLast.fromDate, '15 Dec');
+assert.equal(recapLast.topRiser.name, 'Team B');
+assert.equal(recapLast.topRiser.rankDelta, 2);
+assert.equal(recapLast.topScorer.name, 'Team B');
+assert.equal(recapLast.topScorer.scoreDelta, 40);
+
+const recapSeason = Recap.weeklyRecapData(peers, snaps, peers[0], teamFilms, 'L', 'https://example.com/?league=L', { timeframe: 'season' });
+assert.equal(recapSeason.badgeLabel, 'SEASON RECAP');
+assert.equal(recapSeason.fromDate, '4 Dec');
+
+assert.equal(Recap.nearestSnapshotIndex(series, 60, 1080, true), 0);
+assert.equal(Recap.nearestSnapshotIndex(series, 900, 1080, true), 2);
+
+console.log('Recap snapshots, deltas, timeframes, callouts, series colors, milestones and GIF89a encoder passed.');
