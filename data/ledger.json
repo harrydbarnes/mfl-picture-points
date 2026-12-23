@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T01:45:17+00:00",
+  "generatedAt": "2026-12-23T09:03:41+00:00",
   "leaderboardDate": "December 22, 2026",
   "events": [
     {
@@ -3237,6 +3237,17 @@
       "group": "Los Angeles Film Critics winners"
     },
     {
+      "id": "9a6df974cf329035f4e5",
+      "film": "Behemoth!",
+      "category": "Best Music Score",
+      "date": "2026-12-06",
+      "points": 10,
+      "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Los Angeles Film Critics winners"
+    },
+    {
       "id": "9f902b8928de6baf099d",
       "film": "La Gradiva",
       "category": "Best Foreign Language Film",
@@ -3262,6 +3273,17 @@
       "id": "c72b3be22ad4c186c37b",
       "film": "Iron Boy",
       "category": "Best Animation",
+      "date": "2026-12-06",
+      "points": 10,
+      "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
+      "kind": "awards",
+      "confidence": "sourced result; scoring unconfirmed",
+      "group": "Los Angeles Film Critics winners"
+    },
+    {
+      "id": "fafe010b4abbb0041f4c",
+      "film": "Josephine",
+      "category": "New Generation Award",
       "date": "2026-12-06",
       "points": 10,
       "source": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
@@ -9848,54 +9870,54 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-23T01:45:12+00:00",
-      "lastSuccess": "2026-12-23T01:45:12+00:00",
-      "lastFetched": "2026-12-23T01:45:12+00:00",
+      "lastAttempt": "2026-12-23T09:03:35+00:00",
+      "lastSuccess": "2026-12-23T09:03:35+00:00",
+      "lastFetched": "2026-12-23T09:03:35+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-23T01:45:12+00:00",
-      "lastSuccess": "2026-12-22T02:23:10+00:00",
-      "lastFetched": "2026-12-22T02:23:10+00:00",
+      "lastAttempt": "2026-12-23T09:03:35+00:00",
+      "lastSuccess": "2026-12-23T09:03:35+00:00",
+      "lastFetched": "2026-12-23T09:03:35+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
       "status": "ok",
-      "lastAttempt": "2026-12-23T01:45:12+00:00",
-      "lastSuccess": "2026-12-23T01:45:12+00:00",
-      "lastFetched": "2026-12-23T01:45:12+00:00",
+      "lastAttempt": "2026-12-23T09:03:35+00:00",
+      "lastSuccess": "2026-12-23T09:03:35+00:00",
+      "lastFetched": "2026-12-23T09:03:35+00:00",
       "problems": []
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-23T01:45:12+00:00",
-      "lastSuccess": "2026-12-23T01:45:12+00:00",
-      "lastFetched": "2026-12-23T01:45:12+00:00",
+      "lastAttempt": "2026-12-23T09:03:35+00:00",
+      "lastSuccess": "2026-12-23T09:03:35+00:00",
+      "lastFetched": "2026-12-23T09:03:35+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2026-12-23T01:45:12+00:00",
-      "lastSuccess": "2026-12-23T01:45:12+00:00",
-      "lastFetched": "2026-12-23T01:45:12+00:00",
+      "lastAttempt": "2026-12-23T09:03:35+00:00",
+      "lastSuccess": "2026-12-23T09:03:35+00:00",
+      "lastFetched": "2026-12-23T09:03:35+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "ok",
-      "lastAttempt": "2026-12-23T01:45:12+00:00",
-      "lastSuccess": "2026-12-23T01:45:12+00:00",
-      "lastFetched": "2026-12-23T01:45:12+00:00",
+      "lastAttempt": "2026-12-23T09:03:35+00:00",
+      "lastSuccess": "2026-12-23T09:03:35+00:00",
+      "lastFetched": "2026-12-23T09:03:35+00:00",
       "problems": []
     }
   ],

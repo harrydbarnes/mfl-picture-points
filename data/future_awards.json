@@ -63,6 +63,14 @@
           "url": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards"
         },
         {
+          "film": "Behemoth!",
+          "category": "Best Music Score",
+          "date": "2026-12-06",
+          "points": 10,
+          "kind": "win",
+          "url": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards"
+        },
+        {
           "film": "La Gradiva",
           "category": "Best Foreign Language Film",
           "date": "2026-12-06",
@@ -81,6 +89,14 @@
         {
           "film": "Iron Boy",
           "category": "Best Animation",
+          "date": "2026-12-06",
+          "points": 10,
+          "kind": "win",
+          "url": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards"
+        },
+        {
+          "film": "Josephine",
+          "category": "New Generation Award",
           "date": "2026-12-06",
           "points": 10,
           "kind": "win",
@@ -1795,9 +1811,9 @@
   ],
   "errors": [],
   "eventChecked": {
-    "golden-globes-nomination": "2026-12-22T08:02:42+00:00",
-    "oscar-shortlists": "2026-12-22T08:02:42+00:00",
-    "lafca-win": "2026-12-22T08:02:42+00:00",
-    "pga-documentary-nomination": "2026-12-22T08:02:42+00:00"
+    "golden-globes-nomination": "2026-12-23T09:03:37+00:00",
+    "oscar-shortlists": "2026-12-23T09:03:37+00:00",
+    "lafca-win": "2026-12-23T09:03:37+00:00",
+    "pga-documentary-nomination": "2026-12-23T09:03:37+00:00"
   }
 }
