@@ -1,20 +1,20 @@
 {
-  "checkedAt": "2026-12-22T19:29:28+00:00",
+  "checkedAt": "2026-12-23T01:45:12+00:00",
   "sources": [
     {
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-22T19:29:28+00:00",
-      "lastSuccess": "2026-12-22T19:29:28+00:00",
-      "lastFetched": "2026-12-22T19:29:28+00:00",
+      "lastAttempt": "2026-12-23T01:45:12+00:00",
+      "lastSuccess": "2026-12-23T01:45:12+00:00",
+      "lastFetched": "2026-12-23T01:45:12+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-22T19:29:28+00:00",
+      "lastAttempt": "2026-12-23T01:45:12+00:00",
       "lastSuccess": "2026-12-22T02:23:10+00:00",
       "lastFetched": "2026-12-22T02:23:10+00:00",
       "problems": []
@@ -23,36 +23,36 @@
       "id": "awards",
       "label": "Future awards",
       "status": "ok",
-      "lastAttempt": "2026-12-22T19:29:28+00:00",
-      "lastSuccess": "2026-12-22T19:29:28+00:00",
-      "lastFetched": "2026-12-22T19:29:28+00:00",
+      "lastAttempt": "2026-12-23T01:45:12+00:00",
+      "lastSuccess": "2026-12-23T01:45:12+00:00",
+      "lastFetched": "2026-12-23T01:45:12+00:00",
       "problems": []
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-22T19:29:28+00:00",
-      "lastSuccess": "2026-12-22T19:29:28+00:00",
-      "lastFetched": "2026-12-22T19:29:28+00:00",
+      "lastAttempt": "2026-12-23T01:45:12+00:00",
+      "lastSuccess": "2026-12-23T01:45:12+00:00",
+      "lastFetched": "2026-12-23T01:45:12+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2026-12-22T19:29:28+00:00",
-      "lastSuccess": "2026-12-22T19:29:28+00:00",
-      "lastFetched": "2026-12-22T19:29:28+00:00",
+      "lastAttempt": "2026-12-23T01:45:12+00:00",
+      "lastSuccess": "2026-12-23T01:45:12+00:00",
+      "lastFetched": "2026-12-23T01:45:12+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "ok",
-      "lastAttempt": "2026-12-22T19:29:28+00:00",
-      "lastSuccess": "2026-12-22T19:29:28+00:00",
-      "lastFetched": "2026-12-22T19:29:28+00:00",
+      "lastAttempt": "2026-12-23T01:45:12+00:00",
+      "lastSuccess": "2026-12-23T01:45:12+00:00",
+      "lastFetched": "2026-12-23T01:45:12+00:00",
       "problems": []
     }
   ]

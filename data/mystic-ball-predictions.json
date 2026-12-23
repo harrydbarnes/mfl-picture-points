@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-22T19:29:32+00:00",
-  "asOfDate": "2026-12-22",
+  "lastUpdated": "2026-12-23T01:45:17+00:00",
+  "asOfDate": "2026-12-23",
   "leaderboardUpdated": "December 22, 2026",
   "seasonEnd": "2027-03-14",
   "filmCount": 218,
-  "unverifiedBoxOfficeCount": 0,
+  "unverifiedBoxOfficeCount": 1,
   "awardsSchedule": {
     "remainingWeight": 0.87,
     "resolvedEvents": [
@@ -4904,8 +4904,8 @@
     "The Angry Birds Movie 3": {
       "currentOfficialPoints": 0,
       "bankedBoxOffice": 0,
-      "bankedBoxOfficeSource": "unreleased",
-      "boxOfficeStatus": "unreleased",
+      "bankedBoxOfficeSource": "unverified",
+      "boxOfficeStatus": "unverified",
       "projectedFinalGrossMillions": 34.12,
       "projectedRemainingBoxOffice": 44,
       "projectedRemainingAwards": 2,
