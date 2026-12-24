@@ -47,7 +47,15 @@ function setupViews(){
  });
  settings.append(test);
  settings.id='preferences';
- $('.setup').after(settings);
+ $('header').append(settings);
+ settings.append($('#clearTeam'));
+ settings.append($('.rules').cloneNode(true));
+ document.addEventListener('click',event=>{
+  if(!settings.contains(event.target)||event.target.closest('button'))settings.open=false;
+ });
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape')settings.open=false;
+ });
  const profiles=el('div');profiles.id='profiles';
  settings.append(profiles,action('Switch light / dark mode',()=>{
   document.body.classList.toggle('night');cache(':night',document.body.classList.contains('night'))
@@ -80,7 +88,7 @@ function savedTeams(){
   if(!sameTeam(t,state.team))line.append(action('Forget',()=>{cache(':profiles',list.filter(x=>x!==t));savedTeams()}));
   root.append(line)
  }
- root.append(action('Find another team',()=>$('#editSetup').click()))
+ root.append(action('Edit or switch team',()=>$('#editSetup').click()))
 }
 function overview(){
  const root=$('#overview');root.replaceChildren();
@@ -95,7 +103,7 @@ function overview(){
   const previous=totalAt(state.films,state.previous);
   const current=totalAt(state.films,state.data.scores);
   if(previous!==null&&current!==null&&previous!==current)root.append(el('strong','place',fmtSigned(current-previous)+' pts since your last visit'));
-  root.append(el('h3','',name));
+  root.append(el('h3','','Standings'));
   for(const r of peers.slice(0,5)){
    const rank=peers.findIndex(x=>x.score===r.score)+1;
    root.append(pair('#'+rank+'　'+r.displayName,fmtPts(r.score)))

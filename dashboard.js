@@ -10,20 +10,37 @@ function pulse(){
  const saved=state.films.length>0;
  document.body.classList.toggle('returning',saved);
  const stale=Date.now()-Date.parse(state.data.checkedAt)>3600000;
- const status=el('div','fresh'+(stale?' late':''), 'Vulture standings · '+(state.data.leaderboardUpdated||'date unknown')+'   /   '+(stale?'Refresh delayed · Last checked ':'Last checked ')+timestamp(state.data.checkedAt));
+ const status=el('div','fresh'+(stale?' late':''));
+ const age=Math.max(0,Math.floor((Date.now()-Date.parse(state.data.checkedAt))/60000));
+ const elapsed=age<1?'just now':age<60?age+' min ago':age<1440?Math.floor(age/60)+'h ago':Math.floor(age/1440)+'d ago';
+ const details=el('details','check-info');
+ details.append(el('summary','',(stale?'Delayed · ':'')+'Checked '+elapsed));
+ details.append(el('p','help','Vulture standings · '+(state.data.leaderboardUpdated||'date unknown')+' · Checked '+timestamp(state.data.checkedAt)));
+ status.append(details);
  const retry=el('button','text-button',manualRefreshPending?'Checking…':'Check now ↻');
  retry.disabled=manualRefreshPending;
  retry.onclick=checkForUpdates;
  status.append(retry);
  root.append(status);
- const feedback=el('p','help',refreshFeedback|| (stale?'Showing the latest published scores while the automatic refresh is delayed.':''));
+ const feedback=el('p','help',refreshFeedback);
  feedback.setAttribute('role','status');
  root.append(feedback);
  if(state.partial)root.append(el('p','late','Some detail sources could not load. Official standings remain available.'));
  if(!saved)return;
  const peers=peersNow(),me=peers.find(r=>sameTeam(r,state.team));
- if(me){const place=peers.findIndex(r=>r.score===me.score)+1;
- root.append(el('strong','place',activeLeague()+' · #'+place+' of '+peers.length+(peers.length>1?' · '+fmtPts(Math.abs(me.score-peers[place===1?1:0].score))+(place===1?' ahead':' behind first'):'')))}
+ const label=$('.dashboard-top .kicker');
+ label.textContent=activeLeague()||'Your line-up';
+ const note=$('#scoreNote');
+ const meta=$('#teamMeta');
+ if(me){
+  const place=peers.findIndex(r=>r.score===me.score)+1;
+  label.textContent=activeLeague()+' · #'+place+' of '+peers.length;
+  meta.textContent='Overall rank #'+Number(me.ranking).toLocaleString('en-GB');
+  if(totalAt(state.films,state.data.scores)===me.score){
+   const difference=peers.length>1?Math.abs(me.score-peers[place===1?1:0].score):0;
+   note.textContent=peers.length===1?'Only team in this league':!difference?'Joint first':fmtPts(difference)+(place===1?' ahead':' behind first');
+  }
+ }else if(!state.team)meta.textContent='';
  const previous=readCache(':visit');
  if(!state.previous)state.previous=previous||{};
  const changed=state.films.filter(n=>Number.isFinite(state.previous[n])&&state.previous[n]!==state.data.scores[n]);

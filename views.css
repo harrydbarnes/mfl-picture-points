@@ -59,3 +59,34 @@ body.night{--cream:#14251e;--ink:#f5f4ea;--muted:#c0cec6;--green:#c0dfae;--line:
 body.night .late{color:#ffbd91}
 body.night .help,body.night .kicker,body.night .fresh:not(.late){color:#c0cec6}
 #preferences[open]{padding:12px;border-radius:10px}
+.returning header{position:relative;min-block-size:52px;gap:8px;padding:6px 5vw;z-index:21}
+.returning header>.rules,.returning .setup.minimised,.returning #pulse p:empty{display:none}
+.returning header #preferences{margin:0 0 0 auto;padding:0;font-size:13px;background:var(--cream)}
+#preferences summary{padding:11px 0}
+#preferences[open]{position:absolute;right:4vw;top:5px;width:min(92vw,360px);max-height:75dvh;overflow:auto;box-shadow:0 6px 28px #162c2826;border:1px solid var(--line)}
+.returning header #preferences[open]{padding:0 16px 14px}
+#preferences button{display:block}
+.returning main{padding-top:0}
+.returning .maincol{border-top:0}
+body.returning #pulse .fresh{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:13px}
+body.returning #pulse .fresh button{margin:0;min-height:42px}
+.check-info summary{cursor:pointer}
+.check-info summary::marker{color:var(--green)}
+.returning .dashboard-top{margin:6px 0 10px}
+.returning .dashboard-top h2{margin:3px 0;font-size:clamp(26px,7vw,36px)}
+.returning .dashboard-top p{margin:0}
+.returning .dashboard-top .kicker{font-size:13px;letter-spacing:.04em;text-transform:none;color:var(--green)}
+.returning .score-card{padding:17px 20px;border-radius:12px}
+.returning .big-score{font-size:50px;line-height:1.1;margin:4px 0}
+.big-score small{margin-left:6px}
+.returning #scoreNote{font-size:14px}
+.returning #breakdownPanel{margin:0;padding:9px 0}
+.returning #overview h3{font-size:23px;margin:12px 0 2px}
+.returning #overview .pp-row{padding:9px 0}
+.returning :is(#leagueOverview,#updates,.filmhead){margin-top:10px}
+.returning header #preferences,.returning .check-info{border:0;margin-block:0;padding-block:0}
+.returning header #preferences[open]{padding-bottom:12px}
+.returning #pulse .check-info summary{min-height:0;line-height:1.45}
+.returning #pulse .check-info{background:transparent;color:inherit}
+.returning .score-mark{font-size:52px}
+.returning #overview h3{line-height:1.2}
