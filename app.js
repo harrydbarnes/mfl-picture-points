@@ -75,6 +75,16 @@ function render(){const s=state.data?.scores||{};const have=state.films.length>0
 function awardDate(label){return label.startsWith('Gotham')?(label.includes('nominations')?'2026-10-27':'2026-11-30'):label.startsWith('AARP')?'2026-11-23':label.startsWith('Independent')?'2026-12-02':label.startsWith('New York')?'2026-12-01':label.startsWith('National')?'2026-12-02':null}
 function calculate(film){if(!calculations.has(film))calculations.set(film,reconcileScore(film,state.data?.scores?.[film],state.baseline,state.boxoffice,state.critics,state.data?.leaderboardUpdated,state.future));return calculations.get(film)}
 function detailRow(container,label,points,sub,signed=true){const row=el('div','detail-row');const left=el('span','',label);if(sub)left.append(el('div','detail-sub',sub));row.append(left,el('span','',`${signed&&points>0?'+':''}${Number(points).toLocaleString('en-GB')} pts`));container.append(row)}
+function pendingReason(index){
+ if(index===4)return 'These points are already in your official score. The available results only explain part of the total. We check for matching results on each refresh. There is no confirmed date for the remaining breakdown.';
+ const critics=index===2;
+ const source=critics?'Metacritic':'Letterboxd';
+ const day=state.ledger?.coverage?.find(e=>e.name===source+' scoring')?.date||(critics?'2027-01-04':'2027-03-01');
+ const label=new Date(day+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
+ const what=critics?'Critics points use Metacritic scores. Critics’ awards count under Awards.':'Audience points use Letterboxd ratings.';
+ return what+' '+(today<day?'Scoring starts on '+label+'. Points appear once Vulture updates the standings.':'The scoring date was '+label+'. We’re waiting for enough scoring-day evidence to confirm this breakdown.');
+}
 function renderTeamBreakdown(){const root=$('#teamBreakdown');root.replaceChildren();if(!state.films.length)return;if(!state.ledger&&!state.baseline)return;
 const totals=[0,0,0,0,0];let matched=0;
 for(const film of state.films){
@@ -89,8 +99,46 @@ for(const film of state.films){
  parts.push(x.official-parts.reduce((a,b)=>a+b,0));parts.forEach((n,i)=>totals[i]+=n)
 }
 const wrap=el('div','breakdown-summary');
-['Box office','Awards','Critics','Audience','Pending attribution'].forEach((label,i)=>{if(i===4&&!totals[i])return;const c=el('div');c.append(el('strong','',(i===2||i===3)&&!totals[i]&&matched<state.films.length?'Pending':fmtPts(totals[i])),el('span','',label));wrap.append(c)});
-root.append(wrap,el('p','help',matched===state.films.length?'All film totals match the leaderboard. Category splits are reconstructed.':matched+' of '+state.films.length+' film totals match. Partial splits are estimates.'))}
+const hint=el('div','pending-hint');
+hint.id='pendingReason';
+hint.hidden=true;
+hint.setAttribute('role','status');
+let pinned=null;
+function explain(button,message){
+ hint.textContent=message;
+ hint.hidden=false;
+ for(const b of wrap.querySelectorAll('button'))b.setAttribute('aria-expanded',String(b===button));
+}
+function restore(){
+ if(pinned)explain(pinned,pinned.dataset.reason);
+ else{
+  hint.hidden=true;
+  for(const b of wrap.querySelectorAll('button'))b.setAttribute('aria-expanded','false');
+ }
+}
+['Box office','Awards','Critics','Audience','Pending attribution'].forEach((label,i)=>{
+ if(i===4&&!totals[i])return;
+ const pending=(i===2||i===3)&&!totals[i]&&matched<state.films.length;
+ const tile=el('div');
+ const content=pending||i===4?el('button','pending-tile'):tile;
+ content.append(el('strong','',pending?'Pending':fmtPts(totals[i])),el('span','',label));
+ if(content!==tile){
+  const reason=pendingReason(i);
+  content.dataset.reason=reason;
+  content.setAttribute('aria-controls',hint.id);
+  content.setAttribute('aria-expanded','false');
+  content.onmouseenter=()=>explain(content,reason);
+  content.onmouseleave=restore;
+  content.onfocus=()=>explain(content,reason);
+  content.onblur=restore;
+  content.onclick=()=>{pinned=pinned===content?null:content;restore()};
+  content.onkeydown=e=>{if(e.key==='Escape'){pinned=null;restore()}};
+  tile.append(content);
+ }
+ wrap.append(tile);
+});
+root.append(wrap,hint);
+root.append(el('p','help',matched===state.films.length?'All film totals match the leaderboard. Category splits are reconstructed.':matched+' of '+state.films.length+' film totals match. Partial splits are estimates.'))}
 function filmDetail(film){const d=el('div','film-detail'),info=calculate(film);d.append(el('h4','',`How ${film} has scored`));if(!info){d.append(el('p','','No leaderboard total is available for this film.'));return d}d.append(el('strong','help',info.reconciled?'Breakdown matches total':info.baseline||info.boxObservation?'Partial breakdown':'Awaiting attribution'));const b=info.baseline,rec=info.reconciled,live=info.boxObservation,cc=info.critics;d.append(el('p','',`Reconstructed leaderboard total: ${info.official} points.`));if(rec){detailRow(d,'Box office',rec.box);detailRow(d,'Awards',rec.awards);if(rec.criticPerformance)detailRow(d,'Metacritic',rec.criticPerformance);if(rec.audience)detailRow(d,'Letterboxd',rec.audience);d.append(el('p','verified-note','These components add up to the leaderboard total. The breakdown is independently reconstructed, not an official event-by-event ledger.'));if(rec.boxEvidence){d.append(el('p','breakdown-incomplete',rec.boxEvidence.note));let source=el('p','source-line');addSource(source,rec.boxEvidence.url,'Weekend estimate source');d.append(source)}}else d.append(el('p','breakdown-incomplete',info.ambiguous?'More than one category split fits the leaderboard total.':'The available category results do not yet add up to the leaderboard total, so no complete split is shown.'));
 if(b){d.append(el('h4','','Earlier box-office and awards snapshot'));detailRow(d,'Box office',b.boxOffice);if(b.boxOffice){const bonuses=(b.boxBonuses||[]).reduce((n,x)=>n+x.points,0);detailRow(d,'Domestic gross points',b.boxOffice-bonuses);for(const event of b.boxBonuses||[])detailRow(d,event.label,event.points)}detailRow(d,'Awards',b.awards);for(const event of b.awardEvents||[])detailRow(d,`${awardDate(event.label)?date(awardDate(event.label))+' · ':''}${event.label}`,event.points,event.categories);if(b.caveat)d.append(el('p','breakdown-incomplete',b.caveat));d.append(el('p','',state.baseline.note));let src=el('p','source-line');addSource(src,state.baseline.source,'Independent tally');d.append(src)}
 if(live){d.append(el('h4','','Box Office Mojo · latest complete weekend'));d.append(el('p','',`Through ${date(live.asOf)}: $${(live.gross/1000000).toFixed(1)}m domestic, ${live.score} calculated points and ${live.weeksAtNumberOne} No. 1 weekend${live.weeksAtNumberOne===1?'':'s'}. This can be newer than Vulture’s leaderboard.`));for(const event of live.events)detailRow(d,`${date(event.date)} · ${event.label}`,event.points);let src=el('p','source-line');addSource(src,live.url,'Box Office Mojo');d.append(src)}

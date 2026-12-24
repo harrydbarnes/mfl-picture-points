@@ -90,3 +90,26 @@ body.returning #pulse .fresh button{margin:0;min-height:42px}
 .returning #pulse .check-info{background:transparent;color:inherit}
 .returning .score-mark{font-size:52px}
 .returning #overview h3{line-height:1.2}
+.returning header button#preferences{padding:0 4px;margin:0 0 0 auto;min-height:44px;font-size:13px}
+#teamMenu{width:min(390px,calc(100% - 28px));max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;padding:20px 22px 12px;background:var(--cream);color:var(--ink);box-shadow:0 16px 64px #111b1430}
+#teamMenu::backdrop{background:#0b211a66;backdrop-filter:blur(3px)}
+body:has(#teamMenu[open]){overflow:hidden}
+.menu-head{display:flex;align-items:center;justify-content:space-between}
+.menu-head h2{font-size:25px;letter-spacing:-.03em;margin:0}
+.menu-head button{width:42px;text-align:center;padding:0;font:26px Arial}
+.menu-current{display:grid;padding:15px 16px;background:#254e3d;color:white;border-radius:12px;margin:12px 0 4px}
+.menu-current strong{font:22px Georgia,serif;overflow-wrap:anywhere}
+.menu-current span{color:#d8eacb;font-size:14px;margin-top:4px}
+#teamMenu :is(.menu-options,#profiles)>:is(button,a){display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 2px;min-height:48px;font:600 15px 'DM Sans',sans-serif;color:var(--ink)}
+.menu-options,#teamMenu #clearTeam{border-top:1px solid var(--line)}
+#teamMenu #clearTeam{display:block;width:100%;text-align:left;color:#994332;font-size:14px;min-height:48px}
+.night #teamMenu #clearTeam{color:#ffb397}
+.menu-message:empty{display:none}
+.menu-options [role=switch]::after{content:'';width:40px;height:24px;border-radius:24px;background:radial-gradient(circle at 12px center,white 8px,transparent 9px),#79887f}
+.menu-options [aria-checked=true]::after{background:radial-gradient(circle at 28px center,#183b2b 8px,transparent 9px),#b5d69e}
+@media(max-width:600px){#teamMenu{margin:auto auto 10px;padding-bottom:max(12px,env(safe-area-inset-bottom))}}
+.breakdown-summary>div:has(.pending-tile){padding:0}
+.pending-tile{position:relative;width:100%;height:100%;background:none;border:0;text-align:left;padding:10px 8px;font:inherit;cursor:pointer;border-radius:5px}
+.pending-tile span:after{content:' ⓘ';color:var(--green)}
+.pending-tile[aria-expanded=true]{outline:2px solid var(--green)}
+.pending-hint{padding:12px 15px;background:color-mix(in srgb,var(--green) 9%,var(--cream));border-radius:9px;font-size:14px;line-height:1.5}

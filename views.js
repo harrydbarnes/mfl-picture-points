@@ -38,35 +38,57 @@ function setupViews(){
   const a=el('a','',label);a.href='#'+id;dock.append(a);
  }
  document.body.append(dock);
- const settings=panel('Teams & settings');
- const test=action('Test device notification',async()=>{
-  const registration=await navigator.serviceWorker?.getRegistration();
-  if(registration&&window.Notification?.permission==='granted'){
-   await registration.showNotification('Picture Points',{body:'This device can display score alerts.'})
-  }else test.textContent='Enable alerts in Updates first'
- });
- settings.append(test);
- settings.id='preferences';
- $('header').append(settings);
- settings.append($('#clearTeam'));
- settings.append($('.rules').cloneNode(true));
- document.addEventListener('click',event=>{
-  if(!settings.contains(event.target)||event.target.closest('button'))settings.open=false;
- });
- document.addEventListener('keydown',event=>{
-  if(event.key==='Escape')settings.open=false;
+ const settings=el('dialog');
+ settings.id='teamMenu';
+ settings.setAttribute('aria-labelledby','menuHeading');
+ const trigger=action('Teams & settings  ⌄',()=>settings.showModal());
+ trigger.id='preferences';
+ trigger.setAttribute('aria-haspopup','dialog');
+ $('header').append(trigger);
+ document.body.append(settings);
+ const head=el('div','menu-head');
+ const heading=el('h2','','Teams & settings');
+ heading.id='menuHeading';
+ const close=action('×',()=>settings.close());
+ close.setAttribute('aria-label','Close settings');
+ head.append(heading,close);
+ settings.addEventListener('click',event=>{
+  if(event.target===settings){
+   const r=settings.getBoundingClientRect();
+   if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)settings.close();
+  }
  });
  const profiles=el('div');profiles.id='profiles';
- settings.append(profiles,action('Switch light / dark mode',()=>{
-  document.body.classList.toggle('night');cache(':night',document.body.classList.contains('night'))
- }));
+ profiles.addEventListener('click',e=>{
+  if(e.target.closest('button')&&e.target.textContent!=='Forget')settings.close()
+ },true);
  document.body.classList.toggle('night',!!readCache(':night'));
+ const theme=action('Dark mode',()=>{
+  const enabled=document.body.classList.toggle('night');
+  cache(':night',enabled);
+  theme.setAttribute('aria-checked',String(enabled));
+ });
+ theme.setAttribute('role','switch');
+ theme.setAttribute('aria-checked',String(document.body.classList.contains('night')));
+ const reset=$('#clearTeam');
+ reset.textContent='Start again';
+ reset.addEventListener('click',()=>settings.close());
+ const links=el('div','menu-options');
+ links.append(theme,$('.rules').cloneNode(true));
+ if(window.Notification?.permission==='granted'&&navigator.serviceWorker){
+  links.append(action('Test device notification',async()=>{
+   const registration=await navigator.serviceWorker.getRegistration();
+   if(registration)await registration.showNotification('Picture Points',{body:'This device can display score alerts.'});
+   else settings.querySelector('.menu-message').textContent='Enable alerts in Updates first.';
+  }))
+ }
+ settings.append(head,profiles,links,el('p','menu-message'),reset);
  window.addEventListener('beforeinstallprompt',e=>{
   e.preventDefault();
   const b=action('Install Picture Points',()=>{e.prompt();b.remove()});
-  settings.append(b)
+  links.append(b)
  });
- if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)settings.append(el('p','help','In Safari choose Share, then Add to Home Screen.'));
+ if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)links.append(el('p','help','In Safari choose Share, then Add to Home Screen.'));
  window.addEventListener('hashchange',showPage);
  showPage();
 }
@@ -76,7 +98,11 @@ function savedTeams(){
  if(state.team&&!list.some(t=>sameTeam(t,state.team))){
   list.push(state.team);cache(':profiles',list)
  }
+ const current=el('div','menu-current');
+ current.append(el('strong','',state.team?.displayName||'My films'),el('span','',activeLeague()||'Independent'));
+ root.append(current);
  for(const t of list){
+  if(sameTeam(t,state.team))continue;
   const line=el('div','pp-row');
   line.append(action(t.displayName+' · '+(t.leagueName||'Independent'),async()=>{
    state.team=t;state.films=teamFilms(t);state.rows=[];state.editing=false;
