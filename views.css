@@ -1,0 +1,61 @@
+#dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:20;display:flex;justify-content:space-evenly;width:min(100%,640px);background:var(--cream);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:5px 5px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -5px 22px #14281e10}
+#dock a{font-size:clamp(12px,3.4vw,15px);color:var(--muted);text-decoration:none;padding:13px 0;flex:1;text-align:center;font-weight:700}
+#dock [aria-current=page]{color:white;background:#264f3f;border-radius:22px}
+body{padding-bottom:95px}
+.pp-row{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pp-row strong{white-space:nowrap}
+.pp-action{min-height:44px;color:var(--green);font-weight:700;border:0;background:transparent;text-align:left;padding:8px 12px 8px 0}
+.pp-input{display:block;margin:14px 0}
+.pp-input input{display:block;margin-top:6px}
+#overview h3,#forecastName{font:700 29px Georgia;margin:22px 0 4px}
+#preferences{margin:8px 0;font-size:14px}
+#preferences summary{cursor:pointer;font-weight:700;color:var(--green)}
+#breakdownPanel summary{font-weight:bold}
+#leagueOverview>.section-head{display:block}
+#leagueTitle{overflow-wrap:anywhere;margin-bottom:15px}
+#leagueOverview .league-actions{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#pulse .change,.quick,.number{display:none}
+body.returning .layout{display:block;max-width:780px;margin:auto}
+.returning aside,.returning:not([data-view=home]) #overview,.returning:not([data-view=home]) #breakdownPanel,
+.returning:not([data-view=home]) .score-card,.returning:not([data-view=home]) .dashboard-top,
+.returning:not([data-view=picks]) :is(#films,.filmhead,#stats,#films+.disclaimer),
+.returning:not([data-view=news]) :is(#updates,#notificationSettings),
+.returning:not([data-view=forecast]) :is(#mysticLineup,#forecastName),
+.returning:not([data-view=standings],[data-view=forecast]) #leagueOverview,
+.returning[data-view=forecast] #trend,.returning[data-view=forecast] #honours,
+body:not(.returning) #dock,body:not(.returning) #preferences{display:none!important}
+.returning[data-view=standings] #leagueOverview[hidden] {display:block!important}
+.returning[data-view=standings] #leagueOverview[hidden]>*{display:none}
+.returning[data-view=standings] #leagueOverview[hidden]:before{content:'Choose Edit team and enter a mini-league to see standings.'}
+.returning[data-view=forecast] #dashboard{display:flex;flex-direction:column}
+#forecastName{order:-1}
+.returning[data-view=forecast] #leagueOverview{margin-top:12px}
+.returning[data-view=forecast] #mysticLineup{order:2}
+#pulse .place{display:block;font-size:16px;margin:10px 0}
+.night{background:#14251e;color:#ebeee5}
+body.night{--cream:#14251e;--ink:#f5f4ea;--muted:#c0cec6;--green:#c0dfae;--line:#446055;color-scheme:dark}
+.night :is(.history,.notification-card,.panel,.breakdown-summary>div,.film-detail,.league-row,.event,.aside-card,.preview-card,input,select,.mode-switch,.share-menu,.comparison,.stat-row,.mystic-card,.mystic-banner,.feed-card,.trend,.mystic-team,details){background:#21382e;color:#f5f4ea}
+.night :is(.score-card,.active,.primary,button.active,.mode-switch .active){background:#315e49;color:white}
+.night .pp-action{color:#c0dfae}
+#pulse .fresh button{margin-left:8px;min-height:38px}
+.night{--mystic:#e0cffc;--mystic-soft:#342d40;--mystic-line:#65557a}
+.night :is(.compare-card,.result,.mystic-methodology,.notification-card,.feed-card,.share-menu,.stat-row,.film-detail){background:#21382e;color:#f5f4ea}
+.night :is(.score-card,.primary,.active){color:#fff!important;background:#284e3c!important}
+.night :is(.league-row.mine,.tag,.impact,.change,.badge){background:#345340;color:#e3f2dc}
+#simulations{margin:15px 0;font-size:17px;line-height:1.4}
+#forecastName{font-size:32px}
+#overview .pp-row span,.history .pp-row span{min-width:0;overflow-wrap:anywhere}
+#notificationSettings{margin-bottom:18px}
+#dashboard .score-card{margin-bottom:10px}
+.returning[data-view=forecast] #dashboard:has(#forecastName[hidden]){display:none}
+.returning .fresh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.returning .fresh button{white-space:nowrap}
+.returning #pulse .place{margin-bottom:18px}
+.returning #leagueOverview .section-head{margin-bottom:8px}
+.returning #leagueOverview .history summary{font-size:15px}
+.returning #leagueOverview #simulations summary{font-size:17px;color:var(--mystic)}
+.returning #pulse .fresh{display:block;max-width:100%;white-space:normal}
+.returning #pulse .fresh button{display:inline-block;margin:0 6px;float:none;position:static}
+body.night .late{color:#ffbd91}
+body.night .help,body.night .kicker,body.night .fresh:not(.late){color:#c0cec6}
+#preferences[open]{padding:12px;border-radius:10px}

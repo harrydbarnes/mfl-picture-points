@@ -3,8 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '11 * * * *'
-    - cron: '41 * * * *'
+    - cron: '11,26,41,56 * * * *'
     # Extra afternoon triggers on Metacritic (Jan 4) and Letterboxd (Mar 1) scoring days (ET).
     - cron: '5 17,19,21 4 1 *'
     - cron: '5 17,19,21 1 3 *'
@@ -82,8 +81,8 @@ jobs:
           elif [ "${{ github.event_name }}" = "push" ]; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Skipping timestamp-only commit and Pages deploy."
-            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "Publish the latest check without committing timestamp-only changes."
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/upload-pages-artifact@v3
         if: steps.save.outputs.deploy == 'true'
@@ -120,3 +119,4 @@ jobs:
         run: pip install pywebpush==2.5.0
       - name: Send opted-in film updates
         run: python scripts/send_notifications.py
+

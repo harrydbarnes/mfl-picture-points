@@ -9,9 +9,9 @@ function pulse(){
  const root=$('#pulse');root.replaceChildren();
  const saved=state.films.length>0;
  document.body.classList.toggle('returning',saved);
- const stale=Date.now()-Date.parse(state.data.checkedAt)>21600000;
- const status=el('div','fresh'+(stale?' late':''), 'Vulture · '+(state.data.leaderboardUpdated||'date unknown')+'   /   '+(stale?'Refresh delayed · Last checked ':'Last checked ')+timestamp(state.data.checkedAt));
- const retry=el('button','text-button',manualRefreshPending?'Checking…':'Check for updates');
+ const stale=Date.now()-Date.parse(state.data.checkedAt)>3600000;
+ const status=el('div','fresh'+(stale?' late':''), 'Vulture standings · '+(state.data.leaderboardUpdated||'date unknown')+'   /   '+(stale?'Refresh delayed · Last checked ':'Last checked ')+timestamp(state.data.checkedAt));
+ const retry=el('button','text-button',manualRefreshPending?'Checking…':'Check now ↻');
  retry.disabled=manualRefreshPending;
  retry.onclick=checkForUpdates;
  status.append(retry);
@@ -21,11 +21,6 @@ function pulse(){
  root.append(feedback);
  if(state.partial)root.append(el('p','late','Some detail sources could not load. Official standings remain available.'));
  if(!saved)return;
- const nav=el('nav','quick');
- for(const [label,id] of [['My films','films'],['League','leagueOverview'],['Updates','updates'],['All films','stats'],['Alerts','notificationSettings']]){
- if(id==='leagueOverview'&&!activeLeague())continue;
- const a=el('a','',label);a.href='#'+id;nav.append(a)}
- root.append(nav);
  const peers=peersNow(),me=peers.find(r=>sameTeam(r,state.team));
  if(me){const place=peers.findIndex(r=>r.score===me.score)+1;
  root.append(el('strong','place',activeLeague()+' · #'+place+' of '+peers.length+(peers.length>1?' · '+fmtPts(Math.abs(me.score-peers[place===1?1:0].score))+(place===1?' ahead':' behind first'):'')))}
@@ -46,7 +41,7 @@ function trend(peers){
  const root=$('#trend');root.replaceChildren();if(!peers.length)return;
  const snapshots=currentSnapshots();
  const section=el('details','history');section.open=snapshots.length>1;
- section.append(el('summary','','League history & gaps'));
+ section.append(el('summary','','' + activeLeague() + ' · League history & gaps'));
  const own=peers.find(r=>sameTeam(r,state.team));
  const link=new URL('./',location.href);link.searchParams.set('league',activeLeague());
  if(typeof PictureRecap!=='undefined'&&snapshots.length>1){
@@ -116,6 +111,7 @@ function upcoming(feed){
  const events=(state.ledger?.coverage||[]).filter(e=>e.date>=new Date().toISOString().slice(0,10)&&!e.status.startsWith('available')).sort((a,b)=>a.date.localeCompare(b.date));
  if(!events.length)return;
  const details=el('details','history');details.append(el('summary','','Up next · '+events[0].name+' · '+date(events[0].date)));
+ details.append(action('Add dates to calendar',()=>calendarDownload(events)));
  for(const e of events){const days=Math.ceil((Date.parse(e.date)-Date.now())/86400000);details.append(el('p','help',date(e.date)+' · '+e.name+' · '+(days?'in '+days+' days':'today')))}feed.append(details)
 }
 function eventImpact(card,films,yours,top){
@@ -177,27 +173,34 @@ async function refreshData(force=false){
  try{
  const version=await getData('version.json',Date.now()).catch(()=>({generated:Date.now()}));
  const verKey=version.dataVersion||version.generated;
- if(!force&&state.version===verKey){if(state.data){state.data.checkedAt=version.checked||state.data.checkedAt;$('#checked').textContent=timestamp(state.data.checkedAt)}pulse();return}
+ if(state.data&&Date.parse(version.checked)<Date.parse(state.data.checkedAt))throw Error('Older snapshot');
+ if(!force&&state.version===verKey&&!state.partial&&!state.leagueFailed){if(state.data){state.data.checkedAt=version.checked||state.data.checkedAt;$('#checked').textContent=timestamp(state.data.checkedAt)}pulse();return}
  const data=await getData('scores.json',verKey);
- if(!data.scores)throw Error();
+ if(version.checked)data.checkedAt=version.checked;
+ if(!data.scores||Date.parse(data.checkedAt)<Date.parse(state.data?.checkedAt))throw Error();
  state.cached=false;installScores(data);cache(':scores',data);directory=null;state.rows=[];state.compared=null;
  state.mystic=null;state.mysticIndex=null;
  state.leagueFailed=false;const league=loadLeague(activeLeague()).catch(()=>{state.leagueFailed=true});
  const paths=['critics','baseline','boxoffice','future_awards','rating_snapshots','ledger','history','forecast_history'];
- const results=await Promise.allSettled(paths.map(n=>getData(n+'.json',verKey)));
+ const details=Promise.allSettled(paths.map(n=>getData(n+'.json',verKey)));
+ state.ledger=null;state.baseline=null;state.boxoffice=null;state.critics=[];state.future=[];state.futureErrors=[];
+ historyRows.length=0;forecastHistoryRows.length=0;
+ await league;
+ render();
+ const results=await details;
  const [cc,base,box,aw,ratings,ledger,history,fhistory]=results.map(r=>r.value);
  state.critics=cc||[];state.baseline=base;state.boxoffice=box;state.future=[...(aw?.events||[]),...(ratings?.events||[])];state.futureErrors=aw?.errors||[];state.ledger=ledger;
  historyRows.splice(0,historyRows.length,...(history||[]));
  forecastHistoryRows.splice(0,forecastHistoryRows.length,...(fhistory||history||[]).filter(x=>x?.forecast));
  calculations.clear();
- await league;state.partial=results.some(r=>r.status==='rejected');if(!state.partial&&!state.leagueFailed)state.version=verKey;
+ state.partial=results.some(r=>r.status==='rejected');if(!state.partial&&!state.leagueFailed)state.version=verKey;
  $('#searchStatus').textContent='Search by team name or mini-league.';render();
  if(location.hash==='#feed'&&!state.arrived){state.arrived=true;$('#updates').scrollIntoView()}
  const token=data.checkedAt;
  const forecast=async()=>{try{const m=await getData('mystic-ball-predictions.json',verKey);
  if(token!==state.data.checkedAt)return;
  if(Object.entries(data.scores).some(([f,n])=>m.films?.[f]?.currentOfficialPoints!==n))throw Error();
- state.mystic=m;state.mysticIndex=MysticBall.indexPredictions(m);$('#mysticUpdated').textContent=date(m.lastUpdated);renderMysticLineup();renderLeague();renderStats()
+ state.mystic=m;state.mysticIndex=MysticBall.indexPredictions(m);$('#mysticUpdated').textContent=date(m.lastUpdated);renderMysticLineup();renderLeague();renderStats();overview()
  }catch{if(token!==state.data.checkedAt)return;state.version=null;$('#mysticUpdated').textContent='Forecast awaiting refresh'}};
  if(window.requestIdleCallback)requestIdleCallback(forecast,{timeout:1500});else setTimeout(forecast,50)
  if(!manualRefreshPending&&refreshFeedback){refreshFeedback='';pulse()}
@@ -221,7 +224,7 @@ function scenarios(ranked,index,meta){
  const rosters=ranked.map(x=>teamFilms(x.peer));
  if(rosters.some(r=>r.length!==8||r.some(n=>!filmPred(n))))return;
  const mine=ranked[index],other=ranked[index===0?1:0],gap=other.currentOfficial-mine.currentOfficial;
- let seed=1743,wins=0;
+ let seed=1743,wins=0,ties=0;
  function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
  for(let i=0;i<500;i++){
  const draws=new Map();
@@ -229,14 +232,14 @@ function scenarios(ranked,index,meta){
  if(!draws.has(n)){const p=filmPred(n),u=random()+random()-1;
  draws.set(n,p.projectedRemainingPoints+u*(u>0?p.ceiling-p.projectedFinalPoints:p.projectedFinalPoints-p.floor))}
  return sum+draws.get(n)},ranked[j].currentOfficial));
- const best=Math.max(...values);if(values[index]===best)wins+=1/values.filter(v=>v===best).length
+ const best=Math.max(...values);if(values[index]===best){if(values.filter(v=>v===best).length===1)wins++;else ties++}
  }
- const d=el('details','history');d.append(el('summary','','Your team finishes first in '+Math.round(wins/5)+'% of model scenarios'));
- d.append(el('p','help','500 simulated finishes using each film’s range. Shared films get the same result. Ties split first place. This measures the model’s assumptions, not real-world odds.'));
+ const d=el('details','history');d.append(el('summary','',activeLeague()+' · First outright in '+wins+' of 500 simulations ('+(wins/5).toLocaleString('en-GB')+'%) · '+ties+' joint first'));
+ d.append(el('p','help','500 simulated finishes using each film’s range. Shared films get the same result. Joint finishes are counted separately. This measures the model’s assumptions, not real-world odds.'));
  const rivals=teamFilms(other.peer).filter(f=>!state.films.includes(f)).sort((a,b)=>filmPred(b).projectedRemainingPoints-filmPred(a).projectedRemainingPoints);
  d.append(el('p','help',gap>=0?'You need to outscore '+other.peer.displayName+' by '+fmtPts(gap+1)+' to finish above them.':other.peer.displayName+' needs to outscore you by '+fmtPts(1-gap)+' to pass you.'));
  for(const f of rivals.slice(0,3))d.append(el('p','help',f+' · '+fmtPts(filmPred(f).projectedRemainingPoints)+' projected for your rival'));
  const prev=forecastHistoryRows.slice(0,-1).reverse().find(h=>totalAt(state.films,h.forecast)!==null&&totalAt(state.films,h.forecast)!==mine.projectedFinal);
  if(prev){d.append(el('strong','','Forecast changes since '+date(prev.time)));for(const f of state.films){const diff=filmPred(f).projectedFinalPoints-prev.forecast[f];if(diff)d.append(el('p','help',f+' '+fmtSigned(diff)+' pts'))}}
- meta.append(d)
+ d.id='simulations';meta.prepend(d);scenarioControls(ranked,rosters,index,meta)
 }

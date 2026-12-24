@@ -54,8 +54,8 @@ def data_version(scores, ledger, forecast):
   'leaderboardUpdated':scores.get('leaderboardUpdated'),
   'scores':scores.get('scores'),
   'changes':scores.get('changes',[])[:5],
-  'eventsCount':len(ledger.get('events',[])),
-  'eventsTail':[e.get('id') for e in ledger.get('events',[])[-5:]],
+  'events':ledger.get('events',[]),
+  'teams':hashlib.sha256((D/'teams.json.gz').read_bytes()).hexdigest() if (D/'teams.json.gz').exists() else None,
   'coverage':ledger.get('coverage',[]),
   'forecast':{k:v.get('projectedFinalPoints') for k,v in (forecast or {}).items()},
  }

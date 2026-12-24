@@ -12,7 +12,7 @@
  async function saveSubscription(sub){if(!films().length)throw Error('Choose your films first so updates can be matched to your team.');await call('POST',{subscription:sub.toJSON(),films:films(),cadence:frequency.value});localStorage.setItem(prefsKey,frequency.value);localStorage.setItem(activeKey,'yes')}
  async function current(){return registration?.pushManager.getSubscription()}
  async function display(){
-  if(!config?.serviceUrl||!config?.vapidPublicKey){root.hidden=true;say('Notifications are being set up.');enable.disabled=true;return}
+  if(!config?.serviceUrl||!config?.vapidPublicKey){root.hidden=false;say('Push alerts are unavailable. You can add upcoming dates to your calendar in Updates.');enable.hidden=true;frequency.disabled=true;return}
   root.hidden=false;
   const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(ios&&!window.matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){say('On iPhone or iPad, add this site to your Home Screen, then open it from there to turn on notifications.');enable.disabled=true;return}
