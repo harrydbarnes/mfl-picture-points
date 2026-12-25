@@ -160,3 +160,21 @@ body{--pp-ease:cubic-bezier(.22,1,.36,1)}
  #teamMenu [role=switch]:before{transition:transform 160ms var(--pp-ease)}
  #teamMenu [role=switch]:after{transition:background-color 160ms var(--pp-ease)}
 }
+@media(prefers-reduced-motion:no-preference){
+ button:not(:disabled),#dock a{transition:scale 100ms var(--pp-ease),color 140ms var(--pp-ease),background-color 140ms var(--pp-ease)}
+ button:not(:disabled):active,#dock a:active{scale:.97}
+ @media(hover:hover){:is(.text-button,.pp-action,.film-toggle,.pending-tile):hover{background-color:color-mix(in srgb,var(--green) 9%,transparent)}}
+ @supports selector(:has(*)){
+  #dock::before{content:"";position:absolute;left:5px;top:5px;bottom:calc(5px + env(safe-area-inset-bottom));width:calc((100% - 10px)/5);border-radius:22px;background:#264f3f;transition:translate 180ms var(--pp-ease)}
+  #dock a{position:relative}
+  #dock [aria-current=page]{background:transparent}
+  #dock:has(a:nth-child(2)[aria-current=page])::before{translate:100%}
+  #dock:has(a:nth-child(3)[aria-current=page])::before{translate:200%}
+  #dock:has(a:nth-child(4)[aria-current=page])::before{translate:300%}
+  #dock:has(a:nth-child(5)[aria-current=page])::before{translate:400%}
+ }
+ @supports (interpolate-size:allow-keywords){
+  :is(.history,.feed-card)::details-content{interpolate-size:allow-keywords;height:0;overflow:clip;transition:height 200ms var(--pp-ease),content-visibility 200ms allow-discrete}
+  :is(.history,.feed-card)[open]::details-content{height:auto}
+ }
+}

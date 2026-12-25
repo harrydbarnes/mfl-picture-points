@@ -15,11 +15,48 @@ function teamFilms(r){return (r.movies||'').split(', ')}
 function sameTeam(a,b){return !!a&&!!b&&a.displayName===b.displayName&&(a.leagueName||'')===(b.leagueName||'')&&(!a.movies||!b.movies||a.movies===b.movies)}
 function addSource(container,url,label='Source'){const a=el('a','',label+' ↗');a.href=url;a.target='_blank';a.rel='noreferrer';container.append(a)}
 function teamSummary(r){return {displayName:r.displayName,leagueName:r.leagueName,ranking:r.ranking,score:r.score,movies:r.movies}}
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const motionEase='cubic-bezier(.22,1,.36,1)';
 function openDetail(film){
- const rows=[...document.querySelectorAll('#films .film')];state.openFilm=state.openFilm===film?null:film;
- rows.forEach((row,i)=>{const name=state.films[i],open=name===state.openFilm;
- row.querySelector('.film-detail')?.remove();const b=row.querySelector('.film-toggle');b.setAttribute('aria-expanded',String(open));
- const pts=row.querySelector('.film-points');pts.textContent=pts.textContent.replace(/[+−]$/,open?'−':'+');if(open)row.append(filmDetail(name))})
+ state.openFilm=state.openFilm===film?null:film;
+ document.querySelectorAll('#films .film').forEach((row,i)=>{
+  const name=state.films[i],open=name===state.openFilm;
+  const b=row.querySelector('.film-toggle');
+  if(b.getAttribute('aria-expanded')===String(open))return;
+  b.setAttribute('aria-expanded',String(open));
+  const pts=row.querySelector('.film-points');
+  pts.textContent=pts.textContent.replace(/[+−]$/,open?'−':'+');
+  const prior=row.querySelector('.film-detail');
+  const height=prior?.getBoundingClientRect().height||0;
+  const detail=prior||filmDetail(name);
+  if(!prior)row.append(detail);
+  detail.getAnimations().forEach(a=>a.cancel());
+  if(reducedMotion.matches){if(!open)detail.remove();return}
+  detail.style.overflow='hidden';
+  const animation=detail.animate([
+   {height:height+'px',opacity:prior?1:0},
+   {height:(open?detail.scrollHeight:0)+'px',opacity:open?1:0}
+  ],{duration:200,easing:motionEase});
+  animation.onfinish=()=>{if(!open)detail.remove();else detail.style.overflow=''};
+ });
+}
+let lastScore=null;
+function displayScore(value){
+ const target=$('#total');
+ const identity=JSON.stringify([state.team?.displayName,state.team?.leagueName,state.films]);
+ const previous=lastScore;
+ lastScore={identity,value};
+ const number=document.createTextNode(value===null?'—':value.toLocaleString('en-GB'));
+ target.replaceChildren(number,el('small','',value===null?'':'pts'));
+ if(reducedMotion.matches||previous?.identity!==identity||!Number.isFinite(previous.value)||!Number.isFinite(value)||previous.value===value||!target.offsetWidth||state.cached)return;
+ const start=performance.now();
+ function tick(time){
+  if(!number.isConnected)return;
+  const t=Math.max(0,Math.min(1,(time-start)/450));
+  number.data=Math.round(value+(previous.value-value)*(1-t)**3).toLocaleString('en-GB');
+  if(t<1)requestAnimationFrame(tick);
+ }
+ tick(start);
 }
 function fmtSigned(n){const v=Number(n)||0;return `${v>0?'+':''}${v.toLocaleString('en-GB')}`}
 function fmtPts(n){return `${Number(n||0).toLocaleString('en-GB')} pts`}
@@ -71,7 +108,7 @@ function renderMysticLineup(){
  }
  box.append(card);
 }
-function render(){const s=state.data?.scores||{};const have=state.films.length>0;$('#dashboard').hidden=!have;$('#setupBody').hidden=have&&!state.editing;$('#editSetup').hidden=!have||state.editing;$('.setup').classList.toggle('minimised',have&&!state.editing);$('#filmCount').textContent=state.films.length+'/8';$('#teamTitle').textContent=state.team?.displayName||'Your films';$('#teamMeta').textContent=state.team?[state.team.leagueName,`Official rank #${Number(state.team.ranking).toLocaleString()}`].filter(Boolean).join(' · '):($('#leagueInput').value?`Mini-league: ${$('#leagueInput').value}`:'Manual line-up');let unknown=state.films.filter(f=>s[f]===undefined);let sum=state.films.reduce((a,f)=>a+(s[f]??0),0);$('#total').replaceChildren(document.createTextNode(state.team&&state.rows.some(r=>sameTeam(r,state.team))?state.team.score.toLocaleString():unknown.length?'—':sum.toLocaleString()+' '),el('small','',unknown.length?'':'pts'));let mismatch=state.team&&!unknown.length&&sum!==state.team.score;$('#scoreNote').textContent=unknown.length?'Some film scores are unavailable.':mismatch?`Latest official team total: ${state.team.score.toLocaleString()} pts. Data snapshots differ.`:'Film scores reconstructed from the official leaderboard.';let box=$('#films');box.replaceChildren();state.films.forEach((film,i)=>{const row=el('div','film');row.append(el('span','film-index',String(i+1).padStart(2,'0')));const toggle=el('button','film-toggle');toggle.setAttribute('aria-expanded',String(state.openFilm===film));toggle.setAttribute('aria-label',`${film}, ${s[film]===undefined?'score unavailable':s[film]+' points'}, show scoring details`);const titleWrap=el('span','film-title-wrap');titleWrap.append(el('span','film-name',film));const pred=filmPred(film);if(pred){titleWrap.append(el('span','film-proj',`✦ Proj. ${pred.projectedFinalPoints.toLocaleString('en-GB')} pts (${fmtSigned(pred.projectedRemainingPoints)} rem.)`))}toggle.append(titleWrap,el('span','film-points',s[film]===undefined?'Unavailable':`${s[film]} pts ${state.openFilm===film?'−':'+'}`));toggle.onclick=()=>openDetail(film);row.append(toggle);const rm=el('button','remove','×');rm.setAttribute('aria-label',`Remove ${film}`);rm.onclick=()=>{state.films.splice(i,1);state.team=null;state.openFilm=null;save();render()};row.append(rm);if(state.openFilm===film)row.append(filmDetail(film));box.append(row)});renderMysticLineup();renderTeamBreakdown();renderLeague();renderStats();renderFeed();pulse();overview()}
+function render(){const s=state.data?.scores||{};const have=state.films.length>0;$('#dashboard').hidden=!have;$('#setupBody').hidden=have&&!state.editing;$('#editSetup').hidden=!have||state.editing;$('.setup').classList.toggle('minimised',have&&!state.editing);$('#filmCount').textContent=state.films.length+'/8';$('#teamTitle').textContent=state.team?.displayName||'Your films';$('#teamMeta').textContent=state.team?[state.team.leagueName,`Official rank #${Number(state.team.ranking).toLocaleString()}`].filter(Boolean).join(' · '):($('#leagueInput').value?`Mini-league: ${$('#leagueInput').value}`:'Manual line-up');let unknown=state.films.filter(f=>s[f]===undefined);let sum=state.films.reduce((a,f)=>a+(s[f]??0),0);displayScore(state.team&&state.rows.some(r=>sameTeam(r,state.team))?state.team.score:unknown.length?null:sum);let mismatch=state.team&&!unknown.length&&sum!==state.team.score;$('#scoreNote').textContent=unknown.length?'Some film scores are unavailable.':mismatch?`Latest official team total: ${state.team.score.toLocaleString()} pts. Data snapshots differ.`:'Film scores reconstructed from the official leaderboard.';let box=$('#films');box.replaceChildren();state.films.forEach((film,i)=>{const row=el('div','film');row.append(el('span','film-index',String(i+1).padStart(2,'0')));const toggle=el('button','film-toggle');toggle.setAttribute('aria-expanded',String(state.openFilm===film));toggle.setAttribute('aria-label',`${film}, ${s[film]===undefined?'score unavailable':s[film]+' points'}, show scoring details`);const titleWrap=el('span','film-title-wrap');titleWrap.append(el('span','film-name',film));const pred=filmPred(film);if(pred){titleWrap.append(el('span','film-proj',`✦ Proj. ${pred.projectedFinalPoints.toLocaleString('en-GB')} pts (${fmtSigned(pred.projectedRemainingPoints)} rem.)`))}toggle.append(titleWrap,el('span','film-points',s[film]===undefined?'Unavailable':`${s[film]} pts ${state.openFilm===film?'−':'+'}`));toggle.onclick=()=>openDetail(film);row.append(toggle);const rm=el('button','remove','×');rm.setAttribute('aria-label',`Remove ${film}`);rm.onclick=()=>{state.films.splice(i,1);state.team=null;state.openFilm=null;save();render()};row.append(rm);if(state.openFilm===film)row.append(filmDetail(film));box.append(row)});renderMysticLineup();renderTeamBreakdown();renderLeague();renderStats();renderFeed();pulse();overview()}
 function awardDate(label){return label.startsWith('Gotham')?(label.includes('nominations')?'2026-10-27':'2026-11-30'):label.startsWith('AARP')?'2026-11-23':label.startsWith('Independent')?'2026-12-02':label.startsWith('New York')?'2026-12-01':label.startsWith('National')?'2026-12-02':null}
 function calculate(film){if(!calculations.has(film))calculations.set(film,reconcileScore(film,state.data?.scores?.[film],state.baseline,state.boxoffice,state.critics,state.data?.leaderboardUpdated,state.future));return calculations.get(film)}
 function detailRow(container,label,points,sub,signed=true){const row=el('div','detail-row');const left=el('span','',label);if(sub)left.append(el('div','detail-sub',sub));row.append(left,el('span','',`${signed&&points>0?'+':''}${Number(points).toLocaleString('en-GB')} pts`));container.append(row)}
