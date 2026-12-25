@@ -201,6 +201,12 @@ function overview(){
  root.append(el('h3','',since+' · '+fmtSigned(mine.reduce((s,x)=>s+x[1],0))+' pts'));
  for(const [f,n] of mine.slice(0,3))root.append(pair(f,fmtSigned(n)));
  root.append(action('All updates →',()=>location.hash='news'));
+ const nextEvent=(state.ledger?.coverage||[]).filter(e=>e.date>=new Date().toISOString().slice(0,10)&&!e.status.startsWith('available')).sort((a,b)=>a.date.localeCompare(b.date))[0];
+ if(nextEvent){
+  const days=Math.ceil((Date.parse(nextEvent.date)-Date.now())/86400000);
+  const when=days>1?'in '+days+' days':days===1?'tomorrow':'today';
+  root.append(el('h3','','Up next'),pair(nextEvent.name,date(nextEvent.date).replace(/ [0-9]{4}$/,'')+' · '+when),action('Full schedule →',()=>location.hash='news'));
+ }
  const review=panel('Your week · '+since);
  for(const [f,n] of mine)review.append(pair(f,fmtSigned(n)));
  if(!mine.length)review.append(el('p','help','No changes recorded for your picks.'));

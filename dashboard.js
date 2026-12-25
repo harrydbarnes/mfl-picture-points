@@ -33,13 +33,14 @@ function pulse(){
  const root=$('#pulse');root.replaceChildren();
  const saved=state.films.length>0;
  document.body.classList.toggle('returning',saved);
- const stale=Date.now()-Date.parse(state.data.checkedAt)>3600000;
+ const stale=Date.now()-Date.parse(state.data.checkedAt)>21600000;
  const status=el('div','fresh'+(stale?' late':''));
  const age=Math.max(0,Math.floor((Date.now()-Date.parse(state.data.checkedAt))/60000));
  const elapsed=age<1?'just now':age<60?age+' min ago':age<1440?Math.floor(age/60)+'h ago':Math.floor(age/1440)+'d ago';
  const details=el('details','check-info');
  details.append(el('summary','',(stale?'Delayed · ':'')+'Checked '+elapsed));
  details.append(el('p','help','Vulture standings · '+(state.data.leaderboardUpdated||'date unknown')+' · Checked '+timestamp(state.data.checkedAt)));
+ details.append(el('p','help','Tracker checks every ~30 min and adds completed weekend box office; official totals follow Vulture’s periodic (usually weekly) updates.'));
  status.append(details);
  const retry=el('button','text-button',manualRefreshPending?'Checking…':'Check now ↻');
  retry.disabled=manualRefreshPending;
@@ -262,6 +263,19 @@ function boot(){
  if(shared&&shared!==activeLeague()){$('#teamSearch').value=shared;state.editing=true}
  const data=readCache(':scores'),league=readCache(':league');
  if(data?.scores&&state.films.length){installScores(data);state.cached=true;if(league?.name===activeLeague()&&league.time===data.checkedAt&&league.count===league.rows.length)state.rows=league.rows;render()}
+ const sampleBtn=$('#sampleTeamBtn');
+ if(sampleBtn)sampleBtn.onclick=async()=>{
+  sampleBtn.disabled=true;sampleBtn.textContent='Loading sample…';
+  try{
+   const list=await allTeams();
+   const scores=state.data?.scores||{};
+   const valid=t=>{const f=teamFilms(t);return f.length===8&&f.every(x=>scores[x]!==undefined)};
+   const pick=list.find(t=>(t.leagueName||'').trim()&&valid(t))||list.find(valid);
+   if(!pick)throw Error();
+   state.rows=list;location.hash='home';state.team=teamSummary(pick);state.films=teamFilms(pick);state.editing=false;state.compared=null;state.shown=10;$('#leagueInput').value=pick.leagueName||'';$('#results').replaceChildren();$('#searchStatus').textContent='Sample team loaded. Search above anytime to switch to your own team.';save();render();$('#dashboard').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch{$('#searchStatus').textContent='Could not load a sample team. Try searching above.'}
+  finally{sampleBtn.disabled=false;sampleBtn.textContent='Preview a sample team ↗'}
+ };
  refreshData().then(()=>{if(shared&&shared!==activeLeague()&&state.data)findTeams()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshData()});
  setInterval(()=>{if(!document.hidden)refreshData()},300000);
