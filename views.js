@@ -16,6 +16,7 @@ function panel(label){
  return d;
 }
 function showPage(){
+ dismissReason();
  const hash=location.hash.slice(1);
  const view=Object.hasOwn(tabs,hash)?hash:({feed:'news',updates:'news',leagueOverview:'standings',stats:'picks',films:'picks',notificationSettings:'news'}[hash]||'home');
  document.body.dataset.view=view;
@@ -41,7 +42,13 @@ function setupViews(){
  const settings=el('dialog');
  settings.id='teamMenu';
  settings.setAttribute('aria-labelledby','menuHeading');
- const trigger=action('Teams & settings  ⌄',()=>settings.showModal());
+ const trigger=action('Teams & settings  ⌄',()=>{
+  dismissReason();
+  const r=trigger.getBoundingClientRect();
+  settings.style.setProperty('--edge',Math.max(12,innerWidth-r.right)+'px');
+  settings.style.setProperty('--below',r.bottom+6+'px');
+  settings.showModal();
+ });
  trigger.id='preferences';
  trigger.setAttribute('aria-haspopup','dialog');
  $('header').append(trigger);
@@ -52,10 +59,38 @@ function setupViews(){
  const close=action('×',()=>settings.close());
  close.setAttribute('aria-label','Close settings');
  head.append(heading,close);
+ const handle=el('div','sheet-handle');
+ handle.setAttribute('aria-hidden','true');
+ settings.append(handle);
+ let start;
+ function dismiss(){
+  if(settings.classList.contains('closing'))return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){settings.close();return}
+  settings.classList.add('closing');
+  setTimeout(()=>{settings.close();settings.classList.remove('closing');settings.style.translate=''},150);
+ }
+ close.onclick=dismiss;
+ settings.oncancel=e=>{e.preventDefault();dismiss()};
+ function drag(e){
+  if(!matchMedia('(max-width:600px)').matches||e.target.closest('button'))return;
+  start=e.clientY;
+  e.currentTarget.setPointerCapture(e.pointerId);
+ }
+ for(const area of [handle,head]){
+  area.onpointerdown=drag;
+  area.onpointermove=e=>{
+   if(start!==undefined)settings.style.translate='0 '+Math.max(0,e.clientY-start)+'px';
+  };
+  area.onpointerup=area.onpointercancel=e=>{
+   if(e.type==='pointerup'&&e.clientY-start>65)dismiss();
+   start=undefined;
+   if(!settings.classList.contains('closing'))settings.style.translate='';
+  };
+ }
  settings.addEventListener('click',event=>{
   if(event.target===settings){
    const r=settings.getBoundingClientRect();
-   if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)settings.close();
+   if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dismiss();
   }
  });
  const profiles=el('div');profiles.id='profiles';
@@ -82,11 +117,28 @@ function setupViews(){
    else settings.querySelector('.menu-message').textContent='Enable alerts in Updates first.';
   }))
  }
+ const icons={
+  theme:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z',
+  external:'M14 4H20V10M20 4L10 14M10 5H4V20H19V14',
+  reset:'M4 11a8 8 0 1 1 2 7M4 4V11H11',
+  install:'M12 3V16M7 11L12 16L17 11M4 16V21H20V16',
+  bell:'M5 17H19L17 14V9A5 5 0 0 0 7 9V14ZM10 20H14',
+  team:'M4 20V16L16 4L20 8L8 20ZM13 7L17 11'
+ };
+ function icon(node,id){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+  const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',icons[id]);
+  svg.append(path);node.prepend(svg)
+ }
+ icon(theme,'theme');icon(links.querySelector('a'),'external');icon(reset,'reset');
+ if(links.children.length>2)icon(links.lastElementChild,'bell');
+ profiles.decorate=node=>icon(node,'team');
  settings.append(head,profiles,links,el('p','menu-message'),reset);
  window.addEventListener('beforeinstallprompt',e=>{
   e.preventDefault();
   const b=action('Install Picture Points',()=>{e.prompt();b.remove()});
-  links.append(b)
+  icon(b,'install');links.append(b)
  });
  if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)links.append(el('p','help','In Safari choose Share, then Add to Home Screen.'));
  window.addEventListener('hashchange',showPage);
@@ -114,7 +166,7 @@ function savedTeams(){
   if(!sameTeam(t,state.team))line.append(action('Forget',()=>{cache(':profiles',list.filter(x=>x!==t));savedTeams()}));
   root.append(line)
  }
- root.append(action('Edit or switch team',()=>$('#editSetup').click()))
+ root.append(action('Edit or switch team',()=>$('#editSetup').click()));root.decorate(root.lastElementChild)
 }
 function overview(){
  const root=$('#overview');root.replaceChildren();

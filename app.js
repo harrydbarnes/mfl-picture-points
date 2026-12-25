@@ -76,16 +76,60 @@ function awardDate(label){return label.startsWith('Gotham')?(label.includes('nom
 function calculate(film){if(!calculations.has(film))calculations.set(film,reconcileScore(film,state.data?.scores?.[film],state.baseline,state.boxoffice,state.critics,state.data?.leaderboardUpdated,state.future));return calculations.get(film)}
 function detailRow(container,label,points,sub,signed=true){const row=el('div','detail-row');const left=el('span','',label);if(sub)left.append(el('div','detail-sub',sub));row.append(left,el('span','',`${signed&&points>0?'+':''}${Number(points).toLocaleString('en-GB')} pts`));container.append(row)}
 function pendingReason(index){
- if(index===4)return 'These points are already in your official score. The available results only explain part of the total. We check for matching results on each refresh. There is no confirmed date for the remaining breakdown.';
+ if(index===4)return ['Pending attribution','Date unconfirmed','Already included in your score. We check each refresh for evidence explaining the remaining points.'];
  const critics=index===2;
  const source=critics?'Metacritic':'Letterboxd';
  const day=state.ledger?.coverage?.find(e=>e.name===source+' scoring')?.date||(critics?'2027-01-04':'2027-03-01');
  const label=new Date(day+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
  const what=critics?'Critics points use Metacritic scores. Critics’ awards count under Awards.':'Audience points use Letterboxd ratings.';
- return what+' '+(today<day?'Scoring starts on '+label+'. Points appear once Vulture updates the standings.':'The scoring date was '+label+'. We’re waiting for enough scoring-day evidence to confirm this breakdown.');
+ return [critics?'Critics scoring':'Audience scoring',label,what+' '+(today<day?'Points appear after Vulture updates the standings.':'We’re waiting for scoring-day evidence to confirm this breakdown.')];
 }
-function renderTeamBreakdown(){const root=$('#teamBreakdown');root.replaceChildren();if(!state.films.length)return;if(!state.ledger&&!state.baseline)return;
+let dismissReason=()=>{};
+function showReason(button,parts,pinned=false){
+ dismissReason();
+ const hint=$('#pendingReason');
+ const events=new AbortController();
+ const options={signal:events.signal};
+ const [title,day,copy]=parts;
+ hint.replaceChildren(el('strong','',title),el('b','',day),el('span','',copy));
+ hint.hidden=false;
+ button.setAttribute('aria-expanded','true');
+ button.dataset.pinned=String(pinned);
+ function position(){
+  const r=button.getBoundingClientRect();
+  const bottom=Math.min(innerHeight,$('#dock').getBoundingClientRect().top)-12;
+  const width=hint.offsetWidth,height=hint.offsetHeight;
+  const centre=r.left+r.width/2;
+  const x=Math.max(12,Math.min(centre-width/2,innerWidth-width-12));
+  const above=r.bottom+height+12>bottom&&r.top>bottom-r.bottom;
+  hint.classList.toggle('above',above);
+  hint.style.left=x+'px';
+  hint.style.top=Math.max(8,Math.min(bottom-height,above?r.top-height-10:r.bottom+10))+'px';
+  hint.style.setProperty('--tip',Math.min(width-18,Math.max(18,centre-x))+'px');
+ }
+ position();
+ function close(){
+  events.abort();
+  hint.hidden=true;
+  button.setAttribute('aria-expanded','false');
+  delete button.dataset.pinned;
+  dismissReason=()=>{};
+ }
+ dismissReason=close;
+ document.addEventListener('pointerdown',e=>{
+  if(!button.contains(e.target)&&!hint.contains(e.target))close();
+ },options);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()},options);
+ window.addEventListener('resize',position,options);
+ window.addEventListener('scroll',close,options);
+ $('#breakdownPanel').addEventListener('toggle',close,options);
+ if(!pinned){
+  button.addEventListener('pointerleave',e=>{if(!hint.contains(e.relatedTarget))close()},options);
+  button.addEventListener('blur',close,options);
+ }
+}
+function renderTeamBreakdown(){dismissReason();const root=$('#teamBreakdown');root.replaceChildren();if(!state.films.length)return;if(!state.ledger&&!state.baseline)return;
 const totals=[0,0,0,0,0];let matched=0;
 for(const film of state.films){
  const x=calculate(film);if(!x)continue;
@@ -103,19 +147,6 @@ const hint=el('div','pending-hint');
 hint.id='pendingReason';
 hint.hidden=true;
 hint.setAttribute('role','status');
-let pinned=null;
-function explain(button,message){
- hint.textContent=message;
- hint.hidden=false;
- for(const b of wrap.querySelectorAll('button'))b.setAttribute('aria-expanded',String(b===button));
-}
-function restore(){
- if(pinned)explain(pinned,pinned.dataset.reason);
- else{
-  hint.hidden=true;
-  for(const b of wrap.querySelectorAll('button'))b.setAttribute('aria-expanded','false');
- }
-}
 ['Box office','Awards','Critics','Audience','Pending attribution'].forEach((label,i)=>{
  if(i===4&&!totals[i])return;
  const pending=(i===2||i===3)&&!totals[i]&&matched<state.films.length;
@@ -124,15 +155,13 @@ function restore(){
  content.append(el('strong','',pending?'Pending':fmtPts(totals[i])),el('span','',label));
  if(content!==tile){
   const reason=pendingReason(i);
-  content.dataset.reason=reason;
   content.setAttribute('aria-controls',hint.id);
   content.setAttribute('aria-expanded','false');
-  content.onmouseenter=()=>explain(content,reason);
-  content.onmouseleave=restore;
-  content.onfocus=()=>explain(content,reason);
-  content.onblur=restore;
-  content.onclick=()=>{pinned=pinned===content?null:content;restore()};
-  content.onkeydown=e=>{if(e.key==='Escape'){pinned=null;restore()}};
+  content.onpointerenter=e=>{
+   if(e.pointerType==='mouse'&&!content.dataset.pinned)showReason(content,reason);
+  };
+  content.onfocus=()=>{if(content.matches(':focus-visible')&&!content.dataset.pinned)showReason(content,reason)};
+  content.onclick=()=>content.dataset.pinned==='true'?dismissReason():showReason(content,reason,true);
   tile.append(content);
  }
  wrap.append(tile);
