@@ -237,7 +237,7 @@ function renderSourceStatus(feed){
 }
 function renderFeed(){
  if(state.films.length&&document.body.dataset.view!=='news')return;
- const feed=$('#feed');feed.replaceChildren();upcoming(feed);renderSourceStatus(feed);const groups=new Map();
+ const feed=$('#feed');feed.replaceChildren();const groups=new Map();
  function add(id,title,day,result,source,type){if(!day)return;let g=groups.get(id);if(!g){g={id,title,date:day,source,type,results:[]};groups.set(id,g)}g.results.push(result)}
  for(const n of state.critics)add('critics-2026-12-04','Critics Choice nominations','2026-12-04',{film:n.film,label:n.category,points:n.points},n.url,'awards');
  for(const event of state.future)for(const n of event.results)add(event.id,event.title,event.date,{film:n.film,label:n.category,points:n.points},event.source,event.type||'awards');
@@ -246,11 +246,17 @@ function renderFeed(){
  for(const [film,record] of Object.entries(state.boxoffice?.films||{}))for(const e of record.events||[])add('box-'+e.date,'Domestic box office · week ending '+date(e.date),e.date,{film,label:e.label,points:e.points},e.url,'box');
  for(const c of state.data?.changes||[])add('leaderboard-'+c.date.slice(0,10),'Official leaderboard update',c.date,{film:c.film,label:`${c.before} → ${c.after} points`,points:c.delta},state.data.leaderboardUrl,'leaderboard');
  const selected=selectFeedCards([...groups.values()],state.filter==="league"?"mine":state.filter,state.filter==="league"?[...new Set(peersNow().flatMap(teamFilms))]:state.films,sameFilm);
- if(!selected.events.length&&!selected.changes.length){const empty=state.filter==='mine'&&!state.films.length?'Choose your films to see their updates here.':state.filter==='mine'?'No updates for your films yet.':'No '+(state.filter==='awards'?'awards':state.filter==='box'?'box office':'season')+' updates yet.';feed.append(el('p','empty',empty));return}
+ if(!selected.events.length&&!selected.changes.length){const empty=state.filter==='mine'&&!state.films.length?'Choose your films to see their updates here.':state.filter==='mine'?'No updates for your films yet.':'No '+(state.filter==='awards'?'awards':state.filter==='box'?'box office':'season')+' updates yet.';feed.append(el('p','empty',empty));upcoming(feed);renderSourceStatus(feed);return}
  const changesSection=el('details','leaderboard-changes');changesSection.open=!!state.leaderboardOpen;changesSection.addEventListener('toggle',()=>{state.leaderboardOpen=changesSection.open});if(selected.changes.length){changesSection.append(el('summary','',`Official leaderboard changes · ${selected.changes.length} update${selected.changes.length===1?'':'s'}`),el('p','help','These are total score changes published by Vulture. They can include several events and may overlap with the awards and box-office updates above; the leaderboard does not identify their causes.'));}
- for(const card of [...selected.events,...selected.changes]){const byFilm=new Map();for(const r of card.results){let key=[...byFilm.keys()].find(f=>sameFilm(f,r.film))||r.film;let x=byFilm.get(key)||{film:key,points:0,items:[]};x.points+=r.points;x.items.push(r);byFilm.set(key,x)}const films=[...byFilm.values()].sort((a,b)=>b.points-a.points||a.film.localeCompare(b.film));const yours=films.filter(x=>state.films.some(f=>sameFilm(f,x.film)));const section=el('article','feed-card');const button=el('button','feed-card-toggle');button.setAttribute('aria-expanded',String(state.feedOpen.has(card.id)));let top=el('span','feed-card-body');top.append(el('span','event-date',date(card.date)),el('strong','feed-card-title',card.title),el('span','feed-card-meta',`${films.length} film${films.length===1?'':'s'} · ${films.reduce((n,f)=>n+f.points,0)} ${card.type==='leaderboard'?'changed':'reported'} pts · ${films[0].film} ${films[0].points>=0?'+':''}${films[0].points}`));if(yours.length){let own=el('span','feed-own');for(const x of yours)own.append(el('span','feed-chip',`${x.film} ${x.points>=0?'+':''}${x.points}`));top.append(own)}eventImpact(card,films,yours,top);button.append(top,el('span','feed-arrow',state.feedOpen.has(card.id)?'−':'+'));button.onclick=()=>{state.feedOpen.has(card.id)?state.feedOpen.delete(card.id):state.feedOpen.add(card.id);renderFeed()};section.append(button);
+ for(const card of [...selected.events,...selected.changes]){const byFilm=new Map();for(const r of card.results){let key=[...byFilm.keys()].find(f=>sameFilm(f,r.film))||r.film;let x=byFilm.get(key)||{film:key,points:0,items:[]};x.points+=r.points;x.items.push(r);byFilm.set(key,x)}const films=[...byFilm.values()].sort((a,b)=>b.points-a.points||a.film.localeCompare(b.film));const yours=films.filter(x=>state.films.some(f=>sameFilm(f,x.film)));const section=el('article','feed-card');const button=el('button','feed-card-toggle');button.setAttribute('aria-expanded',String(state.feedOpen.has(card.id)));let top=el('span','feed-card-body');top.append(el('span','event-date',date(card.date)),el('strong','feed-card-title',card.title),el('span','feed-card-meta',`${films.length} film${films.length===1?'':'s'} · ${films.reduce((n,f)=>n+f.points,0)} ${card.type==='leaderboard'?'changed':'reported'} pts · ${films[0].film} ${films[0].points>=0?'+':''}${films[0].points}`));if(yours.length){let own=el('span','feed-own');const entries=[{film:'Your films',points:yours.reduce((sum,x)=>sum+x.points,0)},...yours];
+ for(const x of entries){
+  const item=el('span','update-line');
+  item.append(el('span','',x.film),el('strong','',fmtSigned(x.points)+' pts'));
+  own.append(item)
+ }top.append(own)}eventImpact(card,films,yours,top);button.append(top,el('span','feed-arrow',state.feedOpen.has(card.id)?'−':'+'));button.onclick=()=>{state.feedOpen.has(card.id)?state.feedOpen.delete(card.id):state.feedOpen.add(card.id);renderFeed()};section.append(button);
  if(state.feedOpen.has(card.id)){let detail=el('div','feed-card-detail');detail.append(el('p','help',card.type==='box'?'Points calculated from weekend gross, milestones and No. 1 finishes. Official scoring may use a different cut-off.':card.type==='awards'?'Points follow published rules. Results are sourced but their inclusion in the official leaderboard is not confirmed.':card.type==='critical'||card.type==='audience'?'Scoring-day observations are sourced individually. The official leaderboard may not yet include these points.':'Changes in the published leaderboard; the reason for each change may be unknown.'));for(const x of films){let row=el('div','feed-film');let title=el('div','feed-film-title',x.film);if(state.films.some(f=>sameFilm(f,x.film)))title.append(el('span','tag','YOUR FILM'));let line=el('div','feed-film-head');line.append(title,el('strong','',`${x.points>=0?'+':''}${x.points} pts`));row.append(line);for(const r of x.items)row.append(el('p','',`${r.label} · ${r.points>=0?'+':''}${r.points} pts`));detail.append(row)}if(card.source)addSource(detail,card.source,'Source');section.append(detail)}(card.type==='leaderboard'?changesSection:feed).append(section)}
  if(selected.changes.length)feed.append(changesSection);
+ upcoming(feed);renderSourceStatus(feed);
 }
 
 async function findTeams(){const query=$('#teamSearch').value.trim().toLocaleLowerCase();const results=$('#results');results.replaceChildren();if(query.length<2){$('#searchStatus').textContent='Enter at least two characters.';return}$('#searchStatus').textContent='Searching…';let directoryRows;
@@ -267,6 +273,7 @@ function syncLeagueModeButtons(){
  $('#leagueModeMystic').disabled=!state.mystic;
 }
 function renderLeague(){
+ $('#mysticLineup #simulations')?.remove();
  if(!['standings','forecast'].includes(document.body.dataset.view))return;
  const name=activeLeague();
  const section=$('#leagueOverview');section.hidden=!state.films.length||!name;if(section.hidden)return;
@@ -280,6 +287,8 @@ function renderLeague(){
  if(!isMystic){
   let yourIndex=peers.findIndex(r=>sameTeam(r,state.team));
   const summary=el('p','help',`${peers.length.toLocaleString()} teams${yourIndex>=0?` · your position #${peers.findIndex(r=>r.score===peers[yourIndex].score)+1}`:''}`);
+  const gap=leagueGap(peers,peers[yourIndex]);
+  if(gap)summary.append(el('span','lead-caption',gap));
   list.append(summary);
   let display=peers.slice(0,state.shown);if(yourIndex>=state.shown)display=[...display,peers[yourIndex]];
   display.forEach(r=>{
@@ -294,6 +303,8 @@ function renderLeague(){
   const ranked=MysticBall.rankMiniLeague(peers,state.data?.scores||{},state.mystic,teamFilms);
   const yourIndex=ranked.findIndex(x=>sameTeam(x.peer,state.team));
   meta.hidden=false;scenarios(ranked,yourIndex,meta);
+  const projection=$('#mysticLineup .mystic-card-head');
+  if(projection&&meta.querySelector('#simulations'))projection.after(meta.querySelector('#simulations'));
   meta.append(el('p','help mystic-banner',`✦ Mystic Ball projected final standings through the 2027 Oscars · Last updated ${timestamp(state.mystic.lastUpdated)}. Ranges are estimated plausible spreads, not guarantees.`));
   const summary=el('p','help',`${ranked.length.toLocaleString()} teams${yourIndex>=0?` · your projected position #${ranked[yourIndex].projectedRank} (official #${ranked[yourIndex].officialRank})`:''}`);
   list.append(summary);

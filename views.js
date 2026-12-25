@@ -175,7 +175,7 @@ function overview(){
  const peers=peersNow(), name=activeLeague();
  $('#forecastName').textContent=name||'Your forecast';
  $('#forecastName').hidden=!!name;
- if(name)$('#mysticLeagueMeta').after($('#mysticLineup'));
+ if(name)$('#mysticLeagueMeta').before($('#mysticLineup'));
  else $('#forecastName').after($('#mysticLineup'));
  if(name){
   const previous=totalAt(state.films,state.previous);
@@ -184,7 +184,9 @@ function overview(){
   root.append(el('h3','','Standings'));
   for(const r of peers.slice(0,5)){
    const rank=peers.findIndex(x=>x.score===r.score)+1;
-   root.append(pair('#'+rank+'　'+r.displayName,fmtPts(r.score)))
+   const line=el('div','home-standing'+(sameTeam(r,state.team)?' selected':''));
+   line.append(el('span','','#'+rank),el('span','',r.displayName),el('strong','',fmtPts(r.score)));
+   root.append(line)
   }
   root.append(action('View league →',()=>location.hash='standings'))
  }

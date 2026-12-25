@@ -178,3 +178,37 @@ body{--pp-ease:cubic-bezier(.22,1,.36,1)}
   :is(.history,.feed-card)[open]::details-content{height:auto}
  }
 }
+.returning #dashboard .score-card{position:relative;z-index:1;margin:0;border-radius:14px}
+.returning #dashboard #breakdownPanel{margin:-15px 0 18px;padding:15px 16px 0;border:0;border-radius:0 0 14px 14px;background:#e4ecdc;color:#244b39}
+.night.returning #dashboard #breakdownPanel{background:#203b31;color:#e0efce}
+#breakdownPanel>summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:13px 0;cursor:pointer;font-size:13px;line-height:1.45;list-style:none}
+#breakdownPanel>summary::-webkit-details-marker{display:none}
+#globalRank{font-weight:500;font-variant-numeric:tabular-nums}
+#globalRank small{margin-left:5px;font-weight:700}
+#globalRank:empty{display:none}
+#breakdownPanel summary>span:last-child{margin-left:auto}
+#breakdownPanel summary>span:last-child:after{content:' ＋'}
+#breakdownPanel[open] summary>span:last-child:after{content:' −'}
+#teamBreakdown{padding-bottom:12px}
+#teamBreakdown .breakdown-summary{margin:0 0 8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,95px),1fr))}
+.home-standing{display:grid;grid-template-columns:3ch minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:14px;padding:12px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.home-standing.selected,.returning .league-row.mine,.update-line:first-child{background:color-mix(in srgb,var(--green) 7%,transparent)}
+.lead-caption{display:block;font-size:14px;color:var(--green);font-weight:600;margin-top:4px}
+#leagueList .league-row{padding-inline:6px}
+#leagueList .league-row .name{white-space:normal}
+#leagueList .league-row .league-points{justify-self:end}
+#feed .feed-own{display:grid;gap:0;margin-top:12px}
+.update-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 8px;font-size:13px;font-variant-numeric:tabular-nums}
+.update-line strong{white-space:nowrap}
+.update-line:first-child{font-weight:700;color:var(--green);border-radius:6px}
+#feed .feed-card-body{flex:1;min-width:0}
+#feed .feed-film-head{align-items:baseline}
+.returning #mysticLineup .mystic-card{background:#392f4c;border:0;border-radius:14px;color:white;--ink:#fff;--muted:#ded6eb;--mystic:#e4d5fb;--mystic-soft:#493d5d;--mystic-line:#675878}
+#mysticLineup #simulations{color:#fff;background:transparent;border:0;padding:0}
+.returning #mysticLineup #simulations summary{color:#f3ecfa;font-size:14px;list-style:none}
+#simulations summary:after{content:' ⌄'}
+#simulations progress{display:block;appearance:none;width:100%;height:6px;margin:14px 0;border:none;border-radius:10px;overflow:hidden;background:#66587c;accent-color:#ceb4fc}
+#simulations progress::-webkit-progress-bar{background:#66587c}
+#simulations progress::-webkit-progress-value{background:#ceb4fc}
+.league-row button.league-action{padding-inline:2px;font-size:12px;white-space:nowrap}
+#scoreNote{text-wrap:balance}

@@ -5,6 +5,30 @@ const readCache=k=>{try{return JSON.parse(localStorage.getItem(key+k))}catch{ret
 function cache(k,v){try{localStorage.setItem(key+k,JSON.stringify(v))}catch{}}
 function totalAt(names,scores){return names.length&&names.every(n=>Number.isFinite(scores?.[n]))?names.reduce((s,n)=>s+scores[n],0):null}
 function peersNow(){return activeLeague()?leaguePeers(activeLeague()):[]}
+function updateGlobalRank(team){
+ const rank=$('#globalRank');
+ rank.replaceChildren();
+ if(!team||!(team.ranking>0))return;
+ const id=':rank:'+JSON.stringify([team.leagueName,team.displayName,team.movies]);
+ const current=Number(team.ranking);
+ const saved=readCache(id);
+ const previous=saved?.current===current?saved.previous:saved?.current;
+ if(!state.cached&&saved?.current!==current)cache(id,{current,previous});
+ rank.append('Global rank #'+current.toLocaleString('en-GB'));
+ if(previous&&previous!==current){
+  const delta=previous-current;
+  const badge=el('small','', (delta>0?'▲ ':'▼ ')+Math.abs(delta).toLocaleString('en-GB'));
+  badge.title='Change since your previous recorded global rank';
+  badge.setAttribute('aria-label',(delta>0?'Up ':'Down ')+Math.abs(delta)+' places globally');
+  rank.append(badge)
+ }
+}
+function leagueGap(peers,team){
+ if(!team||peers.length<2)return '';
+ const leading=peers[0].score===team.score;
+ const gap=Math.abs(peers[leading?1:0].score-team.score);
+ return !gap?'Joint first':leading?'Your lead · '+fmtPts(gap):fmtPts(gap)+' behind first'
+}
 function pulse(){
  const root=$('#pulse');root.replaceChildren();
  const saved=state.films.length>0;
@@ -32,13 +56,19 @@ function pulse(){
  label.textContent=activeLeague()||'Your line-up';
  const note=$('#scoreNote');
  const meta=$('#teamMeta');
+ meta.hidden=true;
+ updateGlobalRank(me||(!activeLeague()?state.team:null));
  if(me){
   const place=peers.findIndex(r=>r.score===me.score)+1;
   label.textContent=activeLeague()+' · #'+place+' of '+peers.length;
-  meta.textContent='Overall rank #'+Number(me.ranking).toLocaleString('en-GB');
+  meta.textContent='';
   if(totalAt(state.films,state.data.scores)===me.score){
    const difference=peers.length>1?Math.abs(me.score-peers[place===1?1:0].score):0;
-   note.textContent=peers.length===1?'Only team in this league':!difference?'Joint first':fmtPts(difference)+(place===1?' ahead':' behind first');
+   const baseline=historyRows.filter(h=>Date.parse(h.time)<=Date.now()-604800000).at(-1);
+   const prior=totalAt(state.films,baseline?.scores);
+   const movement=prior===null?'':fmtSigned(me.score-prior)+' pts since '+date(baseline.time).replace(/ [0-9]{4}$/,'');
+   const gap=peers.length===1?'Only team in this league':!difference?'Joint first':fmtPts(difference)+(place===1?' ahead':' behind first');
+   note.textContent=[movement,gap.replaceAll(' ','\u00a0')].filter(Boolean).join(' · ');
   }
  }else if(!state.team)meta.textContent='';
  const previous=readCache(':visit');
@@ -136,7 +166,7 @@ function eventImpact(card,films,yours,top){
  const day=new Date(state.data.leaderboardUpdated);
  const pending=Date.parse(card.date)>day.getTime();
  const pts=yours.reduce((s,x)=>s+x.points,0);
- top.append(el('span','impact',(pending?'Pending official update':'Reported result')+(yours.length?' · Your films '+fmtSigned(pts)+' pts':'')));
+ top.append(el('span','impact',pending?'Pending official update':'Reported result'));
  const seen=readCache(':seen')||{};
  if(!seen[card.id]&&state.films.length&&yours.length&&!state.feedOpen.has(card.id))top.append(el('span','tag','NEW'));
  if(state.feedOpen.has(card.id)){if(!seen[card.id])cache(':seen',{...seen,[card.id]:true});
@@ -258,5 +288,9 @@ function scenarios(ranked,index,meta){
  for(const f of rivals.slice(0,3))d.append(el('p','help',f+' · '+fmtPts(filmPred(f).projectedRemainingPoints)+' projected for your rival'));
  const prev=forecastHistoryRows.slice(0,-1).reverse().find(h=>totalAt(state.films,h.forecast)!==null&&totalAt(state.films,h.forecast)!==mine.projectedFinal);
  if(prev){d.append(el('strong','','Forecast changes since '+date(prev.time)));for(const f of state.films){const diff=filmPred(f).projectedFinalPoints-prev.forecast[f];if(diff)d.append(el('p','help',f+' '+fmtSigned(diff)+' pts'))}}
- d.id='simulations';meta.prepend(d);scenarioControls(ranked,rosters,index,meta)
+ d.id='simulations';
+ const meter=el('progress');meter.max=500;meter.value=wins;
+ meter.setAttribute('aria-label','Outright wins in 500 simulations');
+ d.querySelector('summary').prepend(meter);
+ meta.prepend(d);scenarioControls(ranked,rosters,index,meta)
 }
