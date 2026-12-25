@@ -27,17 +27,32 @@ function openDetail(film){
   const pts=row.querySelector('.film-points');
   pts.textContent=pts.textContent.replace(/[+−]$/,open?'−':'+');
   const prior=row.querySelector('.film-detail');
-  const height=prior?.getBoundingClientRect().height||0;
   const detail=prior||filmDetail(name);
   if(!prior)row.append(detail);
-  detail.getAnimations().forEach(a=>a.cancel());
+  // Include the flex gap and panel spacing so removal cannot shift the next film.
+  const frame=()=>{
+   const {paddingTop,paddingBottom,marginTop,marginBottom,opacity}=getComputedStyle(detail);
+   return {height:detail.getBoundingClientRect().height+'px',paddingTop,paddingBottom,marginTop,marginBottom,opacity};
+  };
+  const current=prior&&frame();
+  for(const animation of detail.getAnimations()){
+   animation.onfinish=null;
+   animation.cancel();
+  }
+  detail.style.overflow='';
   if(reducedMotion.matches){if(!open)detail.remove();return}
+  const closed={height:'0px',paddingTop:'0px',paddingBottom:'0px',marginBottom:'0px',
+   marginTop:'-'+(parseFloat(getComputedStyle(row).rowGap)||0)+'px',opacity:0};
+  const target=open?frame():closed;
   detail.style.overflow='hidden';
-  const animation=detail.animate([
-   {height:height+'px',opacity:prior?1:0},
-   {height:(open?detail.scrollHeight:0)+'px',opacity:open?1:0}
-  ],{duration:200,easing:motionEase});
-  animation.onfinish=()=>{if(!open)detail.remove();else detail.style.overflow=''};
+  const animation=detail.animate([current||closed,target],{
+   duration:open?200:210,easing:open?motionEase:'ease-in-out',fill:'both'
+  });
+  animation.onfinish=()=>{
+   if(!open)detail.remove();
+   detail.style.overflow='';
+   animation.cancel();
+  };
  });
 }
 let lastScore=null;
