@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-27T15:45:51+00:00",
+  "checkedAt": "2026-12-27T20:14:45+00:00",
   "latestWeekend": "2026-12-20",
   "source": "Box Office Mojo domestic weekend charts",
   "films": {
@@ -351,7 +351,7 @@
     },
     "You Can See Everything": {
       "score": 158,
-      "gross": 98326819,
+      "gross": 98334690,
       "releaseDate": "2026-10-16",
       "asOf": "2026-12-20",
       "weeksAtNumberOne": 1,
@@ -1271,7 +1271,7 @@
     },
     "Club Kid": {
       "score": 10,
-      "gross": 10642051,
+      "gross": 10658546,
       "releaseDate": "2026-11-06",
       "asOf": "2026-12-20",
       "weeksAtNumberOne": 0,
@@ -1314,7 +1314,7 @@
         },
         {
           "date": "2026-12-20",
-          "label": "Domestic gross reached $10.6m",
+          "label": "Domestic gross reached $10.7m",
           "points": 1,
           "kind": "gross",
           "url": "https://www.boxofficemojo.com/weekend/2026W51/"

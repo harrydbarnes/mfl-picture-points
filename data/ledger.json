@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T15:45:52+00:00",
+  "generatedAt": "2026-12-27T20:14:46+00:00",
   "leaderboardDate": "December 22, 2026",
   "events": [
     {
@@ -8693,9 +8693,9 @@
       "group": "Domestic box office"
     },
     {
-      "id": "150121ec9ae269573e84",
+      "id": "56021f919134aa51fd8a",
       "film": "Club Kid",
-      "category": "Domestic gross reached $10.6m",
+      "category": "Domestic gross reached $10.7m",
       "date": "2026-12-20",
       "points": 1,
       "source": "https://www.boxofficemojo.com/weekend/2026W51/",
@@ -9870,54 +9870,54 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-27T15:45:50+00:00",
-      "lastSuccess": "2026-12-27T15:45:50+00:00",
-      "lastFetched": "2026-12-27T15:45:50+00:00",
+      "lastAttempt": "2026-12-27T20:14:39+00:00",
+      "lastSuccess": "2026-12-27T20:14:39+00:00",
+      "lastFetched": "2026-12-27T20:14:39+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-27T15:45:50+00:00",
-      "lastSuccess": "2026-12-26T18:06:59+00:00",
-      "lastFetched": "2026-12-26T18:06:59+00:00",
+      "lastAttempt": "2026-12-27T20:14:39+00:00",
+      "lastSuccess": "2026-12-27T20:14:39+00:00",
+      "lastFetched": "2026-12-27T20:14:39+00:00",
       "problems": []
     },
     {
       "id": "awards",
       "label": "Future awards",
       "status": "ok",
-      "lastAttempt": "2026-12-27T15:45:50+00:00",
-      "lastSuccess": "2026-12-27T15:45:50+00:00",
-      "lastFetched": "2026-12-27T15:45:50+00:00",
+      "lastAttempt": "2026-12-27T20:14:39+00:00",
+      "lastSuccess": "2026-12-27T20:14:39+00:00",
+      "lastFetched": "2026-12-27T20:14:39+00:00",
       "problems": []
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-27T15:45:50+00:00",
-      "lastSuccess": "2026-12-27T15:45:50+00:00",
-      "lastFetched": "2026-12-27T15:45:50+00:00",
+      "lastAttempt": "2026-12-27T20:14:39+00:00",
+      "lastSuccess": "2026-12-27T20:14:39+00:00",
+      "lastFetched": "2026-12-27T20:14:39+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2026-12-27T15:45:50+00:00",
-      "lastSuccess": "2026-12-27T15:45:50+00:00",
-      "lastFetched": "2026-12-27T15:45:50+00:00",
+      "lastAttempt": "2026-12-27T20:14:39+00:00",
+      "lastSuccess": "2026-12-27T20:14:39+00:00",
+      "lastFetched": "2026-12-27T20:14:39+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "ok",
-      "lastAttempt": "2026-12-27T15:45:50+00:00",
-      "lastSuccess": "2026-12-27T15:45:50+00:00",
-      "lastFetched": "2026-12-27T15:45:50+00:00",
+      "lastAttempt": "2026-12-27T20:14:39+00:00",
+      "lastSuccess": "2026-12-27T20:14:39+00:00",
+      "lastFetched": "2026-12-27T20:14:39+00:00",
       "problems": []
     }
   ],
