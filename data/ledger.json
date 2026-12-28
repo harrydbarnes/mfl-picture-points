@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T20:14:46+00:00",
+  "generatedAt": "2026-12-28T00:04:29+00:00",
   "leaderboardDate": "December 22, 2026",
   "events": [
     {
@@ -8308,6 +8308,17 @@
       "group": "Domestic box office"
     },
     {
+      "id": "fff9683318ce1993bac4",
+      "film": "Godzilla Minus Zero",
+      "category": "Domestic gross reached $60.1m",
+      "date": "2026-12-20",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W51/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "747aebc264c14b871a22",
       "film": "The Cat in the Hat",
       "category": "Domestic gross reached $20.0m",
@@ -8704,6 +8715,17 @@
       "group": "Domestic box office"
     },
     {
+      "id": "a11b308fa4ceafc36a77",
+      "film": "Club Kid",
+      "category": "Domestic gross reached $11.1m",
+      "date": "2026-12-27",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "919949e4093c0cdd6a6f",
       "film": "I Play Rocky",
       "category": "Domestic gross reached $10.4m",
@@ -8864,6 +8886,17 @@
       "date": "2026-12-20",
       "points": 3,
       "source": "https://www.boxofficemojo.com/weekend/2026W51/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "5670a57b1b4d1a23cb6c",
+      "film": "Ebenezer: A Christmas Carol",
+      "category": "Domestic gross reached $65.6m",
+      "date": "2026-12-27",
+      "points": 2,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
       "group": "Domestic box office"
@@ -9155,6 +9188,17 @@
       "group": "Domestic box office"
     },
     {
+      "id": "a346324df8f599935ea5",
+      "film": "The Hunger Games: Sunrise on the Reaping",
+      "category": "Domestic gross reached $312.7m",
+      "date": "2026-12-27",
+      "points": 10,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "3378f49750b83cd76c5e",
       "film": "Elsinore",
       "category": "Domestic gross reached $1.0m",
@@ -9183,6 +9227,17 @@
       "date": "2026-12-13",
       "points": 1,
       "source": "https://www.boxofficemojo.com/weekend/2026W50/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "c946c44ef510152862ee",
+      "film": "Elsinore",
+      "category": "Domestic gross reached $4.2m",
+      "date": "2026-12-27",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
       "group": "Domestic box office"
@@ -9265,6 +9320,17 @@
       "group": "Domestic box office"
     },
     {
+      "id": "d76d27d0b779b2ff0bb7",
+      "film": "Focker-in-Law",
+      "category": "Domestic gross reached $73.1m",
+      "date": "2026-12-27",
+      "points": 4,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "e65eb80d9b191c21cdc8",
       "film": "Hexed",
       "category": "Domestic gross reached $32.0m",
@@ -9326,6 +9392,17 @@
       "date": "2026-12-20",
       "points": 15,
       "source": "https://www.boxofficemojo.com/weekend/2026W51/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "770eef1f1d4a2e73c9d0",
+      "film": "Hexed",
+      "category": "Domestic gross reached $54.3m",
+      "date": "2026-12-27",
+      "points": 4,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
       "group": "Domestic box office"
@@ -9430,6 +9507,17 @@
       "group": "Domestic box office"
     },
     {
+      "id": "a1a2957207b6bfed4a61",
+      "film": "Violent Night 2",
+      "category": "Domestic gross reached $16.8m",
+      "date": "2026-12-27",
+      "points": 1,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "29605a48e6947e015744",
       "film": "Behemoth!",
       "category": "Domestic gross reached $2.7m",
@@ -9496,6 +9584,28 @@
       "group": "Domestic box office"
     },
     {
+      "id": "db180fefbf55dfc466f2",
+      "film": "Zero A.D.",
+      "category": "Domestic gross reached $27.0m",
+      "date": "2026-12-27",
+      "points": 5,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "b706ee778d6aa14f590f",
+      "film": "Zero A.D.",
+      "category": "Passed $25m domestic",
+      "date": "2026-12-27",
+      "points": 10,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "7217ded51a1307483ec0",
       "film": "Project Hail Mary",
       "category": "Domestic gross reached $2.6m",
@@ -9524,6 +9634,17 @@
       "date": "2026-12-20",
       "points": 1,
       "source": "https://www.boxofficemojo.com/weekend/2026W51/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "15e9330175de1e7ab51f",
+      "film": "The Debut",
+      "category": "Domestic gross reached $9.2m",
+      "date": "2026-12-27",
+      "points": 8,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
       "group": "Domestic box office"
@@ -9639,6 +9760,28 @@
       "group": "Domestic box office"
     },
     {
+      "id": "2a2f9175b401150d5852",
+      "film": "Avengers: Doomsday",
+      "category": "Domestic gross reached $637.2m",
+      "date": "2026-12-27",
+      "points": 272,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "eb8e4bc09f5ace6861d5",
+      "film": "Avengers: Doomsday",
+      "category": "No. 1 domestic weekend",
+      "date": "2026-12-27",
+      "points": 20,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
       "id": "dee284caf50819cc660f",
       "film": "Dune: Part Three",
       "category": "Domestic gross reached $78.0m",
@@ -9678,6 +9821,105 @@
       "date": "2026-12-20",
       "points": 15,
       "source": "https://www.boxofficemojo.com/weekend/2026W51/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "b9cd5f674603d4be9691",
+      "film": "Dune: Part Three",
+      "category": "Domestic gross reached $156.1m",
+      "date": "2026-12-27",
+      "points": 78,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "03bcdb8421e2ea4f4d99",
+      "film": "Dune: Part Three",
+      "category": "Passed $100m domestic",
+      "date": "2026-12-27",
+      "points": 20,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "93539e60bd144fd45767",
+      "film": "Dune: Part Three",
+      "category": "Passed $125m domestic",
+      "date": "2026-12-27",
+      "points": 15,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "3467f2a641503522060b",
+      "film": "Dune: Part Three",
+      "category": "Passed $150m domestic",
+      "date": "2026-12-27",
+      "points": 15,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "a6efc75c1446e979d29a",
+      "film": "Jumanji: Open World",
+      "category": "Domestic gross reached $56.0m",
+      "date": "2026-12-27",
+      "points": 56,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "5d807223e708db3c2ac8",
+      "film": "Jumanji: Open World",
+      "category": "Passed $25m domestic",
+      "date": "2026-12-27",
+      "points": 10,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "c18e7f39cb1fa51cf57b",
+      "film": "Jumanji: Open World",
+      "category": "Passed $50m domestic",
+      "date": "2026-12-27",
+      "points": 15,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "ad2ca55e6e71e9eb449a",
+      "film": "Werwulf",
+      "category": "Domestic gross reached $20.0m",
+      "date": "2026-12-27",
+      "points": 20,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
+      "kind": "boxoffice",
+      "confidence": "calculated from reported grosses",
+      "group": "Domestic box office"
+    },
+    {
+      "id": "b8813a0bbb229829d360",
+      "film": "The Angry Birds Movie 3",
+      "category": "Domestic gross reached $16.9m",
+      "date": "2026-12-27",
+      "points": 16,
+      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
       "group": "Domestic box office"
@@ -9870,16 +10112,16 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-27T20:14:39+00:00",
-      "lastSuccess": "2026-12-27T20:14:39+00:00",
-      "lastFetched": "2026-12-27T20:14:39+00:00",
+      "lastAttempt": "2026-12-28T00:04:21+00:00",
+      "lastSuccess": "2026-12-28T00:04:21+00:00",
+      "lastFetched": "2026-12-28T00:04:21+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-27T20:14:39+00:00",
+      "lastAttempt": "2026-12-28T00:04:21+00:00",
       "lastSuccess": "2026-12-27T20:14:39+00:00",
       "lastFetched": "2026-12-27T20:14:39+00:00",
       "problems": []
@@ -9888,36 +10130,36 @@
       "id": "awards",
       "label": "Future awards",
       "status": "ok",
-      "lastAttempt": "2026-12-27T20:14:39+00:00",
-      "lastSuccess": "2026-12-27T20:14:39+00:00",
-      "lastFetched": "2026-12-27T20:14:39+00:00",
+      "lastAttempt": "2026-12-28T00:04:21+00:00",
+      "lastSuccess": "2026-12-28T00:04:21+00:00",
+      "lastFetched": "2026-12-28T00:04:21+00:00",
       "problems": []
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-27T20:14:39+00:00",
-      "lastSuccess": "2026-12-27T20:14:39+00:00",
-      "lastFetched": "2026-12-27T20:14:39+00:00",
+      "lastAttempt": "2026-12-28T00:04:21+00:00",
+      "lastSuccess": "2026-12-28T00:04:21+00:00",
+      "lastFetched": "2026-12-28T00:04:21+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2026-12-27T20:14:39+00:00",
-      "lastSuccess": "2026-12-27T20:14:39+00:00",
-      "lastFetched": "2026-12-27T20:14:39+00:00",
+      "lastAttempt": "2026-12-28T00:04:21+00:00",
+      "lastSuccess": "2026-12-28T00:04:21+00:00",
+      "lastFetched": "2026-12-28T00:04:21+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "ok",
-      "lastAttempt": "2026-12-27T20:14:39+00:00",
-      "lastSuccess": "2026-12-27T20:14:39+00:00",
-      "lastFetched": "2026-12-27T20:14:39+00:00",
+      "lastAttempt": "2026-12-28T00:04:21+00:00",
+      "lastSuccess": "2026-12-28T00:04:21+00:00",
+      "lastFetched": "2026-12-28T00:04:21+00:00",
       "problems": []
     }
   ],
