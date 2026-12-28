@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T06:09:56+00:00",
+  "generatedAt": "2026-12-28T16:33:53+00:00",
   "leaderboardDate": "December 22, 2026",
   "events": [
     {
@@ -9870,11 +9870,11 @@
       "group": "Domestic box office"
     },
     {
-      "id": "a6efc75c1446e979d29a",
+      "id": "1de9ab294a8d452907a8",
       "film": "Jumanji: Open World",
-      "category": "Domestic gross reached $56.0m",
+      "category": "Domestic gross reached $42.9m",
       "date": "2026-12-27",
-      "points": 56,
+      "points": 42,
       "source": "https://www.boxofficemojo.com/weekend/2026W52/",
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
@@ -9886,17 +9886,6 @@
       "category": "Passed $25m domestic",
       "date": "2026-12-27",
       "points": 10,
-      "source": "https://www.boxofficemojo.com/weekend/2026W52/",
-      "kind": "boxoffice",
-      "confidence": "calculated from reported grosses",
-      "group": "Domestic box office"
-    },
-    {
-      "id": "c18e7f39cb1fa51cf57b",
-      "film": "Jumanji: Open World",
-      "category": "Passed $50m domestic",
-      "date": "2026-12-27",
-      "points": 15,
       "source": "https://www.boxofficemojo.com/weekend/2026W52/",
       "kind": "boxoffice",
       "confidence": "calculated from reported grosses",
@@ -10112,16 +10101,16 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-28T06:09:53+00:00",
-      "lastSuccess": "2026-12-28T06:09:53+00:00",
-      "lastFetched": "2026-12-28T06:09:53+00:00",
+      "lastAttempt": "2026-12-28T16:33:50+00:00",
+      "lastSuccess": "2026-12-28T16:33:50+00:00",
+      "lastFetched": "2026-12-28T16:33:50+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-28T06:09:53+00:00",
+      "lastAttempt": "2026-12-28T16:33:50+00:00",
       "lastSuccess": "2026-12-27T20:14:39+00:00",
       "lastFetched": "2026-12-27T20:14:39+00:00",
       "problems": []
@@ -10130,36 +10119,36 @@
       "id": "awards",
       "label": "Future awards",
       "status": "ok",
-      "lastAttempt": "2026-12-28T06:09:53+00:00",
-      "lastSuccess": "2026-12-28T06:09:53+00:00",
-      "lastFetched": "2026-12-28T06:09:53+00:00",
+      "lastAttempt": "2026-12-28T16:33:50+00:00",
+      "lastSuccess": "2026-12-28T16:33:50+00:00",
+      "lastFetched": "2026-12-28T16:33:50+00:00",
       "problems": []
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-28T06:09:53+00:00",
-      "lastSuccess": "2026-12-28T06:09:53+00:00",
-      "lastFetched": "2026-12-28T06:09:53+00:00",
+      "lastAttempt": "2026-12-28T16:33:50+00:00",
+      "lastSuccess": "2026-12-28T16:33:50+00:00",
+      "lastFetched": "2026-12-28T16:33:50+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2026-12-28T06:09:53+00:00",
-      "lastSuccess": "2026-12-28T06:09:53+00:00",
-      "lastFetched": "2026-12-28T06:09:53+00:00",
+      "lastAttempt": "2026-12-28T16:33:50+00:00",
+      "lastSuccess": "2026-12-28T16:33:50+00:00",
+      "lastFetched": "2026-12-28T16:33:50+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "ok",
-      "lastAttempt": "2026-12-28T06:09:53+00:00",
-      "lastSuccess": "2026-12-28T06:09:53+00:00",
-      "lastFetched": "2026-12-28T06:09:53+00:00",
+      "lastAttempt": "2026-12-28T16:33:50+00:00",
+      "lastSuccess": "2026-12-28T16:33:50+00:00",
+      "lastFetched": "2026-12-28T16:33:50+00:00",
       "problems": []
     }
   ],

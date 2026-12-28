@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-28T06:09:55+00:00",
+  "checkedAt": "2026-12-28T16:33:53+00:00",
   "latestWeekend": "2026-12-27",
   "source": "Box Office Mojo domestic weekend charts",
   "films": {
@@ -2381,8 +2381,8 @@
       "events": []
     },
     "Jumanji: Open World": {
-      "score": 81,
-      "gross": 56000000,
+      "score": 52,
+      "gross": 42850000,
       "releaseDate": "2026-12-25",
       "asOf": "2026-12-27",
       "weeksAtNumberOne": 0,
@@ -2390,8 +2390,8 @@
       "events": [
         {
           "date": "2026-12-27",
-          "label": "Domestic gross reached $56.0m",
-          "points": 56,
+          "label": "Domestic gross reached $42.9m",
+          "points": 42,
           "kind": "gross",
           "url": "https://www.boxofficemojo.com/weekend/2026W52/"
         },
@@ -2399,13 +2399,6 @@
           "date": "2026-12-27",
           "label": "Passed $25m domestic",
           "points": 10,
-          "kind": "milestone",
-          "url": "https://www.boxofficemojo.com/weekend/2026W52/"
-        },
-        {
-          "date": "2026-12-27",
-          "label": "Passed $50m domestic",
-          "points": 15,
           "kind": "milestone",
           "url": "https://www.boxofficemojo.com/weekend/2026W52/"
         }
