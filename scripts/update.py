@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Derive movie totals from Vulture's public leaderboard; keep observed changes."""
-import json, gzip, re, urllib.request, datetime, pathlib
+import csv, json, gzip, re, urllib.request, datetime, pathlib
 import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.linalg import lsqr
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 HUB='https://www.vulture.com/movies-league/'
+def parse_movies(text):
+ if not text:return []
+ return [x for x in next(csv.reader([text],skipinitialspace=True)) if x]
 def get(url):
  req=urllib.request.Request(url,headers={'User-Agent':'MFLTracker/1.0 (+https://github.com/harrydbarnes/mfl-picture-points)','Accept-Encoding':'gzip','Cache-Control':'no-cache','Pragma':'no-cache'})
  with urllib.request.urlopen(req,timeout=60) as r:
@@ -30,12 +33,12 @@ if __name__=='__main__':
   print(f'Skipping stale leaderboard snapshot ({updated_label} < {old["leaderboardUpdated"]}); preserving last known data.')
   raise SystemExit('Vulture returned an older leaderboard')
  all_rows=json.loads(get(m.group(1)+stamp))
- rows=[r for r in all_rows if isinstance(r.get('score'),(int,float)) and len(r.get('movies','').split(', '))==8 and len(set(r['movies'].split(', ')))==8]
+ rows=[r for r in all_rows if isinstance(r.get('score'),(int,float)) and len(parse_movies(r.get('movies','')))==8 and len(set(parse_movies(r['movies'])))==8]
  if len(rows)<1000: raise SystemExit('Too few usable teams; preserving last known data')
- films=sorted({f for r in rows for f in r['movies'].split(', ')})
+ films=sorted({f for r in rows for f in parse_movies(r['movies'])})
  ids={f:i for i,f in enumerate(films)}; rr=[];cc=[]
  for i,r in enumerate(rows):
-  for f in r['movies'].split(', '):rr.append(i);cc.append(ids[f])
+  for f in parse_movies(r['movies']):rr.append(i);cc.append(ids[f])
  a=csr_matrix((np.ones(len(rr)),(rr,cc)),shape=(len(rows),len(films)));y=np.array([r['score'] for r in rows]);sol=lsqr(a,y,atol=1e-11,btol=1e-11,iter_lim=5000)[0]
  rounded=np.rint(sol); error=np.max(np.abs(a@rounded-y))
  # Full column rank guarantees the per-film totals are individually identifiable.

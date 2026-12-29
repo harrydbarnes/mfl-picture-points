@@ -762,6 +762,19 @@
       "sourceTier": "researched",
       "rationale": "At $58.8m with VFX/tech Oscar contention and a shot at crossing the $75m milestone (+15 pts)."
     },
+    "Good Luck. Have Fun, Don't Die": {
+      "releaseDate": null,
+      "isStreamingOnly": false,
+      "projectedDomesticMillions": 0,
+      "projectedNo1Weekends": 0,
+      "awardsTier": "non-contender",
+      "awardsWeight": 0.2,
+      "projectedMetacriticPoints": 0,
+      "projectedLetterboxdPoints": 0,
+      "confidence": "low",
+      "sourceTier": "low-data",
+      "rationale": "Minimal tracked activity; baseline low-data estimate."
+    },
     "Heart of the Beast": {
       "releaseDate": null,
       "projectedDomesticMillions": 2.0,
@@ -2635,6 +2648,32 @@
       "confidence": "high",
       "sourceTier": "researched",
       "rationale": "Breakout documentary phenomenon at $97.5m (nearing $100m bonus) with NYFCC Best Film and elite critic/audience scores."
+    },
+    "You, Me & Tuscany": {
+      "releaseDate": null,
+      "isStreamingOnly": false,
+      "projectedDomesticMillions": 0,
+      "projectedNo1Weekends": 0,
+      "awardsTier": "non-contender",
+      "awardsWeight": 0.2,
+      "projectedMetacriticPoints": 0,
+      "projectedLetterboxdPoints": 0,
+      "confidence": "low",
+      "sourceTier": "low-data",
+      "rationale": "Minimal tracked activity; baseline low-data estimate."
+    },
+    "Your Mother, Your Mother, Your Mother": {
+      "releaseDate": null,
+      "isStreamingOnly": false,
+      "projectedDomesticMillions": 0,
+      "projectedNo1Weekends": 0,
+      "awardsTier": "craft-tech",
+      "awardsWeight": 0.5,
+      "projectedMetacriticPoints": 40,
+      "projectedLetterboxdPoints": 40,
+      "confidence": "low",
+      "sourceTier": "baseline",
+      "rationale": "Independent Spirit nominee (165 official pts); modest awards-season and ratings upside."
     },
     "Zero A.D.": {
       "releaseDate": null,
