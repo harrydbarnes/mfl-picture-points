@@ -16,7 +16,9 @@ def parse_updated_date(label):
  try:return datetime.datetime.strptime(label.strip(),'%B %d, %Y').date()
  except ValueError:return None
 if __name__=='__main__':
- page=get(HUB).decode('utf8')
+ # Revalidate both resources together, keeping the canonical URL for attribution.
+ stamp='?pp='+str(int(datetime.datetime.now(datetime.timezone.utc).timestamp()))
+ page=get(HUB+stamp).decode('utf8')
  m=re.search(r'players-url="(https://www\.vulture\.com/static/leaderboard/[^" ]+\.json)"',page)
  if not m: raise SystemExit('Leaderboard URL not found; preserving last known data')
  match=re.search(r'Updated ([A-Za-z]+ \d{1,2}, 20\d\d)',page)
@@ -26,8 +28,8 @@ if __name__=='__main__':
  new_date=parse_updated_date(updated_label)
  if old_date and new_date and new_date<old_date:
   print(f'Skipping stale leaderboard snapshot ({updated_label} < {old["leaderboardUpdated"]}); preserving last known data.')
-  raise SystemExit(0)
- all_rows=json.loads(get(m.group(1)))
+  raise SystemExit('Vulture returned an older leaderboard')
+ all_rows=json.loads(get(m.group(1)+stamp))
  rows=[r for r in all_rows if isinstance(r.get('score'),(int,float)) and len(r.get('movies','').split(', '))==8 and len(set(r['movies'].split(', ')))==8]
  if len(rows)<1000: raise SystemExit('Too few usable teams; preserving last known data')
  films=sorted({f for r in rows for f in r['movies'].split(', ')})
