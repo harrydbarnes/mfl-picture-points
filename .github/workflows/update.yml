@@ -3,7 +3,11 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '11,26,41,56 * * * *'
+    # Hourly baseline. Extra checks after the usual Tuesday newsletter and late awards bulletins (UTC).
+    - cron: '7 * * * *'
+    - cron: '27,47 16-19 * * 2'
+    - cron: '37 22,23 * * *'
+    - cron: '37 19 * * 1,3-7'
     # Extra afternoon triggers on Metacritic (Jan 4) and Letterboxd (Mar 1) scoring days (ET).
     - cron: '5 17,19,21 4 1 *'
     - cron: '5 17,19,21 1 3 *'
