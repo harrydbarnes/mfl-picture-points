@@ -1,5 +1,11 @@
 # Picture Points
 
+### Optional film news
+
+The Updates page can show a small collection of film and awards headlines from Treg. These links are supplementary reading and never enter the scoring, leaderboard, forecasts or notifications. The scheduled workflow makes one free-endpoint request per 24 hours after success, or retries after six hours on failure, while retaining previous headlines. Shared free capacity may be exhausted; availability and provider terms can change.
+
+To enable it, add `TREG_TOKEN` as an Actions repository secret and run the refresh workflow. No key is shipped to the browser or committed. The feature stays hidden if it has no usable links. Treg receives the fixed film-news query; no visitor or team information is sent.
+
 An independent companion for the 2026–27 Vulture Movies Fantasy League. Search for an official team or mini-league, or choose your films manually. Tap a film to see known scoring events, and compare line-ups in your mini-league, and explore all film totals and known awards details. Your selection is stored on your device.
 
 ## Data and scoring

@@ -212,3 +212,5 @@ body{--pp-ease:cubic-bezier(.22,1,.36,1)}
 #simulations progress::-webkit-progress-value{background:#ceb4fc}
 .league-row button.league-action{padding-inline:2px;font-size:12px;white-space:nowrap}
 #scoreNote{text-wrap:balance}
+.film-news-list { margin: .65rem 0 .2rem; padding-left: 1.2rem; }
+.film-news-list li { margin: .5rem 0; overflow-wrap: anywhere; }

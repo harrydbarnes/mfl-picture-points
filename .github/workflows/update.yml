@@ -30,6 +30,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: node tests/test_breakdown.cjs
       - run: node tests/test_feed.cjs
+      - run: node tests/test_treg_news_ui.cjs
       - run: node tests/test_recap.cjs
       - run: node tests/test_share.cjs
       - run: node tests/test_mystic_ball.cjs
@@ -45,6 +46,7 @@ jobs:
       - run: python tests/test_mdblist_snapshot.py
       - run: python tests/test_ledger.py
       - run: python tests/test_source_health.py
+      - run: python tests/test_treg_news.py
       - run: python tests/test_monitor.py
       - run: python tests/test_should_commit.py
       - run: python tests/test_notifications.py
@@ -54,6 +56,10 @@ jobs:
         env:
           MDBLIST_API_KEY: ${{ secrets.MDBLIST_API_KEY }}
         run: python scripts/refresh_sources.py
+      - name: Refresh optional film news
+        env:
+          TREG_TOKEN: ${{ secrets.TREG_TOKEN }}
+        run: python scripts/treg_news.py
       - name: Build sourced scoring ledger
         run: python scripts/build_ledger.py
       - name: Refresh Mystic Ball projections
@@ -73,7 +79,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           test -f data/rating_inputs.json || printf '{}\n' > data/rating_inputs.json
           python scripts/dashboard.py
-          DATA_FILES="data/history.json data/forecast_history.json data/scores.json data/teams.json.gz data/critics.json data/boxoffice.json data/release_cache.json data/weekend_cache.json data/future_awards.json data/source_health.json data/ledger.json data/rating_snapshots.json data/rating_inputs.json data/mystic-ball-inputs.json data/mystic-ball-predictions.json"
+          DATA_FILES="data/history.json data/forecast_history.json data/scores.json data/teams.json.gz data/critics.json data/boxoffice.json data/release_cache.json data/weekend_cache.json data/future_awards.json data/source_health.json data/ledger.json data/rating_snapshots.json data/rating_inputs.json data/mystic-ball-inputs.json data/mystic-ball-predictions.json data/treg-news.json"
           if python scripts/should_commit.py $DATA_FILES; then
             git add $DATA_FILES
             git diff --cached --quiet || (git commit -m 'Update leaderboard scores' && git push)
