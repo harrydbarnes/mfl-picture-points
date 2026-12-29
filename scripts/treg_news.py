@@ -81,4 +81,8 @@ def refresh(token, now=None):
         return 'Optional news unavailable; retained previous snapshot'
 
 if __name__ == '__main__':
-    print(refresh(os.environ.get('TREG_TOKEN', '')))
+    try:
+        print(refresh(os.environ.get('TREG_TOKEN', '')))
+    except Exception:
+        # Optional news must never stop official score updates or print request details.
+        print('Optional news unavailable; continuing with scoring updates')
