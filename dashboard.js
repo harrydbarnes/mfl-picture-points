@@ -287,20 +287,21 @@ function boot(){
 function scenarios(ranked,index,meta){
  if(index<0||ranked.length<2||ranked.length>150)return;
  const rosters=ranked.map(x=>teamFilms(x.peer));
- if(rosters.some(r=>r.length!==8||r.some(n=>!filmPred(n))))return;
  const mine=ranked[index],other=ranked[index===0?1:0],gap=other.currentOfficial-mine.currentOfficial;
+ let unmappedCount=0;
+ for(const names of rosters)for(const n of names)if(!filmPred(n))unmappedCount++;
  let seed=1743,wins=0,ties=0;
  function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
  for(let i=0;i<500;i++){
  const rawU=new Map(),bpFilms=[];
  for(const names of rosters)for(const n of names){
-  if(!rawU.has(n)){const u=random()+random()-1;rawU.set(n,u);if(filmPred(n)?.awardsGroup==='oscars-bp')bpFilms.push(n)}
+  if(!rawU.has(n)){const p=filmPred(n);const u=random()+random()-1;rawU.set(n,u);if(p?.awardsGroup==='oscars-bp')bpFilms.push(n)}
  }
  const bpMean=bpFilms.length>1?bpFilms.reduce((s,n)=>s+rawU.get(n),0)/bpFilms.length:0;
  const draws=new Map();
  const values=rosters.map((names,j)=>names.reduce((sum,n)=>{
- if(!draws.has(n)){const p=filmPred(n);let u=rawU.get(n);if(p.awardsGroup==='oscars-bp'&&bpFilms.length>1)u=Math.max(-1,Math.min(1,u-0.45*bpMean));
- draws.set(n,p.projectedRemainingPoints+u*(u>0?p.ceiling-p.projectedFinalPoints:p.projectedFinalPoints-p.floor))}
+ if(!draws.has(n)){const p=filmPred(n);if(!p){draws.set(n,0)}else{let u=rawU.get(n);if(p.awardsGroup==='oscars-bp'&&bpFilms.length>1)u=Math.max(-1,Math.min(1,u-0.45*bpMean));
+ draws.set(n,p.projectedRemainingPoints+u*(u>0?p.ceiling-p.projectedFinalPoints:p.projectedFinalPoints-p.floor))}}
  return sum+draws.get(n)},ranked[j].currentOfficial));
  const best=Math.max(...values);if(values[index]===best){if(values.filter(v=>v===best).length===1)wins++;else ties++}
  }
@@ -311,8 +312,8 @@ function scenarios(ranked,index,meta){
  const bar=el('div','sim-bar');const fill=el('span','sim-bar-fill');fill.style.width=`${Math.max(2,wins/5)}%`;bar.append(fill);
  strip.append(head,bar);
  const d=el('details','history');d.append(el('summary','',activeLeague()+' · Simulation details & rival watch'));
- d.append(el('p','help','500 simulated finishes using each film’s range. Shared films get the same result; competing Best Picture contenders are lightly coupled so rivals cannot all hit their ceilings at once. This measures the model’s assumptions, not real-world odds.'));
- const rivals=teamFilms(other.peer).filter(f=>!state.films.includes(f)).sort((a,b)=>filmPred(b).projectedRemainingPoints-filmPred(a).projectedRemainingPoints);
+ d.append(el('p','help','500 simulated finishes using each film’s range. Shared films get the same result; competing Best Picture contenders are lightly coupled so rivals cannot all hit their ceilings at once. This measures the model’s assumptions, not real-world odds.'+(unmappedCount?` (${unmappedCount} unmapped title slot${unmappedCount===1?'':'s'} held at +0 remaining.)`:'')));
+ const rivals=teamFilms(other.peer).filter(f=>!state.films.includes(f)&&filmPred(f)).sort((a,b)=>filmPred(b).projectedRemainingPoints-filmPred(a).projectedRemainingPoints);
  d.append(el('p','help',gap>=0?'You need to outscore '+other.peer.displayName+' by '+fmtPts(gap+1)+' to finish above them.':other.peer.displayName+' needs to outscore you by '+fmtPts(1-gap)+' to pass you.'));
  for(const f of rivals.slice(0,3))d.append(el('p','help',f+' · '+fmtPts(filmPred(f).projectedRemainingPoints)+' projected for your rival'));
  const prev=forecastHistoryRows.slice(0,-1).reverse().find(h=>totalAt(state.films,h.forecast)!==null&&totalAt(state.films,h.forecast)!==mine.projectedFinal);
