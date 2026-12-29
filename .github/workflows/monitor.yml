@@ -2,6 +2,7 @@ name: Monitor data coverage
 on:
   schedule:
     - cron: '14 * * * *'
+    - cron: '34 17 * * 2'
   workflow_dispatch:
 permissions:
   contents: read
@@ -50,16 +51,25 @@ jobs:
       contents: read
       actions: write
     steps:
-      - name: Request a refresh after an hour without a successful leaderboard check
+      - name: Recover missed hourly and Tuesday newsletter checks
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          stamp=$(gh run list -R "$GITHUB_REPOSITORY" --workflow update.yml --status success --limit 1 --json updatedAt --jq '.[0].updatedAt // empty')
+          # A successful workflow can republish old data. Check the deployed fetch time.
+          stamp=$(curl -fsS --max-time 15 "https://harrydbarnes.github.io/mfl-picture-points/data/version.json?t=$(date +%s)" | jq -er '.checked // empty') || stamp=""
           if [ -z "$stamp" ]; then
             stamp=$(gh api "repos/$GITHUB_REPOSITORY/contents/data/scores.json" --jq .content | base64 --decode | jq -r .checkedAt)
           fi
-          age=$(( $(date +%s) - $(date -d "$stamp" +%s) ))
-          if (( age > 3600 )); then
+          now=$(date +%s)
+          checked=$(date -d "$stamp" +%s || echo 0)
+          cutoff=$((now - 3600))
+          if [[ $(date -u +%u) == 2 ]]; then
+            newsletter=$(date -u -d 'today 17:03' +%s)
+            if (( now >= newsletter && newsletter > cutoff )); then
+              cutoff=$newsletter
+            fi
+          fi
+          if (( checked < cutoff )); then
             active=$(gh run list -R "$GITHUB_REPOSITORY" --workflow update.yml --limit 5 --json status --jq '[.[] | select(.status != "completed")] | length')
             if (( active == 0 )); then
               gh workflow run update.yml -R "$GITHUB_REPOSITORY" --ref main
