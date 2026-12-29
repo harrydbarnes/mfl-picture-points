@@ -75,8 +75,8 @@ def test_milestones_and_box_office_anti_double_counting():
         today=dt.date(2026, 12, 8),
     )
     fa = out['films']['Film A']
-    # Remaining: (80 - 60) = 20 gross pts + 15 ($75m milestone only) + 0 (#1 already banked) = 35
-    assert fa['projectedRemainingBoxOffice'] == 35, f"Expected 35, got {fa['projectedRemainingBoxOffice']}"
+    # Pace-blended remaining: $60m in 18d paces ~$95m -> blended ~$89m -> 29 gross pts + 15 ($75m milestone) = 44
+    assert fa['projectedRemainingBoxOffice'] == 44, f"Expected 44, got {fa['projectedRemainingBoxOffice']}"
     assert fa['bankedBoxOfficeSource'] == 'boxoffice'
     assert out['films']['Pre Season']['projectedRemainingBoxOffice'] == 0
     assert out['films']['Pre Season']['eligibleForBoxOffice'] is False
@@ -315,10 +315,58 @@ def test_live_data_coverage():
     assert 'Michael ' in preds and 'Send Help ' in preds
 
 
+def test_pace_blending_nomination_weighting_and_ratings_cliffs():
+    scores = {'Breakout': 120, 'OscarHeavy': 100, 'OscarLight': 100, 'CliffFilm': 50}
+    inputs = {
+        'films': {
+            'Breakout': {'releaseDate': '2026-12-15', 'projectedDomesticMillions': 40, 'awardsTier': 'non-contender', 'confidence': 'medium'},
+            'OscarHeavy': {'releaseDate': '2026-10-01', 'projectedDomesticMillions': 0, 'awardsTier': 'major-contender', 'awardsWeight': 0.5, 'confidence': 'medium'},
+            'OscarLight': {'releaseDate': '2026-10-01', 'projectedDomesticMillions': 0, 'awardsTier': 'major-contender', 'awardsWeight': 0.5, 'confidence': 'medium'},
+            'CliffFilm': {'releaseDate': '2026-10-01', 'projectedDomesticMillions': 0, 'awardsTier': 'non-contender', 'currentMetascore': 79, 'currentLetterboxd': 3.45, 'confidence': 'high'},
+        }
+    }
+    boxoffice = {
+        'films': {
+            # Already beat $40m preseason in 14 days -> should still project remaining legs, capped at 2x ($80m)
+            'Breakout': {'score': 70, 'gross': 45_000_000, 'releaseDate': '2026-12-15', 'weeksAtNumberOne': 0},
+        }
+    }
+    future = {
+        'events': [
+            {
+                'id': 'oscars-nomination',
+                'date': '2027-01-21',
+                'results': (
+                    [{'film': 'OscarHeavy', 'points': 10} for _ in range(10)]
+                    + [{'film': 'OscarLight', 'points': 10}]
+                ),
+            }
+        ]
+    }
+    out = mb.build_predictions(
+        scores_data={'scores': scores, 'leaderboardUpdated': 'January 22, 2027'},
+        inputs_data=inputs,
+        boxoffice_data=boxoffice,
+        baseline_data={'films': {}},
+        critics_data=[],
+        future_data=future,
+        ratings_data={'events': []},
+        today=dt.date(2026, 12, 29),
+    )
+    br = out['films']['Breakout']
+    assert br['projectedRemainingBoxOffice'] > 0, 'Breakout hit should project remaining legs'
+    assert br['projectedFinalGrossMillions'] <= 80.0, f"Should cap at 2x preseason ($80m), got {br['projectedFinalGrossMillions']}"
+    assert out['films']['OscarHeavy']['projectedRemainingAwards'] > out['films']['OscarLight']['projectedRemainingAwards']
+    cf = out['films']['CliffFilm']
+    assert len(cf['ratingsWatch']) == 2, f"Expected both MC and LB watches, got {cf['ratingsWatch']}"
+    assert cf['ceiling'] - cf['projectedFinalPoints'] >= 60, 'Asymmetric cliff upside (+30 MC + 30 LB) should widen ceiling'
+
+
 if __name__ == '__main__':
     test_milestones_and_box_office_anti_double_counting()
     test_banked_box_office_hierarchy_and_missing_data()
     test_partially_banked_and_negative_reception()
     test_awards_decay_momentum_and_convergence()
     test_live_data_coverage()
-    print('Mystic Ball box-office milestones, hierarchy, reception banking, awards decay, momentum, convergence, and 218-film seed passed.')
+    test_pace_blending_nomination_weighting_and_ratings_cliffs()
+    print('Mystic Ball box-office milestones, hierarchy, reception banking, awards decay, momentum, convergence, pace, cliffs, and 218-film seed passed.')

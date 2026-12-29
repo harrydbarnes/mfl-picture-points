@@ -334,8 +334,20 @@ def compute_remaining_box_office(
             rem_frac = max(0.0, end_frac - elapsed_frac)
             final_gross_m = proj_gross_m * rem_frac
         else:
-            # Already released with verified banked gross
-            target_by_end_m = proj_gross_m * end_frac
+            # Already released with verified banked gross: blend actual pace with preseason target, capped at 2x preseason
+            elapsed_frac = theatrical_curve_fraction(days_elapsed, release_date)
+            if banked_gross_m > 0 and elapsed_frac > 0.05 and end_frac > elapsed_frac:
+                pace_final_m = banked_gross_m / elapsed_frac
+                pace_cap = max(banked_gross_m, proj_gross_m * 2.0) if proj_gross_m > 0 else banked_gross_m * 2.0
+                pace_final_m = min(pace_final_m, pace_cap)
+                blended_total_m = (
+                    elapsed_frac * pace_final_m + (1.0 - elapsed_frac) * proj_gross_m
+                    if proj_gross_m > 0
+                    else pace_final_m
+                )
+                target_by_end_m = blended_total_m * end_frac
+            else:
+                target_by_end_m = proj_gross_m * end_frac
             final_gross_m = max(banked_gross_m, target_by_end_m)
 
     # Gross points (1 pt per $1M integer floor, delta never negative)
@@ -433,6 +445,28 @@ def compute_awards_projection(
         )
     elif today > dt.date(2027, 1, 21):
         oscar_noms_resolved = True
+
+    # Nomination-weighted awards scaling once major nomination slates resolve
+    if oscar_noms_resolved and oscar_noms_count > 0:
+        nom_factor = max(0.75, min(1.35, 0.70 + 0.08 * oscar_noms_count))
+        momentum = round(max(0.75, min(1.35, momentum * 0.5 + nom_factor * 0.5)), 3)
+        momentum_note = f'Nomination-weighted ({oscar_noms_count} Oscar nom{"s" if oscar_noms_count != 1 else ""})'
+    else:
+        major_nom_counts = [
+            sum(
+                1 for r in future_events_by_id[ev_id].get('results', [])
+                if norm(r.get('film', '')) == norm(film)
+            )
+            for ev_id in ('bafta-nomination', 'golden-globes-nomination')
+            if ev_id in future_events_by_id
+        ]
+        if major_nom_counts:
+            peak_noms = max(major_nom_counts)
+            if peak_noms >= 5:
+                momentum = round(min(1.30, max(momentum, 1.0 + 0.04 * (peak_noms - 3))), 3)
+                momentum_note = f'Boosted by {peak_noms} major nominations'
+            elif peak_noms == 0 and tier in ('major-contender', 'tech-and-bp-contender'):
+                momentum = round(min(momentum, 0.85), 3)
 
     remaining_weight = 0.0
     pending_confirmed_pts = 0
@@ -542,12 +576,85 @@ def compute_reception_projection(
     else:
         rem_lb = 0
 
+    ratings_watch: list[dict[str, Any]] = []
+    cliff_up = 0
+    cliff_down = 0
+
+    meta_score = (
+        float(meta_snap['score'])
+        if (meta_snap is not None and meta_snap.get('score') is not None)
+        else (float(cfg['currentMetascore']) if cfg.get('currentMetascore') is not None else None)
+    )
+    if not meta_banked and meta_score is not None:
+        cur_pts = metacritic_points(meta_score)
+        for boundary in (19, 39, 49, 59, 69, 79, 89):
+            if boundary - 1 <= meta_score <= boundary:
+                up_pts = metacritic_points(boundary + 1) - cur_pts
+                cliff_up += max(0, up_pts)
+                ratings_watch.append({
+                    'source': 'Metacritic',
+                    'current': round(meta_score, 1),
+                    'boundary': boundary + 1,
+                    'direction': 'up',
+                    'delta': up_pts,
+                    'lockDate': METACRITIC_DATE.isoformat(),
+                })
+                break
+            if boundary + 1 <= meta_score <= boundary + 2:
+                down_pts = cur_pts - metacritic_points(boundary)
+                cliff_down += max(0, down_pts)
+                ratings_watch.append({
+                    'source': 'Metacritic',
+                    'current': round(meta_score, 1),
+                    'boundary': boundary,
+                    'direction': 'down',
+                    'delta': -down_pts,
+                    'lockDate': METACRITIC_DATE.isoformat(),
+                })
+                break
+
+    lb_score = (
+        float(lb_snap['score'])
+        if (lb_snap is not None and lb_snap.get('score') is not None)
+        else (float(cfg['currentLetterboxd']) if cfg.get('currentLetterboxd') is not None else None)
+    )
+    if not lb_banked and lb_score is not None:
+        cur_pts = letterboxd_points(lb_score)
+        for boundary in (1.0, 2.0, 2.5, 3.0, 3.5, 4.0):
+            if boundary - 0.10 <= lb_score < boundary:
+                up_pts = letterboxd_points(boundary + 0.01) - cur_pts
+                cliff_up += max(0, up_pts)
+                ratings_watch.append({
+                    'source': 'Letterboxd',
+                    'current': round(lb_score, 2),
+                    'boundary': boundary,
+                    'direction': 'up',
+                    'delta': up_pts,
+                    'lockDate': LETTERBOXD_DATE.isoformat(),
+                })
+                break
+            if boundary <= lb_score <= boundary + 0.10:
+                down_pts = cur_pts - letterboxd_points(boundary - 0.01)
+                cliff_down += max(0, down_pts)
+                ratings_watch.append({
+                    'source': 'Letterboxd',
+                    'current': round(lb_score, 2),
+                    'boundary': boundary,
+                    'direction': 'down',
+                    'delta': -down_pts,
+                    'lockDate': LETTERBOXD_DATE.isoformat(),
+                })
+                break
+
     return {
         'metacriticBanked': meta_banked,
         'letterboxdBanked': lb_banked,
         'projectedRemainingMetacritic': rem_meta,
         'projectedRemainingLetterboxd': rem_lb,
         'projectedRemainingReception': rem_meta + rem_lb,
+        'ratingsWatch': ratings_watch,
+        'cliffUp': cliff_up,
+        'cliffDown': cliff_down,
     }
 
 
@@ -664,8 +771,8 @@ def build_predictions(
             (-10 if not reception_proj['metacriticBanked'] else 0)
             + (-10 if not reception_proj['letterboxdBanked'] else 0)
         )
-        rem_floor = max(min_possible_rem, rem_total - spread)
-        rem_ceiling = rem_total + spread
+        rem_floor = max(min_possible_rem, rem_total - max(spread, reception_proj['cliffDown']))
+        rem_ceiling = rem_total + max(spread, reception_proj['cliffUp'])
 
         official_int = int(official_pts)
         proj_final = official_int + rem_total
@@ -693,6 +800,7 @@ def build_predictions(
             'remainingSpread': spread,
             'metacriticBanked': reception_proj['metacriticBanked'],
             'letterboxdBanked': reception_proj['letterboxdBanked'],
+            'ratingsWatch': reception_proj['ratingsWatch'],
             'releaseDate': release_date.isoformat() if release_date else None,
             'eligibleForBoxOffice': bool(
                 not cfg.get('isStreamingOnly', False)
