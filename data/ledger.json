@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T13:26:54+00:00",
-  "leaderboardDate": "December 22, 2026",
+  "generatedAt": "2026-12-29T18:03:22+00:00",
+  "leaderboardDate": "December 29, 2026",
   "events": [
     {
       "id": "f04911f16d4e62560e19",
@@ -5602,6 +5602,171 @@
       "group": "Oscar shortlists"
     },
     {
+      "id": "5664bc4fa6979d54c090",
+      "film": "Zero A.D.",
+      "category": "Leaderboard total 42 to 57",
+      "date": "2026-12-29T18:03:19+00:00",
+      "points": 15,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "36c94936889ed48dc4fb",
+      "film": "Werwulf",
+      "category": "Leaderboard total 10 to 30",
+      "date": "2026-12-29T18:03:19+00:00",
+      "points": 20,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "e2d493af390b7f7ca8ff",
+      "film": "Violent Night 2",
+      "category": "Leaderboard total 15 to 16",
+      "date": "2026-12-29T18:03:19+00:00",
+      "points": 1,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "8b40a5e5b78efd259e3f",
+      "film": "The Hunger Games: Sunrise on the Reaping",
+      "category": "Leaderboard total 496 to 507",
+      "date": "2026-12-29T18:03:19+00:00",
+      "points": 11,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "0451facd88ca14013dbf",
+      "film": "The Debut",
+      "category": "Leaderboard total 265 to 274",
+      "date": "2026-12-29T18:03:19+00:00",
+      "points": 9,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "6cebe2d0743c77f752ea",
+      "film": "The Angry Birds Movie 3",
+      "category": "Leaderboard total 0 to 16",
+      "date": "2026-12-29T18:03:19+00:00",
+      "points": 16,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "1778ff014c2ac0454523",
+      "film": "Mr. Irrelevant: The John Tuggle Story",
+      "category": "Leaderboard total 0 to 9",
+      "date": "2026-12-29T18:03:19+00:00",
+      "points": 9,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "09cd733629c384720864",
+      "film": "Jumanji: Open World",
+      "category": "Leaderboard total 0 to 81",
+      "date": "2026-12-29T18:03:19+00:00",
+      "points": 81,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "762067e4e76987587141",
+      "film": "Hexed",
+      "category": "Leaderboard total 75 to 79",
+      "date": "2026-12-29T18:03:19+00:00",
+      "points": 4,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "d20052f1aa3dd8846021",
+      "film": "Focker-in-Law",
+      "category": "Leaderboard total 94 to 98",
+      "date": "2026-12-29T18:03:19+00:00",
+      "points": 4,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "00f2741bafbf78f19f40",
+      "film": "Elsinore",
+      "category": "Leaderboard total 108 to 109",
+      "date": "2026-12-29T18:03:19+00:00",
+      "points": 1,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "7e96acbfbbba1db7dc29",
+      "film": "Ebenezer: A Christmas Carol",
+      "category": "Leaderboard total 113 to 115",
+      "date": "2026-12-29T18:03:19+00:00",
+      "points": 2,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "41c76fa22b904fe68df5",
+      "film": "Dune: Part Three",
+      "category": "Leaderboard total 243 to 371",
+      "date": "2026-12-29T18:03:19+00:00",
+      "points": 128,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "c0b37a1bb3d1e3cde9ca",
+      "film": "Club Kid",
+      "category": "Leaderboard total 150 to 151",
+      "date": "2026-12-29T18:03:19+00:00",
+      "points": 1,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
+      "id": "4f326c08f7188fdaa773",
+      "film": "Avengers: Doomsday",
+      "category": "Leaderboard total 515 to 807",
+      "date": "2026-12-29T18:03:19+00:00",
+      "points": 292,
+      "source": "https://www.vulture.com/static/leaderboard/production/cmuec30my000h3b7egrtm2p6h.json",
+      "kind": "leaderboard",
+      "confidence": "official total change; cause unknown",
+      "group": "Official leaderboard update"
+    },
+    {
       "id": "954b5f6a50981da3f37b",
       "film": "Zero A.D.",
       "category": "Leaderboard total 34 to 42",
@@ -10123,16 +10288,16 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2026-12-29T13:26:52+00:00",
-      "lastSuccess": "2026-12-29T13:26:52+00:00",
-      "lastFetched": "2026-12-29T13:26:52+00:00",
+      "lastAttempt": "2026-12-29T18:03:18+00:00",
+      "lastSuccess": "2026-12-29T18:03:18+00:00",
+      "lastFetched": "2026-12-29T18:03:18+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2026-12-29T13:26:52+00:00",
+      "lastAttempt": "2026-12-29T18:03:18+00:00",
       "lastSuccess": "2026-12-29T00:48:24+00:00",
       "lastFetched": "2026-12-29T00:48:24+00:00",
       "problems": []
@@ -10141,36 +10306,36 @@
       "id": "awards",
       "label": "Future awards",
       "status": "ok",
-      "lastAttempt": "2026-12-29T13:26:52+00:00",
-      "lastSuccess": "2026-12-29T13:26:52+00:00",
-      "lastFetched": "2026-12-29T13:26:52+00:00",
+      "lastAttempt": "2026-12-29T18:03:18+00:00",
+      "lastSuccess": "2026-12-29T18:03:18+00:00",
+      "lastFetched": "2026-12-29T18:03:18+00:00",
       "problems": []
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2026-12-29T13:26:52+00:00",
-      "lastSuccess": "2026-12-29T13:26:52+00:00",
-      "lastFetched": "2026-12-29T13:26:52+00:00",
+      "lastAttempt": "2026-12-29T18:03:18+00:00",
+      "lastSuccess": "2026-12-29T18:03:18+00:00",
+      "lastFetched": "2026-12-29T18:03:18+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2026-12-29T13:26:52+00:00",
-      "lastSuccess": "2026-12-29T13:26:52+00:00",
-      "lastFetched": "2026-12-29T13:26:52+00:00",
+      "lastAttempt": "2026-12-29T18:03:18+00:00",
+      "lastSuccess": "2026-12-29T18:03:18+00:00",
+      "lastFetched": "2026-12-29T18:03:18+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "ok",
-      "lastAttempt": "2026-12-29T13:26:52+00:00",
-      "lastSuccess": "2026-12-29T13:26:52+00:00",
-      "lastFetched": "2026-12-29T13:26:52+00:00",
+      "lastAttempt": "2026-12-29T18:03:18+00:00",
+      "lastSuccess": "2026-12-29T18:03:18+00:00",
+      "lastFetched": "2026-12-29T18:03:18+00:00",
       "problems": []
     }
   ],
