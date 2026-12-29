@@ -29,20 +29,24 @@ function leagueGap(peers,team){
  const gap=Math.abs(peers[leading?1:0].score-team.score);
  return !gap?'Joint first':leading?'Your lead · '+fmtPts(gap):fmtPts(gap)+' behind first'
 }
+function dateOnlyLabel(label){
+ const parts=/^([A-Za-z]+) (\d+),/.exec(label);
+ return parts?parts[2]+' '+parts[1].slice(0,3):label;
+}
 function pulse(){
  const root=$('#pulse');root.replaceChildren();
  const saved=state.films.length>0;
  document.body.classList.toggle('returning',saved);
- const stale=Date.now()-Date.parse(state.data.checkedAt)>21600000;
+ const stale=Date.now()-Date.parse(state.data.checkedAt)>3600000;
  const status=el('div','fresh'+(stale?' late':''));
  const age=Math.max(0,Math.floor((Date.now()-Date.parse(state.data.checkedAt))/60000));
  const elapsed=age<1?'just now':age<60?age+' min ago':age<1440?Math.floor(age/60)+'h ago':Math.floor(age/1440)+'d ago';
  const details=el('details','check-info');
- details.append(el('summary','',(stale?'Delayed · ':'')+'Checked '+elapsed));
+ details.append(el('summary','',(state.data.leaderboardUpdated?dateOnlyLabel(state.data.leaderboardUpdated)+' · ':'')+(stale?'Last sync ':'Synced ')+elapsed));
  details.append(el('p','help','Vulture standings · '+(state.data.leaderboardUpdated||'date unknown')+' · Checked '+timestamp(state.data.checkedAt)));
- details.append(el('p','help','Tracker checks every ~30 min and adds completed weekend box office; official totals follow Vulture’s periodic (usually weekly) updates.'));
+ details.append(el('p','help','Automatic checks can be delayed. Refresh loads the latest published standings.'));
  status.append(details);
- const retry=el('button','text-button',manualRefreshPending?'Checking…':'Check now ↻');
+ const retry=el('button','text-button',manualRefreshPending?'Checking…':'Refresh ↻');
  retry.disabled=manualRefreshPending;
  retry.onclick=checkForUpdates;
  status.append(retry);
@@ -189,7 +193,7 @@ async function checkForUpdates(){
  pulse();
  const success=await refreshData(true);
  manualRefreshPending=false;
- refreshFeedback=!success?'Could not check for updates. Try again shortly.':state.data.checkedAt===previous?'No newer update has been published yet.':'Latest published data loaded.';
+ refreshFeedback=!success?'Could not check for updates. Try again shortly.':state.data.checkedAt===previous?'No newer standings published here yet. Vulture may be ahead.':'Latest published data loaded.';
  pulse();
 }
 async function getData(name,version){
@@ -223,8 +227,8 @@ async function refreshData(force=false){
  const verKey=version.dataVersion||version.generated;
  if(state.data&&Date.parse(version.checked)<Date.parse(state.data.checkedAt))throw Error('Older snapshot');
  if(!force&&state.version===verKey&&!state.partial&&!state.leagueFailed){if(state.data){state.data.checkedAt=version.checked||state.data.checkedAt;$('#checked').textContent=timestamp(state.data.checkedAt)}pulse();return}
- const data=await getData('scores.json',verKey);
- if(version.checked)data.checkedAt=version.checked;
+ const data=await getData('scores.json',version.checked||verKey);
+ if(version.checked && Date.parse(data.checkedAt)!==Date.parse(version.checked))throw Error('Snapshot changed during refresh');
  if(!data.scores||Date.parse(data.checkedAt)<Date.parse(state.data?.checkedAt))throw Error();
  state.cached=false;installScores(data);cache(':scores',data);directory=null;state.rows=[];state.compared=null;
  state.mystic=null;state.mysticIndex=null;
