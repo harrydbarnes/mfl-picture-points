@@ -75,8 +75,8 @@ def test_milestones_and_box_office_anti_double_counting():
         today=dt.date(2026, 12, 8),
     )
     fa = out['films']['Film A']
-    # Pace-blended remaining: $60m in 18d paces ~$95m -> blended ~$89m -> 29 gross pts + 15 ($75m milestone) = 44
-    assert fa['projectedRemainingBoxOffice'] == 44, f"Expected 44, got {fa['projectedRemainingBoxOffice']}"
+    # Calibrated pace-blended remaining: $60m in 18d (tau=18, blend_w~0.47) -> ~$87m -> 27 gross + 15 ($75m milestone) = 42
+    assert fa['projectedRemainingBoxOffice'] == 42, f"Expected 42, got {fa['projectedRemainingBoxOffice']}"
     assert fa['bankedBoxOfficeSource'] == 'boxoffice'
     assert out['films']['Pre Season']['projectedRemainingBoxOffice'] == 0
     assert out['films']['Pre Season']['eligibleForBoxOffice'] is False
@@ -360,6 +360,26 @@ def test_pace_blending_nomination_weighting_and_ratings_cliffs():
     cf = out['films']['CliffFilm']
     assert len(cf['ratingsWatch']) == 2, f"Expected both MC and LB watches, got {cf['ratingsWatch']}"
     assert cf['ceiling'] - cf['projectedFinalPoints'] >= 60, 'Asymmetric cliff upside (+30 MC + 30 LB) should widen ceiling'
+
+    # Ensure big blockbusters (>= $150m) anchor to asOf and don't double-adjust via declining weekly gains
+    mega_out = mb.build_predictions(
+        scores_data={'scores': {'Mega': 807}, 'leaderboardUpdated': 'December 28, 2026'},
+        inputs_data={'films': {'Mega': {'releaseDate': '2026-12-18', 'projectedDomesticMillions': 928, 'projectedNo1Weekends': 4, 'awardsTier': 'craft-tech', 'confidence': 'medium'}}},
+        boxoffice_data={'films': {'Mega': {
+            'score': 807, 'gross': 637_032_645, 'releaseDate': '2026-12-18', 'weeksAtNumberOne': 2, 'asOf': '2026-12-27',
+            'events': [
+                {'date': '2026-12-20', 'kind': 'gross', 'points': 365},
+                {'date': '2026-12-27', 'kind': 'gross', 'points': 272},
+            ],
+        }}},
+        baseline_data={'films': {}},
+        critics_data=[],
+        future_data={'events': []},
+        ratings_data={'events': []},
+        today=dt.date(2026, 12, 29),
+    )
+    mega = mega_out['films']['Mega']
+    assert mega['projectedFinalGrossMillions'] < 1200.0, f"Mega blockbuster blew up to ${mega['projectedFinalGrossMillions']}m"
 
 
 if __name__ == '__main__':

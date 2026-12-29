@@ -301,6 +301,7 @@ def compute_remaining_box_office(
     release_date: dt.date | None,
     today: dt.date,
     season_end: dt.date = SEASON_END,
+    as_of_date: dt.date | None = None,
 ) -> tuple[int, float]:
     """Return (projected_remaining_box_office_pts, projected_final_gross_m) without double-counting."""
     if banked['status'] == 'ineligible' or bool(cfg.get('isStreamingOnly', False)):
@@ -317,6 +318,7 @@ def compute_remaining_box_office(
     banked_gross_m = float(banked['bankedGrossM'])
     banked_milestones = int(banked['bankedMilestones'])
     banked_no1 = int(banked['bankedNo1Weekends'])
+    obs_date = min(today, as_of_date) if as_of_date is not None else today
 
     if release_date is None:
         # Unscheduled film: conservative remaining theatrical potential
@@ -326,28 +328,39 @@ def compute_remaining_box_office(
         cap_frac = theatrical_curve_fraction(avail_days, release_date)
         final_gross_m = max(banked_gross_m, proj_gross_m * cap_frac)
     else:
-        days_elapsed = max(0, (today - release_date).days)
+        days_elapsed = max(0, (obs_date - release_date).days)
         days_through_end = max(0, (season_end - release_date).days)
         end_frac = theatrical_curve_fraction(days_through_end, release_date)
         if banked['status'] == 'unverified':
-            elapsed_frac = theatrical_curve_fraction(days_elapsed, release_date)
+            elapsed_frac = theatrical_curve_fraction(max(0, (today - release_date).days), release_date)
             rem_frac = max(0.0, end_frac - elapsed_frac)
             final_gross_m = proj_gross_m * rem_frac
         else:
-            # Already released with verified banked gross: blend actual pace with preseason target, capped at 2x preseason
-            elapsed_frac = theatrical_curve_fraction(days_elapsed, release_date)
-            if banked_gross_m > 0 and elapsed_frac > 0.05 and end_frac > elapsed_frac:
-                pace_final_m = banked_gross_m / elapsed_frac
-                pace_cap = max(banked_gross_m, proj_gross_m * 2.0) if proj_gross_m > 0 else banked_gross_m * 2.0
+            # Anchor pace to the actual box-office asOf date; front-loaded blockbusters (>= $150m)
+            # earn a higher share early and use a tighter cap (1.35x vs 2.0x preseason).
+            is_dec = bool(release_date.month == 12)
+            if proj_gross_m >= 150.0:
+                tau = 15.0 if is_dec else 14.0
+                cap_mult = 1.35
+            else:
+                tau = 22.0 if is_dec else 18.0
+                cap_mult = 2.0
+            curve_fn = lambda d: 0.0 if d <= 0 else (1.0 if d >= 84 else min(1.0, 1.0 - math.exp(-d / tau)))
+            ef = curve_fn(days_elapsed)
+            end_f = curve_fn(days_through_end)
+            if banked_gross_m > 0 and ef > 0.05 and end_f > ef:
+                pace_final_m = banked_gross_m / ef
+                pace_cap = max(banked_gross_m, proj_gross_m * cap_mult) if proj_gross_m > 0 else banked_gross_m * 1.5
                 pace_final_m = min(pace_final_m, pace_cap)
+                blend_w = min(0.55, ef * 0.75) if days_elapsed >= 7 else 0.25
                 blended_total_m = (
-                    elapsed_frac * pace_final_m + (1.0 - elapsed_frac) * proj_gross_m
+                    blend_w * pace_final_m + (1.0 - blend_w) * proj_gross_m
                     if proj_gross_m > 0
                     else pace_final_m
                 )
-                target_by_end_m = blended_total_m * end_frac
+                target_by_end_m = blended_total_m * end_f
             else:
-                target_by_end_m = proj_gross_m * end_frac
+                target_by_end_m = proj_gross_m * end_f
             final_gross_m = max(banked_gross_m, target_by_end_m)
 
     # Gross points (1 pt per $1M integer floor, delta never negative)
@@ -742,17 +755,10 @@ def build_predictions(
         if banked_box['status'] == 'unverified':
             unverified_count += 1
 
-        # Estimate a declining tail only from consecutive completed weeks.
-        gains = [e for e in (bom_entry or {}).get('events', []) if e.get('kind') == 'gross']
-        if len(gains) >= 2 and gains[-2]['points'] > 0 and 0 < gains[-1]['points'] < gains[-2]['points']:
-            latest, previous = (parse_date(e.get('date')) for e in (gains[-1], gains[-2]))
-            if latest and previous and (latest-previous).days == 7 and 0 <= (today-latest).days <= 8:
-                ratio = min(.8, gains[-1]['points']/gains[-2]['points'])
-                gross = bom_entry['gross']/1e6
-                tail = gains[-1]['points'] * ratio / (1-ratio)
-                target = max(gross, float(cfg.get('projectedDomesticMillions') or 0))
-                cfg = dict(cfg, projectedDomesticMillions=(target+gross+tail)/2)
-        rem_box, proj_final_gross_m = compute_remaining_box_office(cfg, banked_box, release_date, today, season_end)
+        bom_as_of = parse_date(bom_entry.get('asOf')) if bom_entry else None
+        rem_box, proj_final_gross_m = compute_remaining_box_office(
+            cfg, banked_box, release_date, today, season_end, as_of_date=bom_as_of
+        )
         awards_proj = compute_awards_projection(film, cfg, observed_awards, future_events_by_id, today, leaderboard_date)
         reception_proj = compute_reception_projection(film, cfg, rating_events, today, leaderboard_date)
 
