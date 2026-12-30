@@ -870,6 +870,15 @@ def main() -> int:
         critics_data = load_json(DATA / 'critics.json', [])
         future_data = load_json(DATA / 'future_awards.json', {})
         ratings_data = load_json(DATA / 'rating_snapshots.json', {})
+        watchlist_data = load_json(DATA / 'rating_watchlist.json', {})
+        if isinstance(watchlist_data, dict):
+            crit_w = watchlist_data.get('critical') or {}
+            aud_w = watchlist_data.get('audience') or {}
+            for fname, fcfg in (inputs_data.get('films') or {}).items():
+                if fcfg.get('currentMetascore') is None and fname in crit_w:
+                    fcfg['currentMetascore'] = crit_w[fname]
+                if fcfg.get('currentLetterboxd') is None and fname in aud_w:
+                    fcfg['currentLetterboxd'] = aud_w[fname]
 
         if not inputs_data.get('films'):
             raise ValueError('data/mystic-ball-inputs.json is missing films configuration')

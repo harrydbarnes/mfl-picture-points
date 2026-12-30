@@ -78,6 +78,26 @@ def check_connection(key,get=request):
  if not isinstance(user,dict) or not isinstance(user.get('user_id'),int) or isinstance(user.get('user_id'),bool):
   raise RuntimeError('MDBList did not confirm the API key')
 
+def capture_watchlist(films,key,now,get=request):
+ """Optional pre-lock watchlist snapshot (at most once per 20h) for cliff-edge alerts only."""
+ local_day=now.astimezone(ZoneInfo('America/New_York')).date().isoformat()
+ pending=[kind for kind,date in DAYS.items() if local_day<date]
+ if not pending:return
+ path=ROOT/'data/rating_watchlist.json'
+ existing=json.loads(path.read_text()) if path.exists() else {}
+ prev_ts=existing.get('observedAt')
+ if prev_ts:
+  try:
+   age=(now-dt.datetime.fromisoformat(prev_ts.replace('Z','+00:00'))).total_seconds()
+   if age<20*3600:print('Pre-lock rating watchlist is fresh; skipping.');return
+  except ValueError:pass
+ out={'observedAt':now.isoformat(timespec='seconds'),'source':'MDBList (pre-lock watchlist only; not official scoring evidence)'}
+ for kind in pending:
+  rows,_=collect(kind,films,key,now,get=get,clock=lambda:dt.datetime.now(dt.timezone.utc))
+  out[kind]={r['film']:r['rating'] for r in rows}
+ path.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
+ print('Updated pre-lock rating watchlist for',', '.join(pending))
+
 def main(now=None):
  key=os.environ.get('MDBLIST_API_KEY','');now=now or dt.datetime.now(dt.timezone.utc)
  if not key:print('MDBList capture waiting for API key.');return
@@ -85,9 +105,13 @@ def main(now=None):
  print('MDBList API connection verified.')
  local=now.astimezone(ZoneInfo('America/New_York'));day=local.date().isoformat()
  kinds=[kind for kind,date in DAYS.items() if date==day and local.hour>=12]
- if not kinds:print('MDBList capture waiting for scoring day.');return
- path=ROOT/'data/rating_inputs.json';data=json.loads(path.read_text()) if path.exists() else {}
  films=json.loads((ROOT/'data/scores.json').read_text())['scores']
+ if not kinds:
+  print('MDBList capture waiting for scoring day.')
+  try:capture_watchlist(films,key,now)
+  except Exception as exc:print('Pre-lock watchlist skipped:',str(exc))
+  return
+ path=ROOT/'data/rating_inputs.json';data=json.loads(path.read_text()) if path.exists() else {}
  for kind in kinds:
   if data.get(kind):print(kind,'snapshot already captured; preserving it');continue
   rows,missing=collect(kind,films,key,now,clock=lambda:dt.datetime.now(dt.timezone.utc))
