@@ -1,1 +1,27 @@
-{}
+{
+  "observedAt": "2026-12-30T11:53:07+00:00",
+  "source": "MDBList (pre-lock watchlist only; not official scoring evidence)",
+  "critical": {
+    "14th": 75,
+    "28 Years Later: The Bone Temple": 81,
+    "A Fox Under a Pink Moon": 83,
+    "A Long Winter": 75,
+    "A Statement": 69,
+    "A Talent for Murder": 67,
+    "Above the Below": 30,
+    "Ali G: Who Iz I?": 37,
+    "All of a Sudden": 90,
+    "American Doctor": 85,
+    "André Is an Idiot": 78,
+    "Animals": 33,
+    "Artificial": 75,
+    "Behemoth!": 71,
+    "Being Heumann": 64,
+    "By Any Means": 50,
+    "Closing Night": 46,
+    "Coward": 66,
+    "Don't Say Good Luck": 73,
+    "Gentle Monster": 70
+  },
+  "audience": {}
+}
