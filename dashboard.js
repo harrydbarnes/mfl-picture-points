@@ -252,7 +252,7 @@ async function refreshData(force=false){
  const forecast=async()=>{try{const m=await getData('mystic-ball-predictions.json',verKey);
  if(token!==state.data.checkedAt)return;
  if(Object.entries(data.scores).some(([f,n])=>m.films?.[f]?.currentOfficialPoints!==n))throw Error();
- state.mystic=m;state.mysticIndex=MysticBall.indexPredictions(m);$('#mysticUpdated').textContent=date(m.lastUpdated);renderMysticLineup();renderLeague();renderStats();overview()
+ state.mystic=m;state.mysticIndex=MysticBall.indexPredictions(m);$('#mysticUpdated').textContent=date(m.lastUpdated);render()
  }catch{if(token!==state.data.checkedAt)return;state.version=null;$('#mysticUpdated').textContent='Forecast awaiting refresh'}};
  if(window.requestIdleCallback)requestIdleCallback(forecast,{timeout:1500});else setTimeout(forecast,50)
  if(!manualRefreshPending&&refreshFeedback){refreshFeedback='';pulse()}

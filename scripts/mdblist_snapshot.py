@@ -81,7 +81,8 @@ def check_connection(key,get=request):
 def capture_watchlist(films,key,now,get=request):
  """Optional pre-lock watchlist snapshot (at most once per 20h) for cliff-edge alerts only."""
  local_day=now.astimezone(ZoneInfo('America/New_York')).date().isoformat()
- pending=[kind for kind,date in DAYS.items() if local_day<date]
+ # Focus quota on Metacritic until 4 Jan, then Letterboxd until 1 Mar.
+ pending=['critical'] if local_day<DAYS['critical'] else (['audience'] if local_day<DAYS['audience'] else [])
  if not pending:return
  path=ROOT/'data/rating_watchlist.json'
  existing=json.loads(path.read_text()) if path.exists() else {}
