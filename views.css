@@ -293,5 +293,8 @@ body{--pp-ease:cubic-bezier(.22,1,.36,1)}
 .side-rival .compare-bar-fill{background:var(--mystic,#6b4ca6)}
 .compare-shared{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
 .compare-shared>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.input-row{display:flex;gap:8px;align-items:stretch}
+.input-row input,.input-row select{min-width:0;flex:1 1 auto}
+.input-row button{flex:0 0 auto;white-space:nowrap}
 
 
