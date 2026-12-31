@@ -1175,6 +1175,14 @@
           "url": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/"
         },
         {
+          "film": "Your Mother, Your Mother, Your Mother",
+          "category": "Cinematography",
+          "date": "2026-12-15",
+          "points": 5,
+          "kind": "shortlist",
+          "url": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/"
+        },
+        {
           "film": "American Doctor",
           "category": "Documentary Feature Film",
           "date": "2026-12-15",
@@ -1559,6 +1567,14 @@
           "url": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/"
         },
         {
+          "film": "Your Mother, Your Mother, Your Mother",
+          "category": "Music (Original Score)",
+          "date": "2026-12-15",
+          "points": 5,
+          "kind": "shortlist",
+          "url": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/"
+        },
+        {
           "film": "Artificial",
           "category": "Music (Original Song): The Saddest Song",
           "date": "2026-12-15",
@@ -1641,6 +1657,14 @@
         {
           "film": "Wuthering Heights",
           "category": "Music (Original Song): House",
+          "date": "2026-12-15",
+          "points": 5,
+          "kind": "shortlist",
+          "url": "https://thecitylife.org/2026/12/15/99th-oscars-shortlists-in-12-award-categories-announced/"
+        },
+        {
+          "film": "Your Mother, Your Mother, Your Mother",
+          "category": "Music (Original Song): Now I’m Listening",
           "date": "2026-12-15",
           "points": 5,
           "kind": "shortlist",
@@ -1811,9 +1835,9 @@
   ],
   "errors": [],
   "eventChecked": {
-    "golden-globes-nomination": "2026-12-30T07:45:34+00:00",
-    "oscar-shortlists": "2026-12-30T07:45:34+00:00",
-    "lafca-win": "2026-12-30T07:45:34+00:00",
-    "pga-documentary-nomination": "2026-12-30T07:45:34+00:00"
+    "golden-globes-nomination": "2026-12-31T10:27:59+00:00",
+    "oscar-shortlists": "2026-12-31T10:27:59+00:00",
+    "lafca-win": "2026-12-31T10:27:59+00:00",
+    "pga-documentary-nomination": "2026-12-31T10:27:59+00:00"
   }
 }
