@@ -1,5 +1,5 @@
 {
-  "observedAt": "2026-12-31T10:28:02+00:00",
+  "observedAt": "2027-01-01T07:59:04+00:00",
   "source": "MDBList (pre-lock watchlist only; not official scoring evidence)",
   "critical": {
     "14th": 75,
@@ -15,10 +15,19 @@
     "André Is an Idiot": 78,
     "Animals": 33,
     "Artificial": 75,
+    "Behemoth!": 71,
+    "Being Heumann": 64,
     "Bitter Christmas": 69,
-    "Blue Heron": 92,
-    "Don't Say Good Luck": 73,
-    "Heartland": 53
-  },
-  "audience": {}
+    "Bucking Fastard": 60,
+    "Charlie Harper": 51,
+    "Clayface": 58,
+    "Club Kid": 81,
+    "Coward": 66,
+    "Coyote vs. ACME": 77,
+    "Elsinore": 75,
+    "Everest: The Other Side": 64,
+    "Evil Dead Burn": 54,
+    "Fall 2: Deadpoint": 54,
+    "Fjord": 78
+  }
 }
