@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2027-01-02T00:55:01+00:00",
+  "lastUpdated": "2027-01-02T06:24:17+00:00",
   "asOfDate": "2027-01-02",
   "leaderboardUpdated": "December 29, 2026",
   "seasonEnd": "2027-03-14",
@@ -837,22 +837,13 @@
       "projectedRemainingReception": 20,
       "projectedRemainingPoints": 26,
       "projectedFinalPoints": 26,
-      "floor": 16,
+      "floor": 19,
       "projected": 26,
       "ceiling": 33,
       "remainingSpread": 7,
       "metacriticBanked": false,
       "letterboxdBanked": false,
-      "ratingsWatch": [
-        {
-          "source": "Metacritic",
-          "current": 60.0,
-          "boundary": 59,
-          "direction": "down",
-          "delta": -10,
-          "lockDate": "2027-01-04"
-        }
-      ],
+      "ratingsWatch": [],
       "releaseDate": null,
       "eligibleForBoxOffice": true,
       "awardsTier": "non-contender",
@@ -942,13 +933,22 @@
       "projectedRemainingReception": 20,
       "projectedRemainingPoints": 26,
       "projectedFinalPoints": 31,
-      "floor": 24,
+      "floor": 21,
       "projected": 31,
       "ceiling": 38,
       "remainingSpread": 7,
       "metacriticBanked": false,
       "letterboxdBanked": false,
-      "ratingsWatch": [],
+      "ratingsWatch": [
+        {
+          "source": "Metacritic",
+          "current": 50.0,
+          "boundary": 49,
+          "direction": "down",
+          "delta": -10,
+          "lockDate": "2027-01-04"
+        }
+      ],
       "releaseDate": null,
       "eligibleForBoxOffice": true,
       "awardsTier": "non-contender",
@@ -974,22 +974,13 @@
       "projectedRemainingReception": 20,
       "projectedRemainingPoints": 26,
       "projectedFinalPoints": 26,
-      "floor": 16,
+      "floor": 19,
       "projected": 26,
       "ceiling": 33,
       "remainingSpread": 7,
       "metacriticBanked": false,
       "letterboxdBanked": false,
-      "ratingsWatch": [
-        {
-          "source": "Metacritic",
-          "current": 51.0,
-          "boundary": 49,
-          "direction": "down",
-          "delta": -10,
-          "lockDate": "2027-01-04"
-        }
-      ],
+      "ratingsWatch": [],
       "releaseDate": null,
       "eligibleForBoxOffice": true,
       "awardsTier": "non-contender",
@@ -1015,13 +1006,22 @@
       "projectedRemainingReception": 20,
       "projectedRemainingPoints": 21,
       "projectedFinalPoints": 22,
-      "floor": 18,
+      "floor": 17,
       "projected": 22,
       "ceiling": 26,
       "remainingSpread": 4,
       "metacriticBanked": false,
       "letterboxdBanked": false,
-      "ratingsWatch": [],
+      "ratingsWatch": [
+        {
+          "source": "Metacritic",
+          "current": 21.0,
+          "boundary": 19,
+          "direction": "down",
+          "delta": -5,
+          "lockDate": "2027-01-04"
+        }
+      ],
       "releaseDate": "2026-10-30",
       "eligibleForBoxOffice": true,
       "awardsTier": "non-contender",
@@ -1081,20 +1081,11 @@
       "projectedFinalPoints": 178,
       "floor": 171,
       "projected": 178,
-      "ceiling": 188,
+      "ceiling": 185,
       "remainingSpread": 7,
       "metacriticBanked": false,
       "letterboxdBanked": false,
-      "ratingsWatch": [
-        {
-          "source": "Metacritic",
-          "current": 58.0,
-          "boundary": 60,
-          "direction": "up",
-          "delta": 10,
-          "lockDate": "2027-01-04"
-        }
-      ],
+      "ratingsWatch": [],
       "releaseDate": "2026-10-23",
       "eligibleForBoxOffice": true,
       "awardsTier": "non-contender",
@@ -1775,16 +1766,7 @@
       "remainingSpread": 42,
       "metacriticBanked": false,
       "letterboxdBanked": false,
-      "ratingsWatch": [
-        {
-          "source": "Metacritic",
-          "current": 78.0,
-          "boundary": 80,
-          "direction": "up",
-          "delta": 30,
-          "lockDate": "2027-01-04"
-        }
-      ],
+      "ratingsWatch": [],
       "releaseDate": "2026-10-09",
       "eligibleForBoxOffice": true,
       "awardsTier": "animated-intl",
@@ -1906,13 +1888,22 @@
       "projectedRemainingReception": 20,
       "projectedRemainingPoints": 26,
       "projectedFinalPoints": 26,
-      "floor": 19,
+      "floor": 16,
       "projected": 26,
       "ceiling": 33,
       "remainingSpread": 7,
       "metacriticBanked": false,
       "letterboxdBanked": false,
-      "ratingsWatch": [],
+      "ratingsWatch": [
+        {
+          "source": "Metacritic",
+          "current": 60.0,
+          "boundary": 59,
+          "direction": "down",
+          "delta": -10,
+          "lockDate": "2027-01-04"
+        }
+      ],
       "releaseDate": null,
       "eligibleForBoxOffice": true,
       "awardsTier": "non-contender",
@@ -2002,13 +1993,22 @@
       "projectedRemainingReception": 60,
       "projectedRemainingPoints": 67,
       "projectedFinalPoints": 82,
-      "floor": 63,
+      "floor": 62,
       "projected": 82,
       "ceiling": 101,
       "remainingSpread": 19,
       "metacriticBanked": false,
       "letterboxdBanked": false,
-      "ratingsWatch": [],
+      "ratingsWatch": [
+        {
+          "source": "Metacritic",
+          "current": 70.0,
+          "boundary": 69,
+          "direction": "down",
+          "delta": -20,
+          "lockDate": "2027-01-04"
+        }
+      ],
       "releaseDate": null,
       "eligibleForBoxOffice": true,
       "awardsTier": "non-contender",
