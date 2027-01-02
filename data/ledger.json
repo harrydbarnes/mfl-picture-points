@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T22:38:09+00:00",
+  "generatedAt": "2027-01-02T00:55:01+00:00",
   "leaderboardDate": "December 29, 2026",
   "events": [
     {
@@ -10204,7 +10204,7 @@
     {
       "name": "National Society of Film Critics",
       "date": "2027-01-02",
-      "status": "scheduled",
+      "status": "awaiting source or complete results",
       "rules": "https://www.vulture.com/movies-league/"
     },
     {
@@ -10321,16 +10321,16 @@
       "id": "leaderboard",
       "label": "Vulture leaderboard",
       "status": "ok",
-      "lastAttempt": "2027-01-01T22:38:06+00:00",
-      "lastSuccess": "2027-01-01T22:38:06+00:00",
-      "lastFetched": "2027-01-01T22:38:06+00:00",
+      "lastAttempt": "2027-01-02T00:54:57+00:00",
+      "lastSuccess": "2027-01-02T00:54:57+00:00",
+      "lastFetched": "2027-01-02T00:54:57+00:00",
       "problems": []
     },
     {
       "id": "critics-choice",
       "label": "Critics Choice nominations",
       "status": "ok",
-      "lastAttempt": "2027-01-01T22:38:06+00:00",
+      "lastAttempt": "2027-01-02T00:54:57+00:00",
       "lastSuccess": "2027-01-01T16:29:52+00:00",
       "lastFetched": "2027-01-01T16:29:52+00:00",
       "problems": []
@@ -10338,40 +10338,44 @@
     {
       "id": "awards",
       "label": "Future awards",
-      "status": "ok",
-      "lastAttempt": "2027-01-01T22:38:06+00:00",
+      "status": "attention",
+      "lastAttempt": "2027-01-02T00:54:57+00:00",
       "lastSuccess": "2027-01-01T22:38:06+00:00",
-      "lastFetched": "2027-01-01T22:38:06+00:00",
-      "problems": []
+      "lastFetched": "2027-01-02T00:54:57+00:00",
+      "problems": [
+        "nsfc-win: HTTP Error 404: Not Found"
+      ]
     },
     {
       "id": "boxoffice",
       "label": "Domestic box office",
       "status": "ok",
-      "lastAttempt": "2027-01-01T22:38:06+00:00",
-      "lastSuccess": "2027-01-01T22:38:06+00:00",
-      "lastFetched": "2027-01-01T22:38:06+00:00",
+      "lastAttempt": "2027-01-02T00:54:57+00:00",
+      "lastSuccess": "2027-01-02T00:54:57+00:00",
+      "lastFetched": "2027-01-02T00:54:57+00:00",
       "problems": []
     },
     {
       "id": "ratings-provider",
       "label": "MDBList rating capture",
       "status": "ok",
-      "lastAttempt": "2027-01-01T22:38:06+00:00",
-      "lastSuccess": "2027-01-01T22:38:06+00:00",
-      "lastFetched": "2027-01-01T22:38:06+00:00",
+      "lastAttempt": "2027-01-02T00:54:57+00:00",
+      "lastSuccess": "2027-01-02T00:54:57+00:00",
+      "lastFetched": "2027-01-02T00:54:57+00:00",
       "problems": []
     },
     {
       "id": "ratings",
       "label": "Rating import",
       "status": "ok",
-      "lastAttempt": "2027-01-01T22:38:06+00:00",
-      "lastSuccess": "2027-01-01T22:38:06+00:00",
-      "lastFetched": "2027-01-01T22:38:06+00:00",
+      "lastAttempt": "2027-01-02T00:54:57+00:00",
+      "lastSuccess": "2027-01-02T00:54:57+00:00",
+      "lastFetched": "2027-01-02T00:54:57+00:00",
       "problems": []
     }
   ],
-  "awardsErrors": [],
+  "awardsErrors": [
+    "nsfc-win: HTTP Error 404: Not Found"
+  ],
   "note": "Events are sourced calculations or historical estimates. A matching total does not prove Vulture awarded a particular event."
 }

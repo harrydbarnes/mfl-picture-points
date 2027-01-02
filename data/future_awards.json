@@ -1833,7 +1833,9 @@
       ]
     }
   ],
-  "errors": [],
+  "errors": [
+    "nsfc-win: HTTP Error 404: Not Found"
+  ],
   "eventChecked": {
     "golden-globes-nomination": "2027-01-01T16:29:55+00:00",
     "oscar-shortlists": "2027-01-01T16:29:55+00:00",
